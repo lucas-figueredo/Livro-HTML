@@ -219,10 +219,10 @@ top tray</p>
 
 <h2>9.1 COMPRESSION SYSTEM</h2>
 
-<p>Figure 1 shows the typical configuration of a compression stage.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/1 image.jpg" style="width:50.0%" />
-<figcaption>Compression Stage</figcaption>
+<p><a class="reference-link" href="Chapters/chapter_9_draft.html#figure-1">Figure 1</a> shows the typical configuration of a compression stage.</p>
+<figure data-latex-placement="h" id="figure-1">
+<img src="../Figures/Chap_9/Figure_1_Compression_Stage.jpg" style="width:50.0%" />
+<figcaption>Figure 1: Compression Stage</figcaption>
 </figure>
 
 <p>
@@ -249,89 +249,88 @@ transformed into heat, but heat cannot be completely converted into
 work. Only an ideal, hypothetical process can be reversible, and in this
 case, the entropy variation <span class="math inline">\(S\)</span> is
 zero; the process is called isentropic. In gas compression, the
-reversible work in a closed system (Figure 2a) is defined as:</p>
-<p><span class="math display">\[\begin{equation}
+reversible work in a closed system (<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-2">Figure 2a</a>) is defined as:</p>
+<p><span class="math display" id="equation-block-1">\[\begin{equation}
 W_{\text{isentropic}} = \int -p dV
 \end{equation}\]</span></p>
-<p>For open systems (Figure 2b), the work is defined as:</p>
-<p><span class="math display">\[\begin{equation}
+<p>For open systems (<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-2">Figure 2b</a>), the work is defined as:</p>
+<p><span class="math display" id="equation-block-2">\[\begin{equation}
 W_{\text{isentropic}} = \int V dP
 \end{equation}\]</span></p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/2 image.png" style="width:60.0%" />
-<figcaption>(a) Compression Closed System (b) Open System</figcaption>
+<figure data-latex-placement="h" id="figure-2">
+<img src="../Figures/Chap_9/Figure_2_Compression_Closed_System_and_Open_System.png" style="width:60.0%" />
+<figcaption>Figure 2: Compression Closed System and Open System</figcaption>
 </figure>
 <p>Reversible (<span class="math inline">\(\Delta S = 0\)</span>) and
 adiabatic (Q = 0) processes serve as a reference for determining the
 efficiency of an industrial process, which is defined as:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-3">\[\begin{equation}
 \eta = \frac{W_{\text{isentropic}}}{W_{\text{real}}}
 \end{equation}\]</span></p>
 <p>The correction for real work is made by dividing the reversible work
 by the efficiency <span class="math inline">\(\eta\)</span>. For an
 ideal gas, internal energy and enthalpy are functions of temperature
-only. Starting from the ideal gas equation for one mole of substance,
-<span class="math inline">\(pV = RT\)</span>, the expression for molar
+only. Starting from the ideal gas <a class="reference-link" href="Chapters/chapter_9_draft.html#inline-equation-ideal-gas">equation</a> for one mole of substance,
+<span class="math inline" id="inline-equation-ideal-gas">\(pV = RT\)</span>, the expression for molar
 enthalpy becomes:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-4">\[\begin{equation}
 H = U + RT
 \end{equation}\]</span></p>
 <p>The differential with respect to temperature is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-5">\[\begin{equation}
 \frac{\partial H}{\partial T} dT = \frac{\partial U}{\partial T} dT + R
 dT
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-6">\[\begin{equation}
 C_p dT = C_v dT + R dT
 \end{equation}\]</span></p>
 <p>From which it follows that:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-7">\[\begin{equation}
 C_p = C_v + R
 \end{equation}\]</span></p>
 <p>Defining <span class="math inline">\(k = \frac{C_p}{C_v}\)</span>, we
 obtain:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-8">\[\begin{equation}
 \frac{R}{C_V} = k - 1, \quad C_p = R \left(\frac{k}{k-1} \right)
 \end{equation}\]</span></p>
-<p>The Figure 3 shows the values of <span
+<p>The <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-3">Figure 3</a> shows the values of <span
 class="math inline">\(k\)</span> for different substances. Since natural
 gas is a mixture in which methane is the predominant component, the
 <span class="math inline">\(k\)</span> value of natural gas should
 approximate that of methane. Thus, <span class="math inline">\(k =
 1,25\)</span> is a reasonable approximation.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/3 image.png" style="width:50.0%" />
-<figcaption>Values of <span class="math inline">\(k\)</span> for
-Different Gases</figcaption>
+<figure data-latex-placement="h" id="figure-3">
+<img src="../Figures/Chap_9/Figure_3_K_Values_for_Different_Gases.png" style="width:50.0%" />
+<figcaption>Figure 3: K Values for Different Gases</figcaption>
 </figure>
 <p>For a gas mixture, the value of <span
 class="math inline">\(k\)</span> can be estimated by:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-9">\[\begin{equation}
 k = \frac{\sum y_i C_{p_i}}{\sum y_i C_{p_i} - R}
 \end{equation}\]</span></p>
 <p>In an adiabatic compression process in a closed system with no heat
 exchange, internal energy corresponds to the work done on the fluid:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-10">\[\begin{equation}
 dU = dW = -p dV
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-11">\[\begin{equation}
 dU = C_V dT = -p dV
 \end{equation}\]</span></p>
 <p>Substituting <span class="math inline">\(p =
 \frac{RT}{V}\)</span>:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-12">\[\begin{equation}
 \frac{dT}{T} = -\frac{R}{C_V} \frac{dV}{V}
 \end{equation}\]</span></p>
 <p>Integrating:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-13">\[\begin{equation}
 \frac{T_2}{T_1} = \left(\frac{V_1}{V_2}\right)^{\frac{R}{C_V}}
 \end{equation}\]</span></p>
-<p>The above equation can be rewritten as:</p>
-<p><span class="math display">\[\begin{equation}
+<p>The above <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-13">equation</a> can be rewritten as:</p>
+<p><span class="math display" id="equation-block-14">\[\begin{equation}
 \frac{T_2}{T_1} = \left(\frac{V_1}{V_2}\right)^{k-1}
 \end{equation}\]</span></p>
-<p>Using the ideal gas equation:</p>
-<p><span class="math display">\[\begin{equation}
+<p>Using the ideal gas <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-15">equation</a>:</p>
+<p><span class="math display" id="equation-block-15">\[\begin{equation}
 \frac{T_2}{T_1} = \left(\frac{V_1}{V_2}\right)^{{k-1}} =
 \left(\frac{p_2}{p_1}\right)^{\frac{k-1}{k}}
 \end{equation}\]</span></p>
@@ -340,7 +339,7 @@ class="math inline">\(p_1 V_1^k = p_2 V_2^k = pV^k\)</span>. Thus, in
 processes with reversible work for an ideal gas, the product <span
 class="math inline">\(pV^k\)</span> remains constant. For this type of
 process, the relationship between temperatures and pressures is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-16">\[\begin{equation}
 T_{2\text{isentropic}} - T_1 = T_1
 \left[\left(\frac{p_2}{p_1}\right)^{\frac{k-1}{k}} - 1\right]
 \end{equation}\]</span></p>
@@ -348,18 +347,18 @@ T_{2\text{isentropic}} - T_1 = T_1
 represents the final temperature of a reversible, or isentropic,
 process. Multiplying by <span class="math inline">\(C_p\)</span>, we
 obtain an expression for the isentropic enthalpy variation:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-17">\[\begin{equation}
 \Delta H_{\text{isentropic}} = C_p (T_{2\text{isentropic}} - T_1) = C_p
 T_1 \left[\left(\frac{p_2}{p_1}\right)^{\frac{k-1}{k}} - 1\right]
 \end{equation}\]</span></p>
 <p>Using the definition of <span class="math inline">\(C_p\)</span> and
 correcting it with <span class="math inline">\(Z\)</span> for a real
 gas:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-18">\[\begin{equation}
 C_p = ZR \left(\frac{k}{k-1} \right)
 \end{equation}\]</span></p>
 <p>which leads to:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-19">\[\begin{equation}
 \Delta H_{\text{isentropic}} = ZR \left(\frac{k}{k-1} \right) T_1
 \left[\left(\frac{p_2}{p_1}\right)^{\frac{k-1}{k}} - 1\right]
 \end{equation}\]</span></p>
@@ -377,7 +376,7 @@ same discharge pressure (<span class="math inline">\(p_2\)</span>), but
 at a lower temperature (<span
 class="math inline">\(T_{2\text{isentropic}} &lt; T_2\)</span>). Note
 that in this case, the discharge temperature of the real process will be
-higher than that of the isentropic process. In Figure 4, we observe that
+higher than that of the isentropic process. In <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-4">Figure 4</a>, we observe that
 starting from the same suction pressure and temperature (<span
 class="math inline">\(p_1\)</span> and <span
 class="math inline">\(T_1\)</span>), both the isentropic and real
@@ -387,13 +386,13 @@ different. In the isentropic compressor, the discharge temperature is
 <span class="math inline">\(T_{2\text{isentropic}}\)</span>, while in
 the real compressor, the discharge temperature is <span
 class="math inline">\(T_2\)</span>.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/4 image.jpg" style="width:60.0%" />
-<figcaption>Isentropic Compressor</figcaption>
+<figure data-latex-placement="h" id="figure-4">
+<img src="../Figures/Chap_9/Figure_4_Isentropic_Compressor.jpg" style="width:60.0%" />
+<figcaption>Figure 4: Isentropic Compressor</figcaption>
 </figure>
 <p>The isentropic efficiency is determined according to the following
-equation:</p>
-<p><span class="math display">\[\begin{equation}
+<a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-20">equation</a>:</p>
+<p><span class="math display" id="equation-block-20">\[\begin{equation}
 \eta_{\text{isentropic}} = \frac{\Delta H_{\text{isentropic}}}{\Delta H}
 =
 \frac{C_p (T_{2S} - T_1)}{C_p (T_2 - T_1)} =
@@ -401,17 +400,17 @@ equation:</p>
 T_1)}{T_1}}
 \end{equation}\]</span></p>
 <p>The discharge temperature can be determined by:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-21">\[\begin{equation}
 T_d = T_s \left( \frac{p_d}{p_s} \right)^{\frac{k-1}{k} \times
 \frac{1}{\eta_{\text{polytropic}}}}
 \end{equation}\]</span></p>
-<p>Compressor manufacturers often use the polytropic equation instead of
-the isentropic equation. The polytropic efficiency is based on a
+<p>Compressor manufacturers often use the polytropic <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-22">equation</a> instead of
+the isentropic <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-20">equation</a>. The polytropic efficiency is based on a
 reversible but not adiabatic process. It seeks to relate the actual
 temperature increase to the pressure increase. In this case, the
 polytropic exponent <span class="math inline">\(n\)</span> replaces
 <span class="math inline">\(k\)</span>.</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-22">\[\begin{equation}
 \frac{T_{2\text{polytropic}}}{T_1} = \left(\frac{p_2}{p_1}
 \right)^{\frac{n-1}{n}}
 \end{equation}\]</span></p>
@@ -419,42 +418,42 @@ polytropic exponent <span class="math inline">\(n\)</span> replaces
 the gas properties and the efficiency of the compression process. It is
 determined experimentally through compressor tests.</p>
 <p>The enthalpy variation in a polytropic process is defined as:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-23">\[\begin{equation}
 \Delta H_{\text{polytropic}} = ZR \left(\frac{n}{n-1} \right) T_1
 \left[\left(\frac{p_2}{p_1} \right)^{\frac{n-1}{n}} -1\right]
 \end{equation}\]</span></p>
 <p>Assuming that <span class="math inline">\(\Delta
 H_{\text{real}}\)</span> can be approximated by:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-24">\[\begin{equation}
 \Delta H_{\text{real}} = ZR \left(\frac{k}{k-1} \right) T_1
 \left[\left(\frac{p_2}{p_1} \right)^{\frac{n-1}{n}} -1\right]
 \end{equation}\]</span></p>
 <p>The polytropic efficiency can be estimated as:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-25">\[\begin{equation}
 \eta_{\text{polytropic}} = \frac{\Delta H_{\text{polytropic}}}{\Delta H}
 = \frac{\frac{n}{n-1}}{\frac{k}{k-1}}
 \end{equation}\]</span></p>
 <p>From which it follows that:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-26">\[\begin{equation}
 \eta_{\text{polytropic}} \frac{k}{k-1} = \frac{n}{n-1}
 \end{equation}\]</span></p>
 <p>or</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-27">\[\begin{equation}
 \frac{1}{\eta_{\text{polytropic}}} \frac{k-1}{k} = \frac{n-1}{n}
 \end{equation}\]</span></p>
 <p>The polytropic efficiency can be understood as the ratio between the
-ideal work performed by the compressor for compression (Figure 5), as if
+ideal work performed by the compressor for compression (<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-5">Figure 5</a>), as if
 it were carried out through a series of isentropic processes with
 infinitesimal pressure increments, and the actual adiabatic work
 required for the same <span class="math inline">\(\Delta p\)</span>, due
 to internal losses.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/5 image.jpg" style="width:60.0%" />
-<figcaption>Polytropic Compressor</figcaption>
+<figure data-latex-placement="h" id="figure-5">
+<img src="../Figures/Chap_9/Figure_5_Polytropic_Compressor.jpg" style="width:60.0%" />
+<figcaption>Figure 5: Polytropic Compressor</figcaption>
 </figure>
-<p>The above equations allow us to determine the discharge temperature
+<p>The above <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-27">equations</a> allow us to determine the discharge temperature
 of a polytropic compression process:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-28">\[\begin{equation}
 T_d = T_s \left(\frac{p_d}{p_s} \right)^{\frac{k-1}{k} \times
 \frac{1}{\eta_{\text{polytropic}}}}
 \end{equation}\]</span></p>
@@ -464,45 +463,45 @@ absolute discharge temperature, <span class="math inline">\(p_D\)</span>
 is the discharge pressure, and <span class="math inline">\(p_S\)</span>
 is the suction pressure. The ratio between them is defined as the
 compression ratio <span class="math inline">\(RC\)</span>:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-29">\[\begin{equation}
 RC = \frac{p_D}{p_S}
 \end{equation}\]</span></p>
 <p>The entropy and enthalpy determination is obtained from:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-30">\[\begin{equation}
 \Delta S = \Delta S^{GI} + S^{R} (T_d, p_d) - S^{R} (T_s, p_s)
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-31">\[\begin{equation}
 \Delta S^{GI} = \ln \left(\frac{p_d}{p_s} \right) - \int_{T_s}^{T_d}
 \frac{C_p}{T} dT
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-32">\[\begin{equation}
 W = \Delta H = \Delta H^{GI} + H^{R} (T_d, p_d) - H^{R} (T_s, p_s)
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-33">\[\begin{equation}
 \Delta H^{GI} = \int_{T_s}^{T_d} \frac{C_p}{T} dT
 \end{equation}\]</span></p>
-<p>From the Peng-Robinson state equation, residual entropy and enthalpy
+<p>From the Peng-Robinson state <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-34">equation</a>, residual entropy and enthalpy
 are derived as follows:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-34">\[\begin{equation}
 \frac{S^{R}}{R} = \ln Z + \ln (1 - bp) + \frac{d \ln \alpha}{d \ln T_r}
 q_m I
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-35">\[\begin{equation}
 \frac{H^{R}}{RT} = \frac{d \ln \alpha}{d \ln T_r} q_m I + Z -1
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-36">\[\begin{equation}
 \frac{d \ln \alpha}{d \ln T_r} = \frac{mT_r^{0,5}}{m(T_r^{0,5} -1) -1}
 \end{equation}\]</span></p>
-<p>The table in Figure 6 presents the enthalpy versus entropy values for
+<p>The table in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-6">Figure 6</a> presents the enthalpy versus entropy values for
 natural gas.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/6 image.png" style="width:80.0%" />
-<figcaption>Enthalpy vs. Entropy for Natural Gas</figcaption>
+<figure data-latex-placement="h" id="figure-6">
+<img src="../Figures/Chap_9/Figure_6_Enthalpy_vs_Entropy_for_Natural_Gas.png" style="width:80.0%" />
+<figcaption>Figure 6: Enthalpy vs Entropy for Natural Gas</figcaption>
 </figure>
 <p>To determine the power required to drive the compressor, mechanical
 losses from gears, sealing systems, shaft transmission, etc., must be
 considered. The power can be calculated as follows:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-37">\[\begin{equation}
 \text{Power} = \frac{\Delta H_{\text{isentropic}} \cdot
 \dot{m}}{\eta_{\text{isentropic}} \cdot \eta_{\text{mec}}} =
 \frac{\Delta H_{\text{polytropic}} \cdot
@@ -517,7 +516,7 @@ mass or per mole</p>
 <p><span class="math inline">\(\dot{m}\)</span> = Mass or molar flow
 rate</p>
 </div>
-<p>Depending on the units, the equation above must be divided by the
+<p>Depending on the units, the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-37">equation</a> above must be divided by the
 conversion factor <span class="math inline">\(F\)</span> as shown
 below.</p>
 <table>
@@ -562,7 +561,7 @@ H\)</span></th>
 Generally, it tends to decrease as pressure increases. For <span
 class="math inline">\(\eta_{\text{polytropic}}\)</span>, the following
 values can be used:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-38">\[\begin{equation*}
 \eta_{\text{polytropic}} =
 \begin{cases}
     \text{Alternative} &amp; 0,65 \text{ to } 0,85 \\
@@ -571,7 +570,7 @@ to } 0,8 \text{ (pressure } &lt; 40 \text{ bar)}
 \end{cases}
 \end{equation*}\]</span></p>
 <p>The mechanical efficiency is typically:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-39">\[\begin{equation*}
 \eta_{\text{mec}} = 0,95 \text{ to } 0,98
 \end{equation*}\]</span></p>
 <p>Due to the high flow rates involved, centrifugal compressors are the
@@ -588,7 +587,7 @@ class="math inline">\(T_S = 40^\circ C\)</span>, <span
 class="math inline">\(k = 1,3\)</span>, and <span
 class="math inline">\(\eta = 0,78\)</span>.</p>
 <p><strong>Solution.</strong></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-40">\[\begin{equation*}
 \frac{p_D}{p_S} = \left(\frac{T_d}{T_s} \right)^{\frac{k}{k-1}
 \eta_{\text{polytropic}}} =
 \left(\frac{180+273,15}{40+273,15} \right)^{\frac{1,3}{1,3-1} \cdot
@@ -601,17 +600,17 @@ and temperature are 10 bar and 30°C, respectively. The discharge
 pressure is 30 bar. The isentropic efficiency is 78% and the mechanical
 efficiency is 97%. Determine the required power and discharge
 temperature. Solve in two different ways: (a) using the H vs. S graph,
-and (b) using enthalpy and temperature equations.</p>
+and (b) using enthalpy and temperature <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-41">equations</a>.</p>
 <p><strong>Solution.</strong></p>
 <p>a) The molar flow rate <span class="math inline">\(\dot{m}\)</span>
 can be determined as:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-41">\[\begin{equation*}
 \dot{m} = \frac{p q}{Z R T} = \frac{1 (\text{atm}) \cdot 10^6
 (\text{Nm}^3/\text{d})}{0,98 \cdot 0,082 (\text{atm} \cdot
 \text{m}^3/\text{kmol} \cdot K) \cdot 293,15 (K)} = 42450
 \frac{\text{kmol}}{d}
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-42">\[\begin{equation*}
 \dot{m} = 42450 \frac{\text{kmol}}{d} \cdot \frac{d}{24h} \cdot
 \frac{h}{3600s} = 0,49 \frac{\text{kmol}}{s}
 \end{equation*}\]</span></p>
@@ -622,7 +621,7 @@ process, the discharge entropy is equal to the suction entropy, <span
 class="math inline">\(S_2 = -18,8\)</span>. Thus, the discharge enthalpy
 is <span class="math inline">\(H_2 = 3800\)</span> kJ/kmol and <span
 class="math inline">\(T_{2\text{isen}} = 100^\circ C\)</span>.</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-43">\[\begin{equation*}
 \text{Power} = \frac{\Delta H_{\text{isentropic}} \cdot
 \dot{m}}{\eta_{\text{isentropic}} \cdot \eta_{\text{mec}}} =
 \frac{(3800-1000) \cdot 0,49}{0,78 \cdot 0,97} = 1813 \text{ kW}
@@ -630,7 +629,7 @@ class="math inline">\(T_{2\text{isen}} = 100^\circ C\)</span>.</p>
 <p>b) <span>To determine the temperature using the graph, we need to
 estimate the enthalpy <span class="math inline">\(H_2\)</span> of the
 actual process:</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-44">\[\begin{equation*}
 H_{2} = H_{1} + \frac{(H_{2, isentropic} - H_{1} )}{\eta _{isentropic} }
 = 1000 + \left(\frac{3800 - 1000}{0,78} \right) = 4590 \frac{kJ}{kmol}
 \end{equation*}\]</span><br />
@@ -638,20 +637,20 @@ From the graph, we see that for <span class="math inline">\(H_2 =
 4590\)</span> kJ/kmol and <span class="math inline">\(p_2 = 30\)</span>
 bar, the temperature is <span class="math inline">\(T_2 =
 114^{\circ}\)</span>C.<br />
-Using the equations, we have:<br />
-<span class="math display">\[\begin{equation*}
+Using the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-45">equations</a>, we have:<br />
+<span class="math display" id="equation-block-45">\[\begin{equation*}
 \Delta H_{S} = ZR \left(\frac{k}{k-1} \right) T_{1}
 \left[\left(\frac{p_{2} }{p_{1} } \right)^{\frac{k-1}{k} } -1\right]
 = 0,98 \cdot 8,341 \cdot \left(\frac{1,3}{1,3-1} \right) \cdot 303,15
 \left[\left(\frac{30}{10} \right)^{\frac{1,3-1}{1} } -1\right] = 3098
 \frac{kJ}{kmol}
 \end{equation*}\]</span><br />
-<span class="math display">\[\begin{equation*}
+<span class="math display" id="equation-block-46">\[\begin{equation*}
 Power = \frac{\Delta H_{isentropic} \cdot \dot{m}}{\eta _{isentropic}
 \cdot \eta _{mechanical} }
 = \frac{3098 \cdot 0,49}{0,78 \cdot 0,95} = 2012 \, kW
 \end{equation*}\]</span><br />
-<span class="math display">\[\begin{equation*}
+<span class="math display" id="equation-block-47">\[\begin{equation*}
 T_{d} = T_{s} \left(\frac{p_{d} }{p_{s} } \right)^{\frac{k-1}{k} \times
 \frac{1}{\eta _{polytropic} } }
 = (273,15 + 30) \left(\frac{30}{10} \right)^{\frac{1,3-1}{1,3} \times
@@ -662,17 +661,15 @@ turbine drive. Since the distribution of electrical loads is facilitated
 by the use of similar power motors, an attempt is made to keep the
 compression ratio identical for the different stages of the compression
 system.</p>
-<figure data-latex-placement="h">
-<img src="7 image.jpg" style="width:60.0%" />
-<figcaption>Stages in Series</figcaption>
+<figure data-latex-placement="h" id="figure-7">
+<img src="../Figures/Chap_9/Figure_7_Stages_in_Series.jpg" style="width:60.0%" />
+<figcaption>Figure 7: Stages in Series</figcaption>
 </figure>
 <p>Consider a system with <span class="math inline">\(n\)</span> stages
-as shown in Figure 7. When the compression ratio (RC) is the same for
+as shown in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-7">Figure 7</a>. When the compression ratio (RC) is the same for
 all stages, we have:</p>
-<p><span class="math display">\[\begin{equation*}
-RC=\left(\frac{P_{D} }{P_{S} } \right)^{{\raise0.7ex\hbox{$ 1
-$}\!\mathord{\left/{\vphantom{1
-n}}\right.\kern-\nulldelimiterspace}\!\lower0.7ex\hbox{$ n $}} }
+<p><span class="math display" id="equation-block-48">\[\begin{equation*}
+RC=\left(\frac{P_{D} }{P_{S} } \right)^{\frac{1}{n}}
 \end{equation*}\]</span></p>
 <p>where:</p>
 <div class="itemize*">
@@ -693,16 +690,14 @@ class="math display">\[\begin{equation*}
 RC_{MAX}^{n} = \frac{P_{D} }{P_{S} } \,\,\hspace{.3cm} 5^{n} =
 \frac{300}{10} \,\,\hspace{.3cm} n = \frac{\log 30}{\log 5} = 2,13
 \end{equation*}\]</span><br />
-Thus, 3 stages are required (Figure 8). The compression ratio for each
+Thus, 3 stages are required (<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-8">Figure 8</a>). The compression ratio for each
 stage will be:</p>
-<p><span class="math display">\[\begin{equation*}
-RC=\left(\frac{300}{10} \right)^{{\raise0.7ex\hbox{$ 1
-$}\!\mathord{\left/{\vphantom{1
-3}}\right.\kern-\nulldelimiterspace}\!\lower0.7ex\hbox{$ 3 $}} } = 3,107
+<p><span class="math display" id="equation-block-49">\[\begin{equation*}
+RC=\left(\frac{300}{10} \right)^{\frac{1}{3}} = 3,107
 \end{equation*}\]</span></p>
-<figure data-latex-placement="h">
-<img src="8 image.jpg" style="width:50.0%" />
-<figcaption>Three Stages of Compression in Series</figcaption>
+<figure data-latex-placement="h" id="figure-8">
+<img src="../Figures/Chap_9/Figure_8_Three_Stages_of_Compression_in_Series.jpg" style="width:50.0%" />
+<figcaption>Figure 8: Three Stages of Compression in Series</figcaption>
 </figure>
 <p><strong>9.1.2 Cooling</strong></p>
 <p>After compression, the gas is cooled to proceed to the next
@@ -724,11 +719,10 @@ be cut; therefore, they should be used with clean fluids or those that
 can be chemically cleaned. They can have multiple inlets and outlets,
 allowing energy integration of different streams in the gas processing
 plant. Comparatively, printed circuit exchangers are much smaller than
-shell-and-tube exchangers, as seen in Figure 9.</p>
-<figure data-latex-placement="h">
-<img src="9 image.png" style="width:40.0%" />
-<figcaption>Shell and Tube Heat Exchanger and Printed
-Circuit</figcaption>
+shell-and-tube exchangers, as seen in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-9">Figure 9</a>.</p>
+<figure data-latex-placement="h" id="figure-9">
+<img src="../Figures/Chap_9/Figure_9_Shell_and_Tube_and_Printed_Circuit_Heat_Exchanger.png" style="width:40.0%" />
+<figcaption>Figure 9: Shell and Tube and Printed Circuit Heat Exchanger</figcaption>
 </figure>
 <p>Their use in offshore systems is not yet widespread. Shell-and-tube
 exchangers are still the norm. Heat exchangers are usually designed for
@@ -747,10 +741,10 @@ separation is performed using vertical separators. This is because when
 there is little liquid volume, level indication in vertical vessels
 becomes easier. Thus, the scrubbers found in the compression system are
 vertical. These devices have level and pressure control, as represented
-in Figure 10.</p>
-<figure data-latex-placement="h">
-<img src="10 image.png" style="width:33.0%" />
-<figcaption>Scrubber</figcaption>
+in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-10">Figure 10</a>.</p>
+<figure data-latex-placement="h" id="figure-10">
+<img src="../Figures/Chap_9/Figure_10_Scrubber.png" style="width:33.0%" />
+<figcaption>Figure 10: Scrubber</figcaption>
 </figure>
 <p>As with three-phase separators presented in Chapter 8, it is common
 to use mist removal devices. The American standard API 12J recommends
@@ -767,11 +761,11 @@ both water and hydrocarbons. The water dew point is a typical
 performance control and design specification parameter for dehydration
 systems, ensuring that no hydrates form in gas-lift or the gas export
 pipeline, as we will see later.</p>
-<figure data-latex-placement="h">
-<img src="11 image.png" style="width:80.0%" />
-<figcaption>Gas Compression System</figcaption>
+<figure data-latex-placement="h" id="figure-11">
+<img src="../Figures/Chap_9/Figure_11_Gas_Compression_System.png" style="width:80.0%" />
+<figcaption>Figure 11: Gas Compression System</figcaption>
 </figure>
-<p>In compression processes like the one shown in Figure 11, where the
+<p>In compression processes like the one shown in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-11">Figure 11</a>, where the
 gas is sent to a pipeline, there is no control over the hydrocarbon dew
 point, only water. In these cases, hydrocarbon condensation is not
 considered a problem since the Natural Gas Processing Units (NGPUs)
@@ -787,14 +781,14 @@ later.<br />
 Among the dew point adjustment processes, the Joule-Thomson (J-T)
 process is one of the simplest. The Joule-Thomson effect results from a
 temperature drop in the gas due to pressure drop in a control valve
-(Figure 12); therefore, it is necessary that the gas stream be at the
+(<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-12">Figure 12</a>); therefore, it is necessary that the gas stream be at the
 appropriate pressure. It is assumed that there is no (substantial) heat
 exchange with the environment, so the gas enthalpy remains constant.
 This is known as an isenthalpic expansion (<span
 class="math inline">\(\Delta H=0\)</span>).</p>
-<figure data-latex-placement="h">
-<img src="12 image.png" style="width:50.0%" />
-<figcaption>Joule-Thomson Process</figcaption>
+<figure data-latex-placement="h" id="figure-12">
+<img src="../Figures/Chap_9/Figure_12_Joule_Thomson_Process.png" style="width:50.0%" />
+<figcaption>Figure 12: Joule Thomson Process</figcaption>
 </figure>
 <p>After expansion in the valve, the two-phase mixture flows into a
 vessel where phase separation occurs: the vapor phase, consisting of gas
@@ -828,13 +822,13 @@ they can clog pipelines, equipment, and instruments, leading to
 production losses. Hydrates can form in export gas pipelines, gas lift
 injection lines or even in gas field production lines in low-temperature
 environments, such as the seabed or in cold regions of the planet.
-Figure 13 shows a blockage caused by the occurrence of hydrates in a
+<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-13">Figure 13</a> shows a blockage caused by the occurrence of hydrates in a
 pipeline. One of the most widely used techniques for unblocking hydrates
 is by depressurizing the lines, which means stopping the well’s
 production, which is always undesirable.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/13 image.png" style="width:50.0%" />
-<figcaption>Hydrate formed inside a pipeline</figcaption>
+<figure data-latex-placement="h" id="figure-13">
+<img src="../Figures/Chap_9/Figure_13_Hydrate_Formed_in_Pipeline.png" style="width:50.0%" />
+<figcaption>Figure 13: Hydrate Formed in Pipeline</figcaption>
 </figure>
 <p>Prevention of hydrates is achieved through gas dehydration. One of
 the most widely used methods in natural gas processing is absorption
@@ -853,12 +847,11 @@ called rich glycol, is sent to a regeneration tower, where it is heated
 to remove water and hydrocarbons. The regenerated lean glycol returns to
 the absorber. Regeneration temperatures are limited by the glycol
 degradation temperature as per the table in Chapter 4.</p>
-<p>In Figure 14 we can see, in summary, a glycol dehydration unit
+<p>In <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-14">Figure 14</a> we can see, in summary, a glycol dehydration unit
 composed of an absorber and regenerator typical of a TEG system.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/14 image.jpg" style="width:50.0%" />
-<figcaption>Simplified schematic of TEG-based dehydration
-system</figcaption>
+<figure data-latex-placement="h" id="figure-14">
+<img src="../Figures/Chap_9/Figure_14_Brief_Description_of_TEG_Dehydration_System.jpg" style="width:50.0%" />
+<figcaption>Figure 14: Brief Description of TEG Dehydration System</figcaption>
 </figure>
 <p>The absorption process relies on the affinity of the liquid phase for
 a component in the gas phase — in this case, water with TEG.
@@ -873,27 +866,27 @@ point data in natural gas are presented graphically in Chapter 2.</p>
 is sought, as is the case of TEG. In this case, the solute (H<span
 class="math inline">\(_2\)</span>O) is very soluble in the liquid phase
 (TEG). Its representation is seen in the graph y (mole fraction in the
-gas phase) versus x (mole fraction in the liquid phase) in Figure 15.
+gas phase) versus x (mole fraction in the liquid phase) in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-15">Figure 15</a>.
 When the curve approaches a straight line, then equilibrium can be
-approximated by Henry’s equation.</p>
-<p><span class="math display">\[\begin{equation}
+approximated by Henry’s <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-50">equation</a>.</p>
+<p><span class="math display" id="equation-block-50">\[\begin{equation}
 y = Kx
 \end{equation}\]</span></p>
-<p>Many authors define Henry’s equation as being y = Hx but in this text
+<p>Many authors define Henry’s <a class="reference-link" href="Chapters/chapter_9_draft.html#inline-equation-henry">equation</a> as being <span id="inline-equation-henry">y = Hx</span> but in this text
 we chose to use K instead of H in order to maintain coherence with the
 definitions already made for liquid-vapor equilibrium.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/15 image.png" style="width:50.0%" />
-<figcaption>Highly Soluble Systems</figcaption>
+<figure data-latex-placement="h" id="figure-15">
+<img src="../Figures/Chap_9/Figure_15_Highly_Soluble_Systems.png" style="width:50.0%" />
+<figcaption>Figure 15: Highly Soluble Systems</figcaption>
 </figure>
 <p>Consider a natural gas stream <span
 class="math inline">\(V_{2}\)</span> from which we want to remove water
 using a liquid TEG stream <span class="math inline">\(L_{0}\)</span>. We
 can establish total and component mass balances (for water, for example)
-as shown in Figure 16.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/16 image.png" style="width:60.0%" />
-<figcaption>Gas-Liquid Equilibrium in a Separator Vessel</figcaption>
+as shown in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-16">Figure 16</a>.</p>
+<figure data-latex-placement="h" id="figure-16">
+<img src="../Figures/Chap_9/Figure_16_Gas_Liquid_Equilibrium_in_a_Vessel.png" style="width:60.0%" />
+<figcaption>Figure 16: Gas Liquid Equilibrium in a Vessel</figcaption>
 </figure>
 <p><strong>Total mass balance:</strong> <span
 class="math display">\[\begin{equation}
@@ -904,7 +897,7 @@ class="math display">\[\begin{equation}
 L_{0} x_{0} + V_{2} y_{2} = L_{1} x_{1} + V_{1} y_{1}
 \end{equation}\]</span></p>
 <p>If equilibrium occurs between the liquid and gas phases, we can use
-the equation: <span class="math display">\[\begin{equation}
+the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-51">equation</a>: <span class="math display" id="equation-block-51">\[\begin{equation}
 y_{1} = K x_{1}
 \end{equation}\]</span></p>
 <p>As the amount of water transferred between phases is small, we can
@@ -915,7 +908,7 @@ concentrations in the liquid or vapor phase, it’s acceptable to
 substitute mole fractions by molar ratios: <span
 class="math display">\[\begin{equation}
 X = \frac{x}{1 - x}
-\end{equation}\]</span> <span class="math display">\[\begin{equation}
+\end{equation}\]</span> <span class="math display" id="equation-block-52">\[\begin{equation}
 Y = \frac{y}{1 - y}
 \end{equation}\]</span></p>
 <p><span class="math inline">\(Y\)</span> = mol of water in gas stream
@@ -924,7 +917,7 @@ per mol of solute-free gas<br />
 per mol of solute-free liquid</p>
 <p>In this case, we should use the component balance, as the total
 balance yields the trivial identity <span class="math inline">\(L + V =
-L + V\)</span>: <span class="math display">\[\begin{equation}
+L + V\)</span>: <span class="math display" id="equation-block-53">\[\begin{equation}
 L_{s} X_{0} + V_{s} Y_{2} = L_{s} X_{1} + V_{s} Y_{1}
 \end{equation}\]</span></p>
 <p>From this, we derive the operating line: <span
@@ -947,9 +940,9 @@ class="math inline">\(Y_{2}\)</span> and <span
 class="math inline">\(X_{1}\)</span>. From equilibrium: <span
 class="math display">\[\begin{equation*}
 100\,\text{mg/m}^{3} \Rightarrow Y_{1} = 0,000131
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-54">\[\begin{equation*}
 X_{1} = \frac{Y_{1}}{K} = \frac{0,000131}{0,001} = 0,131
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-55">\[\begin{equation*}
 Y_{2} = \frac{0,24}{100} \times 0,131 + \frac{100 \times 0,000131}{100}
 = 0,00049 = 376\,\text{mg/std m}^{3}
 \end{equation*}\]</span></p>
@@ -958,23 +951,22 @@ not exceed 376 mg/std m³. From the saturation chart, at 200 bar, this
 corresponds to approximately 30°C.</p>
 <p>If a higher inlet temperature is desired, water content increases and
 more water must be removed. We can use multiple flash vessels in series
-(Figure 17):</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/17 image.png" style="width:55.0%" />
-<figcaption>Gas-Liquid Equilibrium for Two Flash Vessels in
-Series</figcaption>
+(<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-17">Figure 17</a>):</p>
+<figure data-latex-placement="h" id="figure-17">
+<img src="../Figures/Chap_9/Figure_17_Gas_Liquid_Equilibrium_for_Two_Vessels_in_Series.png" style="width:55.0%" />
+<figcaption>Figure 17: Gas Liquid Equilibrium for Two Vessels in Series</figcaption>
 </figure>
 <p>Let’s determine <span class="math inline">\(Y_{3}\)</span>. Assume
 <span class="math inline">\(K = 0,001\)</span> and same gas
-specification: <span class="math display">\[\begin{equation}
+specification: <span class="math display" id="equation-block-56">\[\begin{equation}
 L_{s} X_{0} + V_{s} Y_{3} = L_{s} X_{2} + V_{s} Y_{1}
-\end{equation}\]</span> <span class="math display">\[\begin{equation}
+\end{equation}\]</span> <span class="math display" id="equation-block-57">\[\begin{equation}
 Y_{3} = \frac{L_{s}}{V_{s}} X_{2} + \frac{V_{s} Y_{1} - L_{s}
 X_{0}}{V_{s}}
 \end{equation}\]</span></p>
 <p>From previous calculation, <span class="math inline">\(Y_{2} =
 376\)</span> mg/std m³ implies <span class="math inline">\(X_{2} =
-0,494\)</span>: <span class="math display">\[\begin{equation*}
+0,494\)</span>: <span class="math display" id="equation-block-58">\[\begin{equation*}
 Y_{3} = 0,0284 = 2162\,\text{mg/std m}^{3}
 \end{equation*}\]</span></p>
 <p>The gas stream was reduced from 2162 mg/std m³ to 376 mg/std m³, then
@@ -991,75 +983,75 @@ practice, it depends on pressure, temperature, and composition. This
 process (either absorption or regeneration) can be optimized by
 manipulating these variables. To improve absorption, higher pressures
 and lower temperatures are desirable, which is why a cooler is commonly
-used, as seen in Figure <a href="#fig:absorption-teg"
+used, as seen in Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:absorption-teg"
 data-reference-type="ref" data-reference="fig:absorption-teg">1</a>.</p>
 <figure id="fig:absorption-teg" data-latex-placement="h">
-<img src="Chapter 9/18 image.jpg" style="width:70.0%" />
-<figcaption>Absorption with TEG</figcaption>
+<img src="../Figures/Chap_9/Figure_18_Absorption_with_TEG.jpg" style="width:70.0%" />
+<figcaption>Figure 18: Absorption with TEG</figcaption>
 </figure>
 <p>Using these concepts, towers are designed for various purposes. A
 representation of a tower with <span class="math inline">\(N\)</span>
-stages is shown in Figure <a href="#fig:equilibrium-stages"
+stages is shown in Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:equilibrium-stages"
 data-reference-type="ref"
 data-reference="fig:equilibrium-stages">2</a>.</p>
 <figure id="fig:equilibrium-stages" data-latex-placement="h">
-<img src="Chapter 9/19 image.png" style="width:55.0%" />
-<figcaption>Equilibrium Stages in an Absorption Tower</figcaption>
+<img src="../Figures/Chap_9/Figure_19_Equilibrium_Stages_in_an_Absorption_Tower.png" style="width:55.0%" />
+<figcaption>Figure 19: Equilibrium Stages in an Absorption Tower</figcaption>
 </figure>
 <p>To determine the number of equilibrium stages, Kremser and Brown
 (1930) started with a mass balance between stages <span
 class="math inline">\(n+1\)</span> and <span
 class="math inline">\(N\)</span> to derive a useful correlation. From
 the figure above, we have:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-59">\[\begin{equation}
 LX_n + VY_{N+1} = LX_N + VY_{n+1}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-60">\[\begin{equation}
 V(Y_{n+1} - Y_{N+1}) = L(X_n - X_N)
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-61">\[\begin{equation}
 K = \frac{Y}{X}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-62">\[\begin{equation}
 A = \frac{L}{KV}
 \end{equation}\]</span></p>
 <p>where <span class="math inline">\(A\)</span> is the absorption
 factor, considered constant throughout the tower. Then:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-63">\[\begin{equation}
 Y_{n+1} - Y_{N+1} = \frac{L}{V}(X_n - X_N)
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-64">\[\begin{equation}
 Y_{n+1} - \frac{L}{V} X_n = Y_{N+1} - \frac{L}{V} X_N
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-65">\[\begin{equation}
 Y_{n+1} - A Y_n = Y_{N+1} - AK X_N
 \end{equation}\]</span></p>
-<p>The equation above can be rewritten as a discrete difference
-equation:</p>
-<p><span class="math display">\[\begin{equation}
+<p>The <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-65">equation</a> above can be rewritten as a discrete difference
+<a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-66">equation</a>:</p>
+<p><span class="math display" id="equation-block-66">\[\begin{equation}
 (D - A)Y_n = Y_{N+1} - AKX_N
 \end{equation}\]</span></p>
 <p>where <span class="math inline">\(D\)</span> is the differential
 operator such that:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-67">\[\begin{equation}
 DX_n = X_{n+1}
 \end{equation}\]</span></p>
-<p>The characteristic equation <span class="math inline">\(D - A =
+<p>The characteristic <a class="reference-link" href="Chapters/chapter_9_draft.html#inline-equation-characteristic">equation</a> <span class="math inline" id="inline-equation-characteristic">\(D - A =
 0\)</span> has the solution <span class="math inline">\(D = A\)</span>.
-Solving the equation (Treybal) and setting <span class="math inline">\(n
+Solving the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-68">equation</a> (Treybal) and setting <span class="math inline">\(n
 = N\)</span>, we get:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-68">\[\begin{equation}
 N = \frac{\ln \left( \frac{Y_{N+1} - KX_0}{Y_1 - KX_0} \left(1 -
 \frac{1}{A} \right) + \frac{1}{A} \right)}{\ln A} \quad A \neq 1
 \end{equation}\]</span></p>
 <p>Defining absorption efficiency <span
 class="math inline">\(E_a\)</span> as:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-69">\[\begin{equation}
 E_a = \frac{Y_{N+1} - Y_1}{Y_{N+1} - KX_0} = \frac{A^{N+1} - A}{A^{N+1}
 - 1}
 \end{equation}\]</span></p>
-<p>the equation can be rewritten as:</p>
-<p><span class="math display">\[\begin{equation}
+<p>the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-70">equation</a> can be rewritten as:</p>
+<p><span class="math display" id="equation-block-70">\[\begin{equation}
 N = \frac{\ln \left(\frac{E_a - A}{A(E_a - 1)} \right)}{\ln A}
 \end{equation}\]</span></p>
 <p>Where:</p>
@@ -1078,17 +1070,17 @@ rich gas entering the tower</p></li>
 <li><p><span class="math inline">\(L_0\)</span> = moles of liquid
 entering the tower</p></li>
 </ul>
-<p>The efficiency equation represents the fraction of the component that
+<p>The efficiency <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-71">equation</a> represents the fraction of the component that
 is effectively removed relative to the maximum that could have been
 removed if equilibrium were achieved.</p>
 <p>For stripping (regeneration), the design procedure follows the same
-equations as absorption, with necessary adjustments:</p>
-<p><span class="math display">\[\begin{equation}
+<a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-71">equations</a> as absorption, with necessary adjustments:</p>
+<p><span class="math display" id="equation-block-71">\[\begin{equation}
 N = \frac{\ln \left(\frac{X_0 - X_N}{X_0 - \frac{Y_{N+1}}{K}} \left(1 -
 \frac{1}{A} \right) + A \right)}{\ln A}
 \end{equation}\]</span></p>
-<p>The stripping process efficiency equation is:</p>
-<p><span class="math display">\[\begin{equation}
+<p>The stripping process efficiency <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-72">equation</a> is:</p>
+<p><span class="math display" id="equation-block-72">\[\begin{equation}
 E_e = \frac{X_0 - X_N}{X_0 - \frac{Y_{N+1}}{K}} = \frac{S^{N+1} -
 S}{S^{N+1} - 1}
 \end{equation}\]</span></p>
@@ -1100,22 +1092,22 @@ the tower</p></li>
 <li><p><span class="math inline">\(S = \frac{KV}{L}\)</span> or <span
 class="math inline">\(S = \frac{KV_{N+1}}{L_0}\)</span></p></li>
 </ul>
-<p>These equations are known as the Kremser and Brown equations.
-Figure <a href="#fig:kremser-brown" data-reference-type="ref"
+<p>These <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-72">equations</a> are known as the Kremser and Brown <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-72">equations</a>.
+Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:kremser-brown" data-reference-type="ref"
 data-reference="fig:kremser-brown">3</a> shows their graphical
 representation.</p>
 <figure id="fig:kremser-brown" data-latex-placement="h">
-<img src="Chapter 9/20 image.png" style="width:75.0%" />
-<figcaption>Kremser and Brown Equations</figcaption>
+<img src="../Figures/Chap_9/Figure_20_Kemser_and_Brown_Equations.png" style="width:75.0%" />
+<figcaption>Figure 20: Kemser and Brown Equations</figcaption>
 </figure>
-<p>Treybal demonstrates that the Kremser and Brown equations are valid
+<p>Treybal demonstrates that the Kremser and Brown <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-72">equations</a> are valid
 for both mass fractions (<span class="math inline">\(Y\)</span>, <span
 class="math inline">\(X\)</span>) and mole fractions (<span
 class="math inline">\(y\)</span>, <span
 class="math inline">\(x\)</span>).</p>
 <p><strong>Tray Towers</strong></p>
-<p>Absorption towers can be composed of trays, as shown in Figure <a
-href="#fig:tray-tower" data-reference-type="ref"
+<p>Absorption towers can be composed of trays, as shown in Figure <a class="reference-link"
+href="Chapters/chapter_9_draft.html#fig:tray-tower" data-reference-type="ref"
 data-reference="fig:tray-tower">4</a>. Note that only a fraction of the
 downcomer area is effective for mass transfer. A wide variety of trays
 and internals are used in these towers (Navaes).</p>
@@ -1126,61 +1118,60 @@ energy balances (enthalpies), component interactions, etc., must be
 considered. The calculations shown here are simplified and intended for
 preliminary design.</p>
 <figure id="fig:tray-tower" data-latex-placement="h">
-<img src="Chapter 9/21 image.png" style="width:50.0%" />
-<figcaption>Tower with Downcomer</figcaption>
+<img src="../Figures/Chap_9/Figure_21_Tower_with_Downcomer.png" style="width:50.0%" />
+<figcaption>Figure 21: Tower with Downcomer</figcaption>
 </figure>
 <p>The height design of absorption and stripping towers is based on the
 determination of the number of equilibrium stages. Corrections for tray
 efficiency, as provided by manufacturers, are then applied.</p>
 <p><strong>Packed Towers</strong></p>
 <p>Alternatively, packings (structured or random) can be used instead of
-trays, as shown in Figure <a href="#fig:packed-tower"
+trays, as shown in Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:packed-tower"
 data-reference-type="ref" data-reference="fig:packed-tower">5</a> (a).
 There are several correlations in the literature (Navaes), specifically
 developed by suppliers, that provide the packing height equivalent to
 one equilibrium stage. The standard representation for a packed column
-is shown in Figure <a href="#fig:packed-tower" data-reference-type="ref"
+is shown in Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:packed-tower" data-reference-type="ref"
 data-reference="fig:packed-tower">5</a> (b).</p>
 <figure id="fig:packed-tower" data-latex-placement="h">
-<img src="Chapter 9/22 image.png" style="width:150.0%" />
-<figcaption>(a) Tower Details, (b) Random and Structured
-Packings</figcaption>
+<img src="../Figures/Chap_9/Figure_22_Tower_Details_Random_and_Structured_Packings.png" style="width:150.0%" />
+<figcaption>Figure 22: Tower Details Random and Structured Packings</figcaption>
 </figure>
 <p>Let us now examine the calculations related to the packing height
 <span class="math inline">\(z\)</span>.</p>
 <figure id="fig:packed-detail" data-latex-placement="h">
-<img src="Chapter 9/23 image.jpg" style="width:27.0%" />
-<figcaption>Packed Tower</figcaption>
+<img src="../Figures/Chap_9/Figure_23_Packed_Tower.jpg" style="width:27.0%" />
+<figcaption>Figure 23: Packed Tower</figcaption>
 </figure>
 <p>Let <span class="math inline">\(V\)</span> and <span
 class="math inline">\(L\)</span> be the molar flow rates of gas and
-liquid, respectively, at a point inside the tower as shown in Figure <a
-href="#fig:packed-detail" data-reference-type="ref"
+liquid, respectively, at a point inside the tower as shown in Figure <a class="reference-link"
+href="Chapters/chapter_9_draft.html#fig:packed-detail" data-reference-type="ref"
 data-reference="fig:packed-detail">6</a>. Assuming steady-state, the
 mass balance over <span class="math inline">\(dz\)</span> yields:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-73">\[\begin{equation}
 V + L = V + dV + L + dL
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-74">\[\begin{equation}
 dV = dL
 \end{equation}\]</span></p>
 <p>For a component:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-75">\[\begin{equation}
 d(Vy) = d(Lx)
 \end{equation}\]</span></p>
 <p>Integrating from the base of the tower to any height:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-76">\[\begin{equation}
 \int_{V_1 y_1}^{Vy} d(Vy) = \int_{L_1 x_1}^{L_2 x_2} d(Lx)
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-77">\[\begin{equation}
 Vy - V_1 y_1 = Lx - L_1 x_1
 \end{equation}\]</span></p>
-<p>The equation above is known as the operating line. From it, we
+<p>The <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-77">equation</a> above is known as the operating line. From it, we
 obtain:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-78">\[\begin{equation}
 Vy = Lx + V_1 y_1 - L_1 x_1
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-79">\[\begin{equation}
 y = \frac{L}{V}x + \frac{V_1 y_1 - L_1 x_1}{V}
 \end{equation}\]</span></p>
 <p>In the process of H<sub>2</sub>O absorption from a natural gas
@@ -1193,21 +1184,21 @@ perform calculations for the dry natural gas and glycol flow rates,
 class="math inline">\(L_s\)</span>, respectively. Thus, letting <span
 class="math inline">\(V_s\)</span> be the flow rate of pure natural gas
 (without water), we have:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-80">\[\begin{equation}
 V_s = V(1 - y), \quad V = \frac{V_s}{(1 - y)}, \quad Vy = \frac{V_s
 y}{(1 - y)}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-81">\[\begin{equation}
 d(Vy) = d\left(\frac{V_s y}{1 - y}\right) = V_s d\left(\frac{y}{1 -
 y}\right) = V_s \frac{dy}{(1 - y)^2} = V \frac{dy}{1 - y}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-82">\[\begin{equation}
     d(Vy)=V \frac{dy}{1 - y}
 \end{equation}\]</span></p>
 <p>Let <span class="math inline">\(d\text{Vol} = Sdz\)</span> be a
 differential volume element of the tower. The area available for mass
 transfer is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-83">\[\begin{equation}
 d(a\, \text{Vol}) = a&#39; Sdz
 \end{equation}\]</span></p>
 <p><span class="math inline">\(S\)</span> corresponds to the
@@ -1219,28 +1210,28 @@ value of <span class="math inline">\(a&#39;\)</span> depends on the type
 of packing and the amount of liquid present. Defining <span
 class="math inline">\(a = a&#39;S\)</span>, the mass transfer in the gas
 phase over an infinitesimal volume element is given by:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-84">\[\begin{equation}
 \frac{d(Vy)}{adz} = N_A = k_{oy}(y^* - y)
 \end{equation}\]</span></p>
 <p>where <span class="math inline">\(N_A\)</span> is the molar flux of
 species A per unit area.</p>
-<p>Substituting into the previous equation:</p>
-<p><span class="math display">\[\begin{equation}
+<p>Substituting into the previous <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-84">equation</a>:</p>
+<p><span class="math display" id="equation-block-85">\[\begin{equation}
 d(Vy) = V \frac{dy}{1 - y} = k_{oy} a (y^* - y) dz
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-86">\[\begin{equation}
 dz = \frac{V}{k_{oy} a} \frac{dy}{(1 - y)(y^* - y)}
 \end{equation}\]</span></p>
 <p>Multiplying and dividing by <span class="math inline">\((1 -
 y)_{ml}\)</span>:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-87">\[\begin{equation}
 \int_0^z dz = \int_{y_1}^{y_2} \frac{V}{k_{oy} a} \cdot \frac{1}{(1 -
 y)_{ml}} \cdot \frac{(y - y)_{ml}}{(1 - y)(y^* - y)} dy
 \end{equation}\]</span></p>
 <p>It is demonstrated (Foust, 1982) that in practical cases, the first
 term of the integral varies little with composition and can thus be
 taken outside the integral:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-88">\[\begin{equation}
 z = \underbrace{\frac{V}{k_{oy} a} \cdot \frac{1}{(1 -
 y)_{ml}}}_{H_{OG}} \underbrace{\int_{y_1}^{y_2} \frac{(y - y)_{ml}}{(1 -
 y)(y^* - y)} dy}_{N_{OG}}
@@ -1249,73 +1240,71 @@ y)(y^* - y)} dy}_{N_{OG}}
 transfer unit, <span class="math inline">\(H_{OG}\)</span>, and the
 second to the number of global gas-phase transfer units, <span
 class="math inline">\(N_{OG}\)</span>:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-89">\[\begin{equation}
 H_{OG} = \frac{V}{k_{oy} a} \cdot \frac{1}{(1 - y)_{ml}}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-90">\[\begin{equation}
 N_{OG} = \int_{y_1}^{y_2} \frac{(y - y)_{ml}}{(1 - y)(y^* - y)} dy
 \end{equation}\]</span></p>
-<p>According to Weigand: <span class="math display">\[\begin{equation*}
+<p>According to Weigand: <span class="math display" id="equation-block-91">\[\begin{equation*}
 (1 - y)_{ml} \approx \frac{(1 - y) + (1 - y^*)}{2}
 \end{equation*}\]</span></p>
 <p>Thus:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-92">\[\begin{equation}
 N_{OG} = \int_{y_1}^{y_2} \frac{(1 - y) + (1 - y^*)}{2(1 - y)(y^* - y)}
 dy = \frac{1}{2} \int_{y_1}^{y_2} \frac{(1-y^*)+(1-y)+(1-y)}{(1 -
 y)(y^*-y)} dy
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-93">\[\begin{equation}
     =\frac {1}{2}\int_{y_1}^{y_2} \frac{1}{(1-y)}dy +
 \frac{1}{2}\int_{y_1}^{y_2}\frac{1}{(y^*-y)}dy+\frac{1}{2}\int_{y_1}^{y_2}\frac{1}{(y^*-y)}dy
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-94">\[\begin{equation}
 N_{OG} = \int_{y_1}^{y_2} \frac{1}{y^* - y} dy + \frac{1}{2} \ln
 \left(\frac{1 - y_2}{1 - y_1} \right)
 \end{equation}\]</span></p>
 <p>For dilute solutions:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-95">\[\begin{equation}
 \frac{1 - y_2}{1 - y_1} = 1 \Rightarrow N_{OG} = \int_{y_1}^{y_2}
 \frac{1}{y^* - y} dy
 \end{equation}\]</span></p>
 <p>From the operating line:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-96">\[\begin{equation}
 dy = \frac{L}{V} dx
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-97">\[\begin{equation}
 N_{OG} = \frac{L}{V} \int_{x_1}^{x_2} \frac{1}{x^* - x} dx
 \end{equation}\]</span></p>
 <p>It can be shown (see Appendix) that:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-98">\[\begin{equation}
 N_{OG} = \frac{\ln \left[\frac{y_1 - Kx_2}{y_2 - Kx_2} (1 - A) + A
 \right]}{1 - \frac{1}{A}}
 \end{equation}\]</span></p>
 <p>where <span class="math inline">\(A = \frac{L}{KV}\)</span>. For
-stripping, the corresponding equation is:</p>
-<p><span class="math display">\[\begin{equation}
+stripping, the corresponding <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-99">equation</a> is:</p>
+<p><span class="math display" id="equation-block-99">\[\begin{equation}
 N_{OL} = \frac{\ln \left[\frac{x_2 - y_1/K}{x_1 - y_1/K} (1 - A) + A
 \right]}{1 - A}
 \end{equation}\]</span></p>
-<p>Figure <a href="#fig:transfer-units" data-reference-type="ref"
-data-reference="fig:transfer-units">7</a> shows the previous equations
+<p>Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:transfer-units" data-reference-type="ref"
+data-reference="fig:transfer-units">7</a> shows the previous <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-99">equations</a>
 graphically.</p>
 <figure id="fig:transfer-units" data-latex-placement="h">
-<img src="Chapter 9/24 image.png" style="width:55.0%" />
-<figcaption>Number of Transfer Units, <span
-class="math inline">\(N_{OG}\)</span> or <span
-class="math inline">\(N_{OL}\)</span></figcaption>
+<img src="../Figures/Chap_9/Figure_24_Number_of_Transfer_Units_NOG_or_NOL.png" style="width:55.0%" />
+<figcaption>Figure 24: Number of Transfer Units NOG or NOL</figcaption>
 </figure>
-<p>The above equation relates <span
+<p>The above <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-99">equation</a> relates <span
 class="math inline">\(N_{OG}\)</span> and <span
 class="math inline">\(A\)</span> with the inlet and outlet
 concentrations (of the absorbed component) in the tower.</p>
 <p>The tower height is then the product:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-100">\[\begin{equation}
 h = N_{OG} H_{OG}
-\end{equation}\]</span> or <span class="math display">\[\begin{equation}
+\end{equation}\]</span> or <span class="math display" id="equation-block-101">\[\begin{equation}
 h = N_{OL} H_{OL}
 \end{equation}\]</span></p>
 <p>For the regeneration tower, the design procedure is based on the same
-equations shown for absorption with the necessary adjustments. The
+<a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-101">equations</a> shown for absorption with the necessary adjustments. The
 graphs of <span class="math inline">\(N_{OG}\)</span> versus <span
 class="math inline">\(A\)</span> can be used as presented here, provided
 that the value of <span class="math inline">\(N_{OL}\)</span> is used on
@@ -1326,7 +1315,7 @@ and the number of equivalent stages associated with tray efficiency. For
 packed towers, the concept of height equivalent to a theoretical plate
 (HETP) was adopted. Thus, the required packing height is determined
 by:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-102">\[\begin{equation}
 z = HETP \cdot N
 \end{equation}\]</span></p>
 <p>Determining HETP is not a trivial task since a packed tower is a
@@ -1343,44 +1332,42 @@ packings.</p>
 class="math inline">\(N_{OG}\)</span> and the number of theoretical
 stages <span class="math inline">\(N\)</span> can be calculated using
 the following relation (Treybal):</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-103">\[\begin{equation}
 \frac{N}{N_{OG}} = \frac{1 - \frac{1}{A}}{\ln(A)}
 \end{equation}\]</span></p>
 <p><strong>Tower Diameter</strong></p>
 <p>The tower diameter depends on the gas flow rate, as an ideal gas
 velocity must be maintained. To determine the tower diameter, we use an
-equation similar to that presented in Chapter 7:</p>
-<p><span class="math display">\[\begin{equation}
+<a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-104">equation</a> similar to that presented in Chapter 7:</p>
+<p><span class="math display" id="equation-block-104">\[\begin{equation}
 v_{\text{MAX}} = K \sqrt{\frac{\rho_L - \rho_G}{\rho_G}}
 \end{equation}\]</span></p>
 <p>Where <span class="math inline">\(K\)</span> depends on the type of
 contactor. For structured packing, an initial estimate is <span
 class="math inline">\(0{,}09 &lt; K &lt; 0{,}105\)</span> m/s.</p>
 <p>An alternative to calculate the diameter is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-105">\[\begin{equation}
 v_{\text{MAX}} = \frac{K}{\sqrt{\rho_G g}}
 \end{equation}\]</span></p>
-<p>Or use pressure drop correlations such as Strigel (Figure 25) and
-Kister and Gill (Figure 26).</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/25 image.png" style="width:75.0%" />
-<figcaption>Generalized Pressure Drop Correlation (Strigel,
-1987)</figcaption>
+<p>Or use pressure drop correlations such as Strigel (<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-25">Figure 25</a>) and
+Kister and Gill (<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-26">Figure 26</a>).</p>
+<figure data-latex-placement="h" id="figure-25">
+<img src="../Figures/Chap_9/Figure_25_Generalized_Correlation_for_Pressure_Drop_Strigel_1987.png" style="width:75.0%" />
+<figcaption>Figure 25: Generalized Correlation for Pressure Drop Strigel 1987</figcaption>
 </figure>
-<figure data-latex-placement="h">
-<img src="Chapter 9/26 image.png" style="width:75.0%" />
-<figcaption>Generalized Pressure Drop Correlation (Kister and Gill,
-1991)</figcaption>
+<figure data-latex-placement="h" id="figure-26">
+<img src="../Figures/Chap_9/Figure_26_Generalized_Correlation_for_Pressure_Drop_Kister_and_Gill_1991.png" style="width:75.0%" />
+<figcaption>Figure 26: Generalized Correlation for Pressure Drop Kister and Gill 1991</figcaption>
 </figure>
 <p><strong>TEG System Flow Diagram</strong></p>
-<p>Figure 27 shows a typical flow diagram of a TEG regeneration system
+<p><a class="reference-link" href="Chapters/chapter_9_draft.html#figure-27">Figure 27</a> shows a typical flow diagram of a TEG regeneration system
 where the rich TEG is pre-heated in the regenerator tower condenser and
 then heated in the rich/lean glycol exchanger, then passing through an
 expansion vessel where most of the entrained hydrocarbons are separated
 (vaporized) and removed from the process.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/27 image.jpg" style="width:85.0%" />
-<figcaption>TEG System Flow Diagram</figcaption>
+<figure data-latex-placement="h" id="figure-27">
+<img src="../Figures/Chap_9/Figure_27_Flow_Diagram_of_a_TEG_System.jpg" style="width:85.0%" />
+<figcaption>Figure 27: Flow Diagram of a TEG System</figcaption>
 </figure>
 <p>The rich glycol is then filtered (carbon filter followed by cartridge
 filter) to remove remaining hydrocarbons and solids (e.g. corrosion
@@ -1416,10 +1403,10 @@ as reference. For offshore projects, a dew point of <span
 class="math inline">\(-5^{\circ}\text{C}\)</span> is commonly adopted.
 Based on experimental data, it is possible to correlate the absorber
 working temperature and TEG concentration with the dew point of the
-treated gas as shown in Figure 28.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/28 image.png" style="width:70.0%" />
-<figcaption>Dew Point of Treated Gas</figcaption>
+treated gas as shown in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-28">Figure 28</a>.</p>
+<figure data-latex-placement="h" id="figure-28">
+<img src="../Figures/Chap_9/Figure_28_Dew_Point_of_Treated_Gas.png" style="width:70.0%" />
+<figcaption>Figure 28: Dew Point of Treated Gas</figcaption>
 </figure>
 <p>The commonly used lean TEG concentration is 98<span>,</span>7 wt%
 (i.e., 1<span>,</span>3% water content), as it can be achieved at
@@ -1435,7 +1422,7 @@ increases since water is transferred from the gas phase (decreasing
 <span class="math inline">\(V\)</span>) to the liquid phase (increasing
 <span class="math inline">\(L\)</span>). As both effects happen
 simultaneously, they cancel each other, keeping the absorption factor
-constant, which validates the previously developed equations.</p>
+constant, which validates the previously developed <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-105">equations</a>.</p>
 <p>Typical values for the TEG circulation rate, which approach the
 economic optimum, range between 15 and 40 liters of TEG per kg of water
 absorbed. Higher values result in very large regenerators, high energy
@@ -1456,13 +1443,13 @@ considered. Dehydration at pressures above the critical point avoids
 condensate or foam formation in the bed. Moreover, at higher pressures,
 there is less water to remove, reducing the required TEG flow rate and
 consequently the regenerator size.</p>
-<p>Figure 29 shows a typical offshore gas processing plant. The light
+<p><a class="reference-link" href="Chapters/chapter_9_draft.html#figure-29">Figure 29</a> shows a typical offshore gas processing plant. The light
 dashed lines indicate gas streams directed to the flare. This is used to
 burn off gas that cannot be compressed or in emergency situations when
 production is stopped and the plant needs to be depressurized.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/29 image.png" style="width:70.0%" />
-<figcaption>Offshore Gas Processing with Dehydration</figcaption>
+<figure data-latex-placement="h" id="figure-29">
+<img src="../Figures/Chap_9/Figure_29_Offshore_Gas_Processing_with_Dehydration.png" style="width:70.0%" />
+<figcaption>Figure 29: Offshore Gas Processing with Dehydration</figcaption>
 </figure>
 <p>When other contaminants need to be removed, the technologies
 discussed in this chapter should be used according to their
@@ -1489,7 +1476,7 @@ m³/day @ 20°C and 101,3 kPa</p>
 <p>Molar mass of TEG: 150 kg/kmol</p>
 <p>Molar mass of water: 18 kg/kmol</p>
 <p>Constant <span class="math inline">\(K = 0{,}00102\)</span> for the
-equation <span class="math inline">\(y = Kx\)</span></p>
+<a class="reference-link" href="Chapters/chapter_9_draft.html#inline-equation-y-kx">equation</a> <span class="math inline" id="inline-equation-y-kx">\(y = Kx\)</span></p>
 </div>
 <p>Since the unit is not meeting the specification, calculate the number
 of ideal stages and the minimum flow rate needed to meet the
@@ -1497,59 +1484,59 @@ specification. Indicate which other operational parameters can be
 adjusted to improve absorber efficiency.</p>
 <p><strong>Solution:</strong></p>
 <p>Determining the number of theoretical stages:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-106">\[\begin{equation*}
 y_0 = 1200 \text{ mg/std m}^3 = 0{,}0016 \text{ molar}
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-107">\[\begin{equation*}
 y_{NP+1} = 67{,}746 \text{ mg/std m}^3 = 0{,}0000890 \text{ molar}
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-108">\[\begin{equation*}
 x_0 = \frac{\frac{0{,}01}{18}}{\frac{0{,}01}{18} + \frac{0{,}99}{150}} =
 0{,}0776
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-109">\[\begin{equation*}
 \rho = \left(\frac{0{,}01}{1000} + \frac{0{,}99}{1120}\right)^{-1} =
 1149 \text{ kg/m}^3
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-110">\[\begin{equation*}
 M = \left(\frac{0{,}01}{18} + \frac{0{,}99}{150}\right)^{-1} = 140
 \text{ kg/kmol}
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-111">\[\begin{equation*}
 V = \frac{6 \cdot 10^6 \cdot 101{,}3}{8{,}314 \cdot 293{,}15} \cdot
 \frac{1}{24} = 10391 \text{ kmol/h}
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-112">\[\begin{equation*}
 V_s = V (1 - y_{NP+1}) = 10391 (1 - 0{,}0016) = 10374 \text{ kmol/h}
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-113">\[\begin{equation*}
 L = 7 \cdot \frac{\rho}{M} = 7 \cdot \frac{1149}{140} = 56{,}03 \text{
 kmol/h}
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-114">\[\begin{equation*}
 L_s = L (1 - x_0) = 56{,}03 (1 - 0{,}0776) = 51{,}68 \text{ kmol/h}
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-115">\[\begin{equation*}
 A = \frac{L_s}{V_s \cdot K} = \frac{51{,}68}{10374 \cdot 0{,}00102} =
 4{,}903
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-116">\[\begin{equation*}
 E_a = \frac{y_{N+1} - y_1}{y_{N+1} - K \cdot x_0} = \frac{0{,}000089 -
 0{,}0016}{0{,}000089 - 0{,}00102 \cdot 0{,}0776} = 0{,}99323
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-117">\[\begin{equation*}
 N = \frac{\ln\left(\frac{E_a - A}{A(E_a - 1)}\right)}{\ln(A)} =
 \frac{\ln\left(\frac{0{,}99323 - 4{,}903}{4{,}903(0{,}99323 -
 1)}\right)}{\ln(4{,}903)} = 3
 \end{equation*}\]</span></p>
 <p>Now, with the number of stages determined, calculate the TEG flow
 required to achieve a gas humidity of 63 mg/std m³.</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-118">\[\begin{equation*}
 y_4 = 63 \text{ mg/std m}^3 = 0{,}00008278 \text{ molar}
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-119">\[\begin{equation*}
 E_a = \frac{y_4-y_1}{y_4-k\cdot x_0}= \frac{0{,}00008278 -
 0{,}0016}{0{,}00008278 - 0{,}00102 \cdot 0{,}0776} = 0{,}9974
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-120">\[\begin{equation*}
 E_a = \frac {A^{N+1}-A}{A^{N+1}-1}= \frac{A^4 - A}{A^4 - 1} = 0{,}9974
-\end{equation*}\]</span> Solving the equation numerically, a value for A
-is: <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> Solving the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-121">equation</a> numerically, a value for A
+is: <span class="math display" id="equation-block-121">\[\begin{equation*}
     A = 6{,}9012
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-122">\[\begin{equation*}
 L_s = A \cdot V_s \cdot K = 6{,}9012 \cdot 10374 \cdot 0{,}00102 =
 72{,}74 \text{ kmol/h}
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-123">\[\begin{equation*}
 L = \frac{L_s}{1 - x_0} = \frac{72{,}74}{1 - 0{,}0776} = 78{,}87 \text{
 kmol/h}
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-124">\[\begin{equation*}
 q_{TEG} = L \cdot \frac{M}{\rho} = 78{,}87 \cdot \frac{140}{1119} =
 9{,}85 \text{ m}^3/\text{h}
 \end{equation*}\]</span></p>
@@ -1581,8 +1568,8 @@ These are aluminosilicate crystals whose crystalline structure acts as a
 sieve, allowing contaminant molecules (such as water) of smaller
 diameter to be retained, while larger hydrocarbon molecules pass
 through.</p>
-<p>Molecular sieves are substances whose crystalline structures (Figure
-30) have pores appropriately sized for the physical adsorption of small
+<p>Molecular sieves are substances whose crystalline structures (<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-30">Figure
+30</a>) have pores appropriately sized for the physical adsorption of small
 polar molecules such as water, H<sub>2</sub>S, or CO<sub>2</sub>. They
 are formed from sodium or calcium aluminosilicates (e.g.,
 Na<sub>12</sub>[(AlO<sub>2</sub>)(SiO<sub>2</sub>)]). By varying the
@@ -1592,9 +1579,9 @@ types and formulations of sieves with various selectivities. However,
 since CO<sub>2</sub>, H<sub>2</sub>O, and H<sub>2</sub>S molecules have
 similar sizes and polarities, they compete during adsorption, affecting
 performance.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/30 image.png" style="width:60.0%" />
-<figcaption>Molecular Sieve</figcaption>
+<figure data-latex-placement="h" id="figure-30">
+<img src="../Figures/Chap_9/Figure_30_Molecular_Sieve.png" style="width:60.0%" />
+<figcaption>Figure 30: Molecular Sieve</figcaption>
 </figure>
 <p>The dehydration process using molecular sieves is reversible,
 allowing sieve regeneration, typically done by passing hot dry gas. It
@@ -1603,7 +1590,7 @@ operation (e.g., 8, 12, 16 hours). After this period, a heated gas
 stream (up to 290°C) passes through the sieve to regenerate it in a
 process known as desorption (removal of water adhered to the sieve
 surface).</p>
-<p>Figure 31 shows a complete molecular sieve dehydration system. The
+<p><a class="reference-link" href="Chapters/chapter_9_draft.html#figure-31">Figure 31</a> shows a complete molecular sieve dehydration system. The
 unit consists of three adsorption towers, two operating and one
 regenerating.</p>
 <p>The gas to be dehydrated is first cleaned in vessels and coalescing
@@ -1613,17 +1600,17 @@ gas is dehydrated and proceeds to the next system after being filtered
 to retain fine sieve particles.</p>
 <p>After the sieve saturation period, the bed is isolated for
 regeneration.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/31 image.png" style="width:70.0%" />
-<figcaption>Molecular Sieve System Flow Diagram</figcaption>
+<figure data-latex-placement="h" id="figure-31">
+<img src="../Figures/Chap_9/Figure_31_Molecular_Sieve_System_Flow_Diagram.png" style="width:70.0%" />
+<figcaption>Figure 31: Molecular Sieve System Flow Diagram</figcaption>
 </figure>
-<p>Figure 32 shows an example of a 12-hour dehydration cycle with 6
+<p><a class="reference-link" href="Chapters/chapter_9_draft.html#figure-32">Figure 32</a> shows an example of a 12-hour dehydration cycle with 6
 hours for regeneration, cooling, and standby. The dark segments
 represent regeneration, cooling, and standby, while the light segments
 represent dehydration.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/32 image.png" style="width:40.0%" />
-<figcaption>Regeneration Cycle</figcaption>
+<figure data-latex-placement="h" id="figure-32">
+<img src="../Figures/Chap_9/Figure_32_Regeneration_Cycle.png" style="width:40.0%" />
+<figcaption>Figure 32: Regeneration Cycle</figcaption>
 </figure>
 <p>In the example, the regeneration gas stream is a portion of already
 dehydrated gas, which must be compressed to overcome system pressure
@@ -1650,18 +1637,18 @@ adsorption rate decreases as saturation is approached, this effect
 becomes more pronounced over time. After saturation, the bed layer no
 longer performs adsorption. Consequently, three zones are formed: an
 equilibrium zone, an adsorption zone, and an active zone. The adsorption
-zone features a concentration gradient, as shown in Figure 33.<br />
+zone features a concentration gradient, as shown in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-33">Figure 33</a>.<br />
 </p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/33 image.jpg" style="width:40.0%" />
-<figcaption>Adsorption Profile in Bed</figcaption>
+<figure data-latex-placement="h" id="figure-33">
+<img src="../Figures/Chap_9/Figure_33_Adsorption.jpg" style="width:40.0%" />
+<figcaption>Figure 33: Adsorption</figcaption>
 </figure>
 <p>When the mass transfer zone reaches the end of the bed, the solute
 concentration in the gas outlet stream increases following this
 concentration profile.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/34 image.png" style="width:100.0%" />
-<figcaption>Concentration Profile in Adsorption Bed</figcaption>
+<figure data-latex-placement="h" id="figure-34">
+<img src="../Figures/Chap_9/Figure_34_Concentration_Profile_in_an_Adsorption_Bed.png" style="width:100.0%" />
+<figcaption>Figure 34: Concentration Profile in an Adsorption Bed</figcaption>
 </figure>
 <p>This curve, called the breakthrough curve, can be obtained by
 continuously measuring the solute concentration. In industrial plants,
@@ -1703,7 +1690,7 @@ dehydration using molecular sieves. Thus, assuming a constant adsorption
 zone, we seek to determine the breakthrough curve.</p>
 <p>The residence time of any section of the adsorption zone in the bed
 is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-125">\[\begin{equation}
 t_s = \frac{M_s}{V_s}
 \end{equation}\]</span></p>
 <p>As a certain time is required to form the adsorption zone at the
@@ -1711,51 +1698,51 @@ beginning of operation, we subtract it from the total time. Then, <span
 class="math inline">\(t_s - t_f\)</span> represents the time the zone
 travels through the bed after forming. The accumulated mass during the
 saturation interval is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-126">\[\begin{equation}
 M_a = M_s - M_b
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-127">\[\begin{equation}
 t_a = \frac{M_a}{V_s}
 \end{equation}\]</span></p>
 <p>The bed depth will be traversed after <span
 class="math inline">\(\frac{t_s - t_f}{t_a}\)</span> shifts of length
 <span class="math inline">\(z_a\)</span>:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-128">\[\begin{equation}
 z = z_a \cdot \frac{t_s - t_f}{t_a}
 \end{equation}\]</span></p>
 <p>or:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-129">\[\begin{equation}
 z_a = z \cdot \frac{t_a}{t_s - t_f}
 \end{equation}\]</span></p>
 <p>The solute mass in the adsorption zone corresponds to:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-130">\[\begin{equation*}
 \int_{M_b}^{M_s} Y \, dM
 \end{equation*}\]</span></p>
 <p>The final section of the bed could still adsorb the mass related to
 the difference up to <span class="math inline">\(Y_1\)</span>:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-131">\[\begin{equation*}
 \int_{M_b}^{M_s} (Y_1 - Y) \, dM
 \end{equation*}\]</span></p>
 <p>The unused adsorption capacity in this region as a fraction of total
 capacity is:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-132">\[\begin{equation*}
 f = \frac{\int_{M_b}^{M_s} (Y_1 - Y) \, dM}{M_a Y_1}
 \end{equation*}\]</span></p>
 <p>Then <span class="math inline">\(t_f\)</span> is given by:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-133">\[\begin{equation*}
 t_f = (1 - f)t_a
 \end{equation*}\]</span></p>
 <p>We can now express the adsorption zone length as:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-134">\[\begin{equation}
 z_a = z \cdot \frac{M_a}{M_s - (1 - f)M_a}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-135">\[\begin{equation}
 F = z \cdot \frac{(z - z_a)A \rho_b X_1 + z_a A \rho_b (1 - f)X_1}{z A
 \rho_b X_1} = \frac{z - f z_a}{z}
 \end{equation}\]</span></p>
 <p>The adsorption process is analogous to packed-bed absorption
 presented earlier. To reuse the methodology, we consider a moving
-coordinate system with the adsorption zone stationary (Figure 35). In
+coordinate system with the adsorption zone stationary (<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-35">Figure 35</a>). In
 this model, the solid bed moves vertically at the right velocity to keep
 the adsorption zone fixed. The solute-free gas stream <span
 class="math inline">\(V_s\)</span> flows countercurrent. The solid
@@ -1766,54 +1753,54 @@ with the incoming gas, and the gas leaving the bottom has zero
 concentration (all solute removed). This implies an infinite tower—a
 simplification used because the focus here is on the adsorption zone
 length and endpoint concentrations.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/35 image.jpg" style="width:27.0%" />
-<figcaption>Representation of Adsorption Zone</figcaption>
+<figure data-latex-placement="h" id="figure-35">
+<img src="../Figures/Chap_9/Figure_35_Representation_of_Adsorption_Zone.jpg" style="width:27.0%" />
+<figcaption>Figure 35: Representation of Adsorption Zone</figcaption>
 </figure>
 <p>The operating line can be obtained from the mass balance between the
 tower base and an intermediate position in the adsorption zone (dashed
 line in the figure):</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-136">\[\begin{equation}
 L_s X_2 + V_s Y = L_s X + V_s Y_2
 \end{equation}\]</span></p>
 <p>As <span class="math inline">\(Y_2\)</span> and <span
 class="math inline">\(X_2\)</span> are zero:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-137">\[\begin{equation}
 V_s Y = L_s X
 \end{equation}\]</span></p>
 <p>Mass transfer in the gas phase over an infinitesimal volume element
 is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-138">\[\begin{equation}
 d(V_s Y) = K_Y a(Y - Y^*) \, dz
 \end{equation}\]</span></p>
 <p>whose integration between 0 and <span
 class="math inline">\(z_a\)</span> yields:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-139">\[\begin{equation}
 z_{a} = \int_{0}^{z_{a}} dz = \frac{V_{s}}{K_{y} a} \int_{Y_{b}}^{Y_{s}}
 \frac{dY}{(Y - Y^{*})} = H_{OG} N_{OG}
 \end{equation}\]</span></p>
 <p>Integrating between 0 and an intermediate position within the
 adsorption zone, where the concentration is <span
 class="math inline">\(Y\)</span>, we get:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-140">\[\begin{equation}
 z_{Y} = \int_{0}^{z_{a}} dz = \frac{V_{s}}{K_{y} a} \int_{Y_{b}}^{Y}
 \frac{dY}{(Y - Y^{*})}
 \end{equation}\]</span></p>
 <p>Assuming that <span class="math inline">\(H_{OG} = \frac{V_{s}}{K_{y}
 a}\)</span> remains constant despite changes in concentration, we
 have:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-141">\[\begin{equation}
 \frac{z_{Y}}{z_{a}} = \frac{\int_{Y_{b}}^{Y} \frac{dY}{(Y -
 Y^{*})}}{\int_{Y_{b}}^{Y_{s}} \frac{dY}{(Y - Y^{*})}}
 \end{equation}\]</span></p>
-<p>The equation above allows the determination of the thickness of the
-adsorption zone through numerical integration. Figure <a
-href="#fig:adsorber" data-reference-type="ref"
+<p>The <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-141">equation</a> above allows the determination of the thickness of the
+adsorption zone through numerical integration. Figure <a class="reference-link"
+href="Chapters/chapter_9_draft.html#fig:adsorber" data-reference-type="ref"
 data-reference="fig:adsorber">8</a> shows a typical fixed-bed adsorber
 setup.</p>
 <figure id="fig:adsorber" data-latex-placement="h">
-<img src="Chapter 9/imagem 36 - rotacionada.png" style="width:30.0%" />
-<figcaption>Adsorber with Screen and Ceramic Balls</figcaption>
+<img src="../Figures/Chap_9/Figure_36_Adsorber_with_Screen_and_Ceramic_Balls.png" style="width:30.0%" />
+<figcaption>Figure 36: Adsorber with Screen and Ceramic Balls</figcaption>
 </figure>
 <p>The dehydration processes described using glycol (Physical
 Absorption) and Molecular Sieves (Physical Adsorption) cover the entire
@@ -1832,13 +1819,13 @@ have:</p>
 <li><p>Bed cooling = 4,5 hours;</p></li>
 <li><p>Stand-by = 2,5 hours.</p></li>
 </ul>
-<p>In the design, the following equation can be adopted for calculating
+<p>In the design, the following <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-142">equation</a> can be adopted for calculating
 gas velocity (Campbell):</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-142">\[\begin{equation}
 v = \frac{A}{\sqrt{\rho_{\text{gás}}}}
 \end{equation}\]</span></p>
 <p>Where the velocity is in m/min, and:</p>
-<p><span class="math display">\[A =
+<p><span class="math display" id="equation-block-143">\[A =
 \begin{cases}
 67 &amp; \text{(spheres 1/8)} \\
 48 &amp; \text{(spheres 1/16)}
@@ -1853,12 +1840,12 @@ hydrocarbons may lead to coke formation during regeneration, which is
 one of the main causes of premature loss of bed efficiency. Therefore,
 the project must ensure an adequate dew point for the gas to be
 dehydrated.</p>
-<p>Figure <a href="#fig:capacity" data-reference-type="ref"
+<p>Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:capacity" data-reference-type="ref"
 data-reference="fig:capacity">9</a> shows a typical capacity vs. time
 curve.</p>
 <figure id="fig:capacity" data-latex-placement="h">
-<img src="Chapter 9/37 image.png" style="width:55.0%" />
-<figcaption>Capacity as a Function of Time</figcaption>
+<img src="../Figures/Chap_9/Figure_37_Capacity_as_a_Function_of_Time.png" style="width:55.0%" />
+<figcaption>Figure 37: Capacity as a Function of Time</figcaption>
 </figure>
 <p><strong>9.3 REMOVAL OF CO<sub>2</sub> AND H<sub>2</sub>S</strong></p>
 <p>CO<sub>2</sub> and H<sub>2</sub>S contaminants are called "acid
@@ -1897,14 +1884,14 @@ capable of achieving very low acid gas levels (a few ppm) in the treated
 gas. The process is similar to glycol absorption, using absorber and
 regenerator towers. Absorption is favored by high pressures and low
 temperatures, while regeneration is carried out at high temperatures and
-low pressures, as shown in the block diagram in Figure 38.</p>
+low pressures, as shown in the block diagram in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-38">Figure 38</a>.</p>
 <p>For natural gas streams with CO<sub>2</sub> content up to 10%,
 absorption with amines is usually the best technical-economic solution.
 This differs from TEG processes because of the high solute concentration
 and the chemical reaction between the amine and CO<sub>2</sub>.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/38 image.jpg" style="width:90.0%" />
-<figcaption>H<sub>2</sub>S Exposure Limits</figcaption>
+<figure data-latex-placement="h" id="figure-38">
+<img src="../Figures/Chap_9/Figure_38_Amine_Absorption_Process.jpg" style="width:90.0%" />
+<figcaption>Figure 38: Amine Absorption Process</figcaption>
 </figure>
 <p>Just like TEG, acid gas removal with amines is carried out between
 the 2nd and 3rd stages of compression.</p>
@@ -1930,15 +1917,15 @@ its concentration and the pressure. The membrane material is designed to
 selectively allow CO<sub>2</sub> molecules to pass while repelling
 hydrocarbons. However, due to its small size, methane molecules also
 partially permeate. Higher pressures increase the permeation of both
-CO<sub>2</sub> and methane. Figure <a href="#fig:membrane_perm_order"
+CO<sub>2</sub> and methane. Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:membrane_perm_order"
 data-reference-type="ref"
 data-reference="fig:membrane_perm_order">10</a> shows an illustrative
 example of chemical species ordered by decreasing permeability in
 commercial membranes. Note that different membrane types may follow a
 different permeability order.</p>
 <figure id="fig:membrane_perm_order" data-latex-placement="h">
-<img src="Chapter 9/39 image.png" style="width:60.0%" />
-<figcaption>Permeation in Membranes</figcaption>
+<img src="../Figures/Chap_9/Figure_39_Permeation_in_Membranes.png" style="width:60.0%" />
+<figcaption>Figure 39: Permeation in Membranes</figcaption>
 </figure>
 <p>As CO<sub>2</sub> permeates the membrane, this stream loses pressure.
 Being polymeric, these membranes have operational pressure limitations
@@ -1952,26 +1939,26 @@ prevent condensate formation, the gas dew point is typically specified
 between 5°C and 10°C, using a Joule-Thomson system upstream of the
 membranes. Alternatively, the gas may be heated. The treated gas
 pressure drop is usually small, around 2 bar.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/40 image.png" style="width:40.0%" />
-<figcaption>Hollow Fiber Membrane</figcaption>
+<figure data-latex-placement="h" id="figure-40">
+<img src="../Figures/Chap_9/Figure_40_Hollow_Fiber_Membrane.png" style="width:40.0%" />
+<figcaption>Figure 40: Hollow Fiber Membrane</figcaption>
 </figure>
-<p>Figure <a href="#fig:membrane_unit" data-reference-type="ref"
+<p>Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:membrane_unit" data-reference-type="ref"
 data-reference="fig:membrane_unit">11</a> shows a simplified diagram of
 a membrane unit for CO<sub>2</sub> removal. If a CO<sub>2</sub> content
 lower than 3% is required in the treated gas, the process can be
 combined with amine treatment: membranes for bulk separation followed by
 polishing with amines.</p>
 <figure id="fig:membrane_unit" data-latex-placement="h">
-<img src="Chapter 9/41 image.png" style="width:70.0%" />
-<figcaption>CO<sub>2</sub> Removal Unit Using Membranes</figcaption>
+<img src="../Figures/Chap_9/Figure_41_CO2_Removal_Unit_with_Membranes.png" style="width:70.0%" />
+<figcaption>Figure 41: CO2 Removal Unit with Membranes</figcaption>
 </figure>
 <p><strong>Example.</strong> Consider a gas stream with 17%
 CO<sub>2</sub> that must be reduced to 5%. A membrane supplier informs
 you that, under these conditions, the permeate will contain 48%
 CO<sub>2</sub>. Determine the treated and permeate flow rates for a feed
 of 5 MM Nm<sup>3</sup>/d:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-144">\[\begin{equation*}
 \begin{array}{l}
 F_{CO_2} = G_{CO_2} + P_{CO_2} \\
 F y_{F} = G y_{G} + P y_{P} \\
@@ -1987,11 +1974,11 @@ P = 1{,}37\;\text{MMm}^3/\text{d} \\
 \end{equation*}\]</span></p>
 <p>The membrane permeation rate can be modeled analogously to a heat
 transfer process:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-145">\[\begin{equation}
 L_{i} = U_{i} A \Delta \pi_{i}
 \end{equation}\]</span></p>
 <p>Where:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-146">\[\begin{equation}
 \Delta \pi_{i} = \frac{\Delta p_{1} - \Delta p_{2}}{\ln
 \left(\frac{\Delta p_{1}}{\Delta p_{2}} \right)}
 \end{equation}\]</span></p>
@@ -2019,7 +2006,7 @@ class="math inline">\(\alpha \mathrm{Fe}_2\mathrm{O}_3 \cdot
 \mathrm{H}_2\mathrm{O}\)</span>), so temperatures must stay below their
 decomposition temperature (i.e., <span
 class="math inline">\(&lt;49\,^{\circ}\text{C}\)</span>).</p>
-<p>Quemical Reaction: <span class="math display">\[\begin{equation*}
+<p>Quemical Reaction: <span class="math display" id="equation-block-147">\[\begin{equation*}
 \mathrm{Fe}_2\mathrm{O}_3 + 3 \mathrm{H}_2\mathrm{S} \rightarrow
 \mathrm{Fe}_2\mathrm{S}_3 + 3 \mathrm{H}_2\mathrm{O}
 \end{equation*}\]</span></p>
@@ -2033,13 +2020,12 @@ is the need to define a destination for the regenerated gas
 but this produces SO<sub>3</sub>, which can react with water to form
 sulfuric acid (H<sub>2</sub>SO<sub>4</sub>) when released into the
 atmosphere.</p>
-<p>Figure 42 shows a schematic of an H<sub>2</sub>S removal unit with
+<p><a class="reference-link" href="Chapters/chapter_9_draft.html#figure-42">Figure 42</a> shows a schematic of an H<sub>2</sub>S removal unit with
 chemical adsorption (usually with iron or zinc oxides), used in onshore
 units and more recently applied in some offshore units</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/42 image.png" style="width:85.0%" />
-<figcaption>H<sub>2</sub>S Removal Unit (Desulfurization) with Solid
-Bed</figcaption>
+<figure data-latex-placement="h" id="figure-42">
+<img src="../Figures/Chap_9/Figure_42_H2S_Removal_Unit_Desulfurization_with_Solid_Bed.png" style="width:85.0%" />
+<figcaption>Figure 42: H2S Removal Unit Desulfurization with Solid Bed</figcaption>
 </figure>
 <p>In this unit, the gas contaminated with H<sub>2</sub>S is sent to
 vessels containing the solid reactive beds, after first passing through
@@ -2068,7 +2054,7 @@ antibacterial agents may be injected along with scavengers.</p>
 necessary specifications. The configuration may vary greatly depending
 on whether the field produces associated or non-associated gas.</p>
 <p><strong>9.4.1 Associated Gas Fields</strong></p>
-<p>Figure <a href="#fig:oil_gas_processing" data-reference-type="ref"
+<p>Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:oil_gas_processing" data-reference-type="ref"
 data-reference="fig:oil_gas_processing">12</a> shows a flowchart example
 of an oil and gas processing plant. The gas streams from the flashes
 occurring in the three-phase and two-phase separators are directed to
@@ -2085,8 +2071,8 @@ pressure of the main compressor. The final pressure of the compression
 system is the one required to ensure gas flow up to the UPGN operating
 pressure (between 40 and 70 bar).</p>
 <figure id="fig:oil_gas_processing" data-latex-placement="h">
-<img src="Chapter 9/43 image.jpg" style="width:90.0%" />
-<figcaption>Oil and Gas Processing</figcaption>
+<img src="../Figures/Chap_9/Figure_43_Gas_and_Oil_Processing.jpg" style="width:90.0%" />
+<figcaption>Figure 43: Gas and Oil Processing</figcaption>
 </figure>
 <p>When additional contaminants need to be removed, the technologies
 presented in this chapter should be applied according to their
@@ -2099,7 +2085,7 @@ processing plant must operate at high pressure, increasing capital
 costs. When wells are dry-completed, heat exchange between the produced
 fluids and seawater is low. As a result, the temperature of the produced
 fluids is relatively high, usually above the hydrate formation boundary.
-When the completion is wet (Figure <a href="#fig:wet_completion"
+When the completion is wet (Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:wet_completion"
 data-reference-type="ref" data-reference="fig:wet_completion">13</a>),
 the produced fluid exchanges heat with seawater, reaching lower
 temperatures, which typically leads to hydrate formation in production
@@ -2109,8 +2095,8 @@ commonly initiated by injecting glycol (MEG) into the wells. Therefore,
 the plant includes a three-phase separator to separate gas, condensate,
 and the rich MEG phase (typically 60% MEG and 40% water).</p>
 <figure id="fig:wet_completion" data-latex-placement="h">
-<img src="Chapter 9/44 image.png" style="width:60.0%" />
-<figcaption>Gas Field with Wet Completion</figcaption>
+<img src="../Figures/Chap_9/Figure_44_Gas_Production_Field_with_Wet_Completion.png" style="width:60.0%" />
+<figcaption>Figure 44: Gas Production Field with Wet Completion</figcaption>
 </figure>
 <p>Depending on reservoir pressure and water depth, the plant feed may
 reach low temperatures due to pressure losses (Joule-Thomson effect)
@@ -2119,7 +2105,7 @@ from the rich MEG phase. In plants where the inlet temperature is low
 (<span class="math inline">\(&lt;50^{\circ}\text{C}\)</span>), heating
 is required, and a liquid residence time of at least 30 minutes is
 recommended in the three-phase separator. The rich MEG is sent for
-regeneration. Figure <a href="#fig:gas_field_processing"
+regeneration. Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:gas_field_processing"
 data-reference-type="ref"
 data-reference="fig:gas_field_processing">14</a> illustrates the main
 processes used in gas fields.</p>
@@ -2128,10 +2114,10 @@ condensate, and rich MEG. Since the MEG volume is usually small compared
 to the condensate and gas, three-phase separation with a boot is
 typically used to better control the MEG-condensate interface.</p>
 <figure id="fig:gas_field_processing" data-latex-placement="h">
-<img src="Chapter 9/45 image.png" style="width:70.0%" />
-<figcaption>Gas Field Processing Schematic</figcaption>
+<img src="../Figures/Chap_9/Figure_45_Schematic_of_Gas_Field_Processing.png" style="width:70.0%" />
+<figcaption>Figure 45: Schematic of Gas Field Processing</figcaption>
 </figure>
-<p>Condensate processing (Figure <a href="#fig:condensate_processing"
+<p>Condensate processing (Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:condensate_processing"
 data-reference-type="ref"
 data-reference="fig:condensate_processing">15</a>) consists of
 dehydration since it is usually mixed with gas for pipeline export. The
@@ -2141,8 +2127,8 @@ costs. Dehydration is done via stripping with dry gas. The gas effluent
 water, which is then sent to the water treatment system. The gas is sent
 to the gas processing unit.</p>
 <figure id="fig:condensate_processing" data-latex-placement="h">
-<img src="Chapter 9/46 image.jpg" style="width:70.0%" />
-<figcaption>Processing in Non-Associated Gas Fields</figcaption>
+<img src="../Figures/Chap_9/Figure_46_Non_Associated_Gas_Field_Processing.jpg" style="width:70.0%" />
+<figcaption>Figure 46: Non Associated Gas Field Processing</figcaption>
 </figure>
 <p><strong>Hydrate Prevention with MEG</strong></p>
 <p>In non-associated gas fields, hydrate formation in production lines
@@ -2164,7 +2150,7 @@ recover residual MEG from the brine.</p>
 vacuum operation is common in the regeneration tower. Up to 97%
 regeneration can be achieved, but values around 80% are typically used
 to avoid hydrates while reducing energy consumption.</p>
-<p>The MEG regeneration process (Figure <a href="#fig:meg_regeneration"
+<p>The MEG regeneration process (Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:meg_regeneration"
 data-reference-type="ref" data-reference="fig:meg_regeneration">16</a>)
 differs from the TEG process because of salt entrainment. Thus, rich MEG
 undergoes vacuum distillation to separate it from the brine. The gas
@@ -2172,12 +2158,12 @@ phase (H<sub>2</sub>O + MEG) is sent to a distillation column with a top
 condenser to liquefy MEG and separate it from water. The brine is sent
 to centrifuges for MEG recovery.</p>
 <figure id="fig:meg_regeneration" data-latex-placement="h">
-<img src="Chapter 9/47 image.jpg" style="width:60.0%" />
-<figcaption>MEG Regeneration</figcaption>
+<img src="../Figures/Chap_9/Figure_47_MEG_Regeneration.jpg" style="width:60.0%" />
+<figcaption>Figure 47: MEG Regeneration</figcaption>
 </figure>
 <p><strong>9.5 NATURAL GAS PROCESSING UNIT (UPGN)</strong></p>
-<p>In UPGNs, gas is fractionated into several products (Figure <a
-href="#fig:upgn_fractions" data-reference-type="ref"
+<p>In UPGNs, gas is fractionated into several products (Figure <a class="reference-link"
+href="Chapters/chapter_9_draft.html#fig:upgn_fractions" data-reference-type="ref"
 data-reference="fig:upgn_fractions">17</a>), such as Residual Gas (or
 Natural Gas, or Sales Gas), Liquefied Petroleum Gas (LPG), and Light
 Naphtha. These fractions predominantly contain the following components:
@@ -2185,12 +2171,12 @@ Sales Gas (C1 and C2), LPG (C3 and C4), and Light Naphtha (C5+). These
 are predominant components because the separation is not perfect—there
 are always mixtures within the fractions. Where petrochemical units use
 ethane for polyethylene production, UPGNs separate ethane from residual
-gas. Otherwise, ethane may be added to the sales gas<a href="#fn1"
+gas. Otherwise, ethane may be added to the sales gas<a href="Chapters/chapter_9_draft.html#fn1"
 class="footnote-ref" id="fnref1"
 role="doc-noteref"><sup>1</sup></a>.</p>
 <figure id="fig:upgn_fractions" data-latex-placement="h">
-<img src="Chapter 9/48 image.png" style="width:75.0%" />
-<figcaption>Main Fractionations Performed in UPGNs</figcaption>
+<img src="../Figures/Chap_9/Figure_48_Main_Fractionation_Processes_in_NGL_Processing_Plants.png" style="width:75.0%" />
+<figcaption>Figure 48: Main Fractionation Processes in NGL Processing Plants</figcaption>
 </figure>
 <p>The liquid generated from the partial condensation of gas is called
 NGL (Natural Gas Liquid). When methane is cooled to liquefaction, the
@@ -2198,26 +2184,26 @@ resulting liquid is known as LNG (Liquefied Natural Gas).</p>
 <p>Since the exported gas from production units contains heavy
 components (C3+), their condensation in pipelines is common. Slug
 catchers are used to separate gas and liquid phases before processing.
-Figure <a href="#fig:upgn_processing" data-reference-type="ref"
+Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:upgn_processing" data-reference-type="ref"
 data-reference="fig:upgn_processing">18</a> shows an example UPGN
 processing system where gas is fractionated into sales gas (mostly
 methane) and ethane (C2), and the condensate is separated into LPG and
 C5+.</p>
 <figure id="fig:upgn_processing" data-latex-placement="h">
-<img src="Chapter 9/49 image.png" style="width:75.0%" />
-<figcaption>Processing in UPGNs</figcaption>
+<img src="../Figures/Chap_9/Figure_49_Processing_in_an_NGL_Plant.png" style="width:75.0%" />
+<figcaption>Figure 49: Processing in an NGL Plant</figcaption>
 </figure>
 <p>Condensate accumulated in pipelines is removed using pigs, and all
-condensate must be collected in slug catchers (Figure <a
-href="#fig:slug_catchers" data-reference-type="ref"
+condensate must be collected in slug catchers (Figure <a class="reference-link"
+href="Chapters/chapter_9_draft.html#fig:slug_catchers" data-reference-type="ref"
 data-reference="fig:slug_catchers">19</a>) before being sent to the UPGN
 for processing.</p>
 <p>From the slug catchers, the gas phase is sent to the UPGN, and the
 liquid phase is sent to the Natural Gas Condensate Processing Unit
 (UPCGN).</p>
 <figure id="fig:slug_catchers" data-latex-placement="h">
-<img src="Chapter 9/50 image.png" style="width:60.0%" />
-<figcaption>Condensate Slug Catchers</figcaption>
+<img src="../Figures/Chap_9/Figure_50_Condensate_Collectors_Slug_Catchers.png" style="width:60.0%" />
+<figcaption>Figure 50: Condensate Collectors Slug Catchers</figcaption>
 </figure>
 <p>Methane and ethane, being lighter, accumulate in the gas phase.
 Propane and butane distribute between the gas and liquid phases, while
@@ -2235,7 +2221,7 @@ Depending on the gas inlet pressure, recompression may be required.</p>
 been replaced by Turboexpansion, and will not be described here.</p>
 <p><strong>9.5.1 Joule-Thomson</strong></p>
 <p>The Joule-Thomson process was described in Section 9.1.3 on
-Condensate Removal (Figure 12). It is considered a dew point adjustment
+Condensate Removal (<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-12">Figure 12</a>). It is considered a dew point adjustment
 process and is one of the simplest and lowest-capital solutions. The
 Joule-Thomson effect refers to the gas temperature drop due to pressure
 reduction across a control valve.</p>
@@ -2251,7 +2237,7 @@ temperatures involved, hydrate formation must be prevented—this can be
 done by injecting MEG at cold points or dehydrating the gas using TEG,
 molecular sieves, or silica gel.</p>
 <p>An example of Simple Refrigeration application in UPGNs is shown in
-Figure <a href="#fig:simple_refrig" data-reference-type="ref"
+Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:simple_refrig" data-reference-type="ref"
 data-reference="fig:simple_refrig">20</a>. As with Joule-Thomson, the
 natural gas stream exchanges heat with cold process streams—specifically
 in a gas-gas exchanger and a propane chiller.</p>
@@ -2262,8 +2248,8 @@ sent to regeneration, the gas is compressed and exported, and the NGL is
 sent to further fractionation where LPG and natural gasoline (C5+) can
 be produced.</p>
 <figure id="fig:simple_refrig" data-latex-placement="h">
-<img src="Chapter 9/51 image.jpg" style="width:60.0%" />
-<figcaption>UPGN with Simple Refrigeration</figcaption>
+<img src="../Figures/Chap_9/Figure_51_NGL_Plant_with_Simple_Refrigeration.jpg" style="width:60.0%" />
+<figcaption>Figure 51: NGL Plant with Simple Refrigeration</figcaption>
 </figure>
 <p>The deethanizer and debutanizer towers are distillation columns. Take
 the debutanizer, for example: at the top of the tower, above the feed
@@ -2276,7 +2262,7 @@ to assume a top temperature of around 45 °C. The top pressure
 corresponds to the bubble pressure at that temperature. Likewise, the
 bottom liquid stream is vaporized to recover C3 and C4 that may be
 present in it.</p>
-<p>Figure 52 presents an example of a propane refrigeration cycle with
+<p><a href="Chapters/chapter_9_draft.html#prop_refrig_system">Figure 52</a> presents an example of a propane refrigeration cycle with
 dual-stage compression and an economizer.</p>
 <p>In this cycle, propane is evaporated at constant pressure and
 temperature in a chiller-type heat exchanger, in this case, a gas
@@ -2285,9 +2271,8 @@ liquid propane, and is then compressed in two stages and condensed. The
 condensed propane is accumulated in a vessel and sent to the
 economizer.</p>
 <figure id="prop_refrig_system" data-latex-placement="h">
-<img src="Chapter 9/52 image.png" style="width:60.0%" />
-<figcaption>Typical Flowchart of a Propane Refrigeration
-System</figcaption>
+<img src="../Figures/Chap_9/Figure_52_Typical_Flow_Diagram_of_a_Propane_Refrigeration_System.png" style="width:60.0%" />
+<figcaption>Figure 52: Typical Flow Diagram of a Propane Refrigeration System</figcaption>
 </figure>
 <p>At the inlet of the economizer vessel, the pressure of the liquid
 stream is reduced to match the discharge pressure of the first
@@ -2337,9 +2322,9 @@ cooling system before being compressed for transportation, as its
 temperature is very low. Generally, the first compression stage is
 powered by the turbo-expander and is followed by another compressor
 responsible for generating most of the processed gas pressure.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/53 image.jpg" style="width:70.0%" />
-<figcaption>UPGN with Turbo Expansion</figcaption>
+<figure data-latex-placement="h" id="figure-53">
+<img src="../Figures/Chap_9/Figure_53_NGL_Plant_with_Turbo_Expansion.jpg" style="width:70.0%" />
+<figcaption>Figure 53: NGL Plant with Turbo Expansion</figcaption>
 </figure>
 <p>The demethanizer column is a distillation column that differs from
 others by:</p>
@@ -2355,12 +2340,11 @@ inlet natural gas by exchanging heat with the descending NGL;</p></li>
 </ul>
 <p>Typical operating conditions of a demethanizer include temperatures
 between -115°C and -110°C and pressures between 14 bar and 28 bar.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/54 image.png" style="width:60.0%" />
-<figcaption>(a) Towers in a UPGN (dig2188) (b) LPG Spheres
-(d9137)</figcaption>
+<figure data-latex-placement="h" id="figure-54">
+<img src="../Figures/Chap_9/Figure_54_Towers_in_an_NGL_Plant_and_LPG_Spheres.png" style="width:60.0%" />
+<figcaption>Figure 54: Towers in an NGL Plant and LPG Spheres</figcaption>
 </figure>
-<p>In the entropy versus enthalpy diagram shown in Figure 55, a
+<p>In the entropy versus enthalpy diagram shown in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-55">Figure 55</a>, a
 comparison is made between the isentropic process (closely approximating
 turbo-expansion) and the isenthalpic process (approximating
 Joule-Thomson expansion) for a gas initially at <span
@@ -2369,10 +2353,9 @@ class="math inline">\(p_1 = 862\,\mathrm{kPa}\)</span> expanded to a
 pressure <span class="math inline">\(p_2 = 138\,\mathrm{kPa}\)</span>.
 The final temperature differs depending on the isentropic and
 isenthalpic process limits.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/55 image.png" style="width:52.0%" />
-<figcaption>Comparison between Isentropic and Isenthalpic
-Processes</figcaption>
+<figure data-latex-placement="h" id="figure-55">
+<img src="../Figures/Chap_9/Figure_55_Comparison_between_Isentropic_and_Isenthalpic_Processes.png" style="width:52.0%" />
+<figcaption>Figure 55: Comparison between Isentropic and Isenthalpic Processes</figcaption>
 </figure>
 <p>The cost of a turbo-expansion unit is the highest among the three
 processes mentioned because it requires special steels to ensure the
@@ -2383,10 +2366,10 @@ ranges from 40 to 90 bar.</p>
 <p><strong>Example 1</strong>. An offshore production system sends
 natural gas to a Simple Refrigeration UPGN. After passing through
 Separator 1, the gas stream is cooled and sent to Separator 2, as shown
-in the flowchart in Figure 56.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/56 image.jpg" style="width:60.0%" />
-<figcaption>Separator in UPGN</figcaption>
+in the flowchart in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-56">Figure 56</a>.</p>
+<figure data-latex-placement="h" id="figure-56">
+<img src="../Figures/Chap_9/Figure_56_Separator_in_an_NGL_Plant.jpg" style="width:60.0%" />
+<figcaption>Figure 56: Separator in an NGL Plant</figcaption>
 </figure>
 <p>The natural gas arrives at the UPGN at 40 bar, which is the working
 pressure of Separators 1 and 2. The composition (molar percentage) of
@@ -2472,8 +2455,8 @@ specified pressure of 40 bar and <span class="math inline">\(y_{C1} =
 trial and error. The fundamentals of flash calculations were discussed
 in Chapter 2. For each trial temperature, values of <span
 class="math inline">\(K_i\)</span> must satisfy the Rachford-Rice
-equation:</p>
-<p><span class="math display">\[\begin{equation*}
+<a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-148">equation</a>:</p>
+<p><span class="math display" id="equation-block-148">\[\begin{equation*}
 \sum y_i - \sum x_i = \sum \frac{z_i (K_i - 1)}{\upsilon (K_i - 1) + 1}
 = 0
 \end{equation*}\]</span></p>
@@ -2601,28 +2584,28 @@ class="math inline">\(x_i\)</span></th>
 class="math inline">\(1 - \upsilon = 0{,}186\)</span>.</p>
 <p>Under standard conditions (1 atm and 20 ºC), the molar volume of the
 feed stream F is:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-149">\[\begin{equation*}
 \frac{RT}{p} = \frac{0{,}082 \cdot (273{,}15 + 20)}{1{,}033} = 23{,}27\
 \frac{m^3}{kmol}
 \end{equation*}\]</span></p>
 <p>The molar flow rates are:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-150">\[\begin{equation*}
 F = \frac{q_F}{RT/p} = \frac{5 \cdot 10^6}{23{,}27} = 214869\
 \frac{kmol}{d}
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-151">\[\begin{equation*}
 V = F \cdot \upsilon = 214869 \cdot 0{,}814 = 174903\ \frac{kmol}{d}
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-152">\[\begin{equation*}
 L = F \cdot (1 - \upsilon) = 214869 \cdot 0{,}186 = 39002\
 \frac{kmol}{d}
 \end{equation*}\]</span></p>
 <p>The volumetric flow rates are:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-153">\[\begin{equation*}
 q_V = \upsilon \cdot q_F = 0{,}814 \cdot 5 \cdot 10^6 = 4{,}07 \cdot
 10^6\ \frac{std\ m^3}{d}
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-154">\[\begin{equation*}
 q_L = \frac{M_B \cdot L}{\rho} = \frac{38{,}47 \cdot 39002}{800} = 1875\
 \frac{m^3}{d}
 \end{equation*}\]</span></p>
@@ -2649,13 +2632,13 @@ class="math inline">\(\mathrm{&lt;}~161~^\circ\)</span>C. In this case,
 the process is called cryogenic.</p>
 <p>Distillation columns perform both absorption (upper section) and
 stripping (bottom section), and can be understood as the combination of
-these two processes, as illustrated in Figure <a
-href="#fig:distillation" data-reference-type="ref"
+these two processes, as illustrated in Figure <a class="reference-link"
+href="Chapters/chapter_9_draft.html#fig:distillation" data-reference-type="ref"
 data-reference="fig:distillation">22</a> below. Bottom reboilers and top
 condensers assist in this task.</p>
 <figure id="fig:distillation" data-latex-placement="h">
-<img src="Chapter 9/57 image.png" style="width:60.0%" />
-<figcaption>Absorption, Stripping, and Distillation Columns</figcaption>
+<img src="../Figures/Chap_9/Figure_57_Absorption_Stripping_and_Distillation_Towers.png" style="width:60.0%" />
+<figcaption>Figure 57: Absorption Stripping and Distillation Towers</figcaption>
 </figure>
 <p>For the design of distillation columns, there are currently
 sophisticated computational routines that take into account the various
@@ -2683,45 +2666,45 @@ streams are incorporated into the liquid and vapor streams that flow
 through the column. Assuming the feed enters the column between stages
 <span class="math inline">\(f\)</span> and <span
 class="math inline">\(f+1\)</span>, we then have:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-155">\[\begin{equation}
 V_{f+1} = V_F + V_{f+1}&#39;
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-156">\[\begin{equation}
 L_{f}&#39; = L_F + L_f
 \end{equation}\]</span></p>
 <p>The overall mass balance of the upper section of the column (dashed
-in Figure <a href="#fig:absorption" data-reference-type="ref"
+in Figure <a class="reference-link" href="Chapters/chapter_9_draft.html#fig:absorption" data-reference-type="ref"
 data-reference="fig:absorption">23</a>) with the lower boundary at tray
 <span class="math inline">\(n\)</span> is given by:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-157">\[\begin{equation}
 V_{n+1} = L_n + D
 \end{equation}\]</span></p>
 <p>The component mass balance in the upper section of the column is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-158">\[\begin{equation}
 V_{n+1} \, y_{n+1} = L_n \, x_n + D \, x_D
 \end{equation}\]</span></p>
 <p>From which we conclude:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-159">\[\begin{equation}
 y_{n+1} = \frac{L_n}{V_{n+1}} x_n + \frac{D}{V_{n+1}} x_D
 \end{equation}\]</span></p>
 <figure id="fig:absorption" data-latex-placement="h">
-<img src="Chapter 9/imagem 58 - rotacionada.png" style="width:80.0%" />
-<figcaption>Mass Balance in the Absorption Region</figcaption>
+<img src="../Figures/Chap_9/Figure_58_Balance_in_the_Absorption_Section.png" style="width:80.0%" />
+<figcaption>Figure 58: Balance in the Absorption Section</figcaption>
 </figure>
 <p>McCabe and Thiele assumed that the flow rates of the liquid and vapor
-streams are constant along the column, as shown in Figure <a
-href="#fig:absorption" data-reference-type="ref"
+streams are constant along the column, as shown in Figure <a class="reference-link"
+href="Chapters/chapter_9_draft.html#fig:absorption" data-reference-type="ref"
 data-reference="fig:absorption">23</a>(b). In this case, the previous
-equation becomes:</p>
-<p><span class="math display">\[\begin{equation}
+<a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-159">equation</a> becomes:</p>
+<p><span class="math display" id="equation-block-160">\[\begin{equation}
 y_{n+1} = \frac{L}{V} x_n + \frac{D}{V} x_D
 \end{equation}\]</span></p>
 <p>Substituting <span class="math inline">\(D = V - L\)</span>:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-161">\[\begin{equation}
 y_{n+1} = \frac{L}{V} x_n + \left(1 - \frac{L}{V} \right) x_D
 \end{equation}\]</span></p>
 <p>In a graph of <span class="math inline">\(y\)</span> versus <span
-class="math inline">\(x\)</span>, the top section equation represents a
+class="math inline">\(x\)</span>, the top section <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-161">equation</a> represents a
 straight line, called the operating line, with slope (angular
 coefficient) <span class="math inline">\(\frac{L}{V}\)</span> and <span
 class="math inline">\(y\)</span>-intercept (at <span
@@ -2730,82 +2713,78 @@ class="math inline">\(\left(1 - \frac{L}{V} \right) x_D\)</span>.</p>
 <p>The McCabe-Thiele method proposes that the number of stages be
 determined graphically using the equilibrium curve (<span
 class="math inline">\(y\)</span> vs. <span
-class="math inline">\(x\)</span>), as shown in Figure 59a, starting from
+class="math inline">\(x\)</span>), as shown in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-59">Figure 59a</a>, starting from
 the distillate composition <span class="math inline">\(x_D\)</span>.
-Substituting this value into the operating line equation yields <span
+Substituting this value into the operating line <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-161">equation</a> yields <span
 class="math inline">\(y_1 = x_D\)</span>. With <span
 class="math inline">\(y_1\)</span>, one determines <span
-class="math inline">\(x_1\)</span> on the equilibrium curve (Figure
-59b). Substituting <span class="math inline">\(x_1\)</span> into the
+class="math inline">\(x_1\)</span> on the equilibrium curve (<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-59">Figure
+59b</a>). Substituting <span class="math inline">\(x_1\)</span> into the
 operating line then gives <span class="math inline">\(y_2\)</span>. This
-procedure continues through the absorption section, as shown in Figure
-59c.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/59 image.png" style="width:100.0%" />
-<figcaption>Construction of the McCabe-Thiele Diagram for the Absorption
-Section</figcaption>
+procedure continues through the absorption section, as shown in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-59">Figure
+59c</a>.</p>
+<figure data-latex-placement="h" id="figure-59">
+<img src="../Figures/Chap_9/Figure_59_Construction_of_McCabe_Thiele_Diagram_for_the_Absorption_Section.png" style="width:100.0%" />
+<figcaption>Figure 59: Construction of McCabe Thiele Diagram for the Absorption Section</figcaption>
 </figure>
-<figure data-latex-placement="h">
-<img src="Chapter 9/imagem 60 - rotacionada.png" style="width:85.0%" />
-<figcaption>Mass Balance in the Stripping Section of the
-Column</figcaption>
+<figure data-latex-placement="h" id="figure-60">
+<img src="../Figures/Chap_9/Figure_60_Balance_in_the_Tower_Stripping_Section.png" style="width:85.0%" />
+<figcaption>Figure 60: Balance in the Tower Stripping Section</figcaption>
 </figure>
 <p>Similarly, the mass balance around stage <span
-class="math inline">\(m\)</span> in the bottom section (Figure 60) leads
+class="math inline">\(m\)</span> in the bottom section (<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-60">Figure 60</a>) leads
 to:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-162">\[\begin{equation}
 y_{m} = \frac{L&#39;}{V&#39;} x_{m-1} - \frac{B&#39;}{V&#39;} x_{B}
 \end{equation}\]</span></p>
 <p>Substituting <span class="math inline">\(B = L&#39; -
 V&#39;\)</span>, we obtain:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-163">\[\begin{equation}
 y_{m} = \frac{L&#39;}{V&#39;} x_{m-1} + \left(1 -
 \frac{L&#39;}{V&#39;}\right) x_{B}
 \end{equation}\]</span></p>
 <p>For the stripping section, the same reasoning applies. Starting from
-<span class="math inline">\(x_{B}\)</span>, the diagram in Figure 61 is
+<span class="math inline">\(x_{B}\)</span>, the diagram in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-61">Figure 61</a> is
 constructed.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/61 image.png" style="width:53.0%" />
-<figcaption>Construction of the McCabe-Thiele Diagram for the Stripping
-Section</figcaption>
+<figure data-latex-placement="h" id="figure-61">
+<img src="../Figures/Chap_9/Figure_61_Construction_of_McCabe_Thiele_Diagram_for_the_Stripping_Section.png" style="width:53.0%" />
+<figcaption>Figure 61: Construction of McCabe Thiele Diagram for the Stripping Section</figcaption>
 </figure>
 <p>The total number of stages results from combining the absorption and
-stripping diagrams, as shown in Figure 62. Note that there are multiple
+stripping diagrams, as shown in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-62">Figure 62</a>. Note that there are multiple
 possible paths. The feed stage corresponds to the intersection point of
 the operating lines.</p>
-<figure data-latex-placement="h">
-<p><img src="Chapter 9/62.1 image.png" style="width:33.0%"
-alt="image" /> <img src="Chapter 9/62.2 image.png" style="width:33.0%"
-alt="image" /> <img src="Chapter 9/62.3 image.png" style="width:33.0%"
+<figure data-latex-placement="h" id="figure-62">
+<p><img src="../Figures/Chap_9/Figure_62_Feed_Position_Stages_2_3_and_5_1.png" style="width:33.0%"
+alt="image" /> <img src="../Figures/Chap_9/Figure_62_Feed_Position_Stages_2_3_and_5_2.png" style="width:33.0%"
+alt="image" /> <img src="../Figures/Chap_9/Figure_62_Feed_Position_Stages_2_3_and_5_3.png" style="width:33.0%"
 alt="image" /></p>
-<figcaption>(a) Feed Location: Stage 2, (b) Stage 3, (c) Stage
-5</figcaption>
+<figcaption>Figure 62: Feed Position Stages 2 3 and 5</figcaption>
 </figure>
 <p><strong>Feed Operating Line</strong>. Consider that the intersection
 of the operating lines for the absorption and stripping sections occurs
 at stage <span class="math inline">\(f\)</span>, at point <span
 class="math inline">\((x_{f}, y_{f})\)</span>. In this case, the top and
-bottom section mass balance equations are, respectively:</p>
-<p><span class="math display">\[\begin{equation}
+bottom section mass balance <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-164">equations</a> are, respectively:</p>
+<p><span class="math display" id="equation-block-164">\[\begin{equation}
 V y_{f} = L x_{f-1} + D x_{D}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-165">\[\begin{equation}
 V&#39; y_{f} = L&#39; x_{f-1} - B x_{B}
 \end{equation}\]</span></p>
-<p>Subtracting the equations:</p>
-<p><span class="math display">\[\begin{equation}
+<p>Subtracting the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-166">equations</a>:</p>
+<p><span class="math display" id="equation-block-166">\[\begin{equation}
 (V - V&#39;) y_{f} = (L - L&#39;) x_{f-1} + D x_{D} + B x_{B}
 \end{equation}\]</span></p>
 <p>Since the overall component balance for the column is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-167">\[\begin{equation}
 D x_{D} + B x_{B} = F z
 \end{equation}\]</span></p>
 <p>Then:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-168">\[\begin{equation}
 (V - V&#39;) y_{f} = (L - L&#39;) x_{f-1} + Fz
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-169">\[\begin{equation}
 \frac{V - V&#39;}{F} y_{f} = \frac{L - L&#39;}{F} x_{f-1} + z
 \end{equation}\]</span></p>
 <p>If we consider that the feed is two-phase, then: <span
@@ -2817,14 +2796,14 @@ class="math display">\[\begin{equation*}
 \upsilon = \frac{V_{F}}{F} = \frac{V&#39; - V}{F}, \quad \upsilon - 1 =
 \frac{L_{F}}{F} = \frac{L&#39; - L}{F}
 \end{equation*}\]</span></p>
-<p>Then the equation becomes:</p>
-<p><span class="math display">\[\begin{equation}
+<p>Then the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-170">equation</a> becomes:</p>
+<p><span class="math display" id="equation-block-170">\[\begin{equation}
 y_{f} = -\frac{1 - \upsilon}{\upsilon} x_{f-1} + \frac{1}{\upsilon} z
 \end{equation}\]</span></p>
-<p>The above equation represents the <strong>feed operating
+<p>The above <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-170">equation</a> represents the <strong>feed operating
 line</strong>, which defines the set of points where the operating lines
 from the absorption and stripping sections intersect. This has the same
-form as the flash equation presented in Chapter 2, where the physical
+form as the flash <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-170">equation</a> presented in Chapter 2, where the physical
 state of the feed was discussed.</p>
 <p>If the feed is two-phase, then its liquid and vapor fractions will be
 added to the internal streams <span class="math inline">\(L\)</span> and
@@ -2835,7 +2814,7 @@ the other hand, if it is superheated (above its dew point), it will
 vaporize part of the liquid stream L.</p>
 <p>In practice, the feed may be either subcooled or superheated. From
 the energy balance, it is demonstrated (Wankat, 2012) that the
-parameter: <span class="math display">\[\begin{equation*}
+parameter: <span class="math display" id="equation-block-171">\[\begin{equation*}
 q = 1 - \upsilon
 \end{equation*}\]</span> corresponds to the heat required to convert one
 mole of feed into saturated vapor, divided by the molar latent heat of
@@ -2850,16 +2829,15 @@ class="math inline">\(N\)</span> is related to the reflux ratio <span
 class="math inline">\(L\)</span>, and there are infinite combinations
 that can result in the desired separation, as illustrated in the figure
 (a) below.</p>
-<figure data-latex-placement="h">
-<p><img src="Chapter 9/63.1 image.png" style="width:43.0%"
-alt="image" /> <img src="Chapter 9/63.2 image.png" style="width:43.0%"
+<figure data-latex-placement="h" id="figure-63">
+<p><img src="../Figures/Chap_9/Figure_63_Theoretical_Stages_vs_Reflux_Ratio_and_Feed_Operating_Line_1.png" style="width:43.0%"
+alt="image" /> <img src="../Figures/Chap_9/Figure_63_Theoretical_Stages_vs_Reflux_Ratio_and_Feed_Operating_Line_2.png" style="width:43.0%"
 alt="image" /></p>
-<figcaption>(a) Number of Theoretical Stages vs Reflux Ratio (b) Feed
-Operating Line</figcaption>
+<figcaption>Figure 63: Theoretical Stages vs Reflux Ratio and Feed Operating Line</figcaption>
 </figure>
 <p>The reflux rate alters the L/V ratio in the column. In this case, the
 intersection points of the operating lines shift, but all these points
-will lie along the feed operating line, as shown in Figure 63(b).</p>
+will lie along the feed operating line, as shown in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-63">Figure 63</a>(b).</p>
 <p>It is intuitive to see that the minimum number of theoretical stages
 corresponds to the condition where the reflux ratio is maximum. The
 theoretical performance limits of the column lie between two extremes:
@@ -2874,28 +2852,28 @@ the equilibrium curve at the feed composition <span
 class="math inline">\(x_{F}\)</span>, leading to an infinite number of
 stages. These are not practical conditions, but theoretical references.
 Figures (a) and (b) below illustrate these two scenarios.</p>
-<figure data-latex-placement="h">
-<p><img src="Chapter 9/64.1 image.png" style="width:43.0%"
-alt="image" /> <img src="Chapter 9/64.2 image.png" style="width:43.0%"
+<figure data-latex-placement="h" id="figure-64">
+<p><img src="../Figures/Chap_9/Figure_64_Total_Reflux_and_Minimum_Reflux_1.png" style="width:43.0%"
+alt="image" /> <img src="../Figures/Chap_9/Figure_64_Total_Reflux_and_Minimum_Reflux_2.png" style="width:43.0%"
 alt="image" /></p>
-<figcaption>(a) Total Reflux (b) Minimum Reflux</figcaption>
+<figcaption>Figure 64: Total Reflux and Minimum Reflux</figcaption>
 </figure>
 <p>At the minimum reflux condition, the mole fractions <span
 class="math inline">\(x\)</span> and <span
 class="math inline">\(y\)</span> near tray <span
 class="math inline">\(n\)</span> become very close. This is known as the
 "pinch point", where:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-172">\[\begin{equation}
 x_{n-1} = x_{n} = x_{n+1}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-173">\[\begin{equation}
 y_{n-1} = y_{n} = y_{n+1}
 \end{equation}\]</span></p>
 <p><strong>9.6.2 Height of Distillation Columns – FUG
 Method</strong></p>
 <p>Based on the McCabe-Thiele method, several other <em>short-cut</em>
 methods have been developed. One of them is called the FUG method, named
-after the Fenske, Underwood, and Gilliland equations. Unlike the
+after the Fenske, Underwood, and Gilliland <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-173">equations</a>. Unlike the
 McCabe-Thiele method, the FUG method applies to mixtures with more than
 two components. In this methodology, only two substances (key
 components) are considered to distribute between the top and bottom
@@ -2917,7 +2895,7 @@ minimum reflux ratio <span
 class="math inline">\(R_{\text{min}}\)</span>, and the minimum number of
 stages <span class="math inline">\(N_{\text{min}}\)</span> as
 follows:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-174">\[\begin{equation}
 \frac{N - N_{\text{min}}}{N + 1} = 0,75 \left[1 - \left(\frac{R -
 R_{\text{min}}}{R + 1} \right)^{0,566} \right]
 \end{equation}\]</span></p>
@@ -2931,9 +2909,9 @@ class="math inline">\(L/D\)</span> = reflux ratio</p>
 class="math inline">\(L_{\text{min}}/D\)</span> = minimum reflux
 ratio</p>
 <p>To estimate the minimum number of stages <span
-class="math inline">\(N_{\text{min}}\)</span>, the Fenske equation is
+class="math inline">\(N_{\text{min}}\)</span>, the Fenske <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-175">equation</a> is
 used:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-175">\[\begin{equation}
 N_{\text{min}} = \frac{\log \left[\left(\frac{x_{LK}}{x_{HK}}
 \right)_{D} \left(\frac{x_{HK}}{x_{LK}} \right)_{B} \right]}{\log
 \bar{\alpha}_{LK,HK}}
@@ -2949,7 +2927,7 @@ relative volatility between LK and HK</p>
 is a parameter widely used to characterize the difficulty of separating
 components. The average relative volatility of the column between LK and
 HK is defined as:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-176">\[\begin{equation}
 \bar{\alpha}_{LK,HK} = \frac{\bar{K}_{LK}}{\bar{K}_{HK}}
 \end{equation}\]</span></p>
 <p>Since the <span class="math inline">\(K\)</span> values vary with
@@ -2960,147 +2938,146 @@ using different means (arithmetic, geometric, etc.), and the <span
 class="math inline">\(K_i\)</span> values for each component (as
 introduced in Chapter 2) are needed for this calculation.</p>
 <p>To calculate <span class="math inline">\(R_{\text{min}}\)</span>,
-Underwood’s equations are used. The actual reflux ratio <span
+Underwood’s <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-177">equations</a> are used. The actual reflux ratio <span
 class="math inline">\(R\)</span> is estimated by multiplying <span
 class="math inline">\(R_{\text{min}}\)</span> by a factor:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-177">\[\begin{equation*}
 R = \text{factor} \cdot R_{\text{min}}
 \end{equation*}\]</span></p>
 <p>It is recommended that this factor be between 1,2 and 1,5. Underwood
-derived his equations for the condition of minimum reflux. Under this
+derived his <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-177">equations</a> for the condition of minimum reflux. Under this
 condition, the operating lines intersect at a stage, say <span
 class="math inline">\(n\)</span>.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/65 image.jpg" style="width:45.0%" />
-<figcaption>Mass Balance in the Absorption Region</figcaption>
+<figure data-latex-placement="h" id="figure-65">
+<img src="../Figures/Chap_9/Figure_65_Balance_in_the_Absorption_Section.jpg" style="width:45.0%" />
+<figcaption>Figure 65: Balance in the Absorption Section</figcaption>
 </figure>
 <p>In this condition, the mass balance for the absorption section
-(Figure 65) for all components <span class="math inline">\(i\)</span>
+(<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-65">Figure 65</a>) for all components <span class="math inline">\(i\)</span>
 is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-178">\[\begin{equation}
 V_{\text{min}} \cdot y_{n+1,i} = L_{\text{min}} \cdot x_{n,i} + D \cdot
 x_{D,i}
 \end{equation}\]</span></p>
 <p>Dividing by <span class="math inline">\(V_{\text{min}} \cdot
 y_{n+1,i}\)</span>, we get:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-179">\[\begin{equation}
 1 - \frac{L_{\text{min}} \cdot x_{n,i}}{V_{\text{min}} \cdot y_{n+1,i}}
 = \frac{D \cdot x_{D,i}}{V_{\text{min}} \cdot y_{n+1,i}}
 \end{equation}\]</span></p>
 <p>And:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-180">\[\begin{equation}
 V_{\text{min}} \cdot y_{n+1,i} = \frac{D \cdot x_{D,i}}{1 -
 \frac{L_{\text{min}} \cdot x_{n,i}}{V_{\text{min}} \cdot y_{n+1,i}}}
 \end{equation}\]</span></p>
 <p>The equilibrium condition for component <span
 class="math inline">\(i\)</span> at stage <span
 class="math inline">\(n+1\)</span> is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-181">\[\begin{equation}
 y_{n+1,i} = K_{i} \cdot x_{n+1,i}
 \end{equation}\]</span></p>
 <p>Then, under the minimum reflux (pinch point) condition, we can assume
 <span class="math inline">\(x_{n+1,i} \approx x_{n,i}\)</span> and the
-equation 9.127 becomes:</p>
-<p><span class="math display">\[\begin{equation}
+<a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-181">equation</a> <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-181">9.127</a> becomes:</p>
+<p><span class="math display" id="equation-block-182">\[\begin{equation}
 y_{n+1,i} = K_{i} \cdot x_{n,i}
 \end{equation}\]</span></p>
 <p>The equilibrium constant <span class="math inline">\(K_i\)</span> can
 be expressed using the relative volatility <span
 class="math inline">\(\alpha\)</span>, referring to a reference
 component. In this case, we take the heavy key (HK) as reference:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-183">\[\begin{equation}
 K_{i} = \alpha_{i,HK} \cdot K_{HK}
 \end{equation}\]</span></p>
-<p>Combining the 9.128 and 9.129 expressions, we obtain:</p>
-<p><span class="math display">\[\begin{equation}
+<p>Combining the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-182">9.128</a> and <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-183">9.129</a> expressions, we obtain:</p>
+<p><span class="math display" id="equation-block-184">\[\begin{equation}
 \frac{y_{n+1,i}}{x_{n,i}} = K_{i} = \alpha_{i,HK} \cdot K_{HK}
 \end{equation}\]</span></p>
-<p>Substituting the 9.130 equation into the 9.126 equation and summing
+<p>Substituting the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-184">9.130</a> <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-184">equation</a> into the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-180">9.126</a> <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-180">equation</a> and summing
 over all components <span class="math inline">\(i\)</span>:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-185">\[\begin{equation}
 \sum V_{\text{min}} \cdot y_{n+1,i} = \sum \frac{D \cdot x_{D,i}}{1 -
 \frac{L_{\text{min}}}{V_{\text{min}} \cdot \alpha_{i,HK} \cdot K_{HK}}}
 \end{equation}\]</span></p>
 <p>Recalling that <span class="math inline">\(\sum y_{n+1,i} =
-1\)</span>, the equation becomes:</p>
-<p><span class="math display">\[\begin{equation}
+1\)</span>, the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-186">equation</a> becomes:</p>
+<p><span class="math display" id="equation-block-186">\[\begin{equation}
 V_{\text{min}} = \sum \frac{\alpha_{i,HK} \cdot D \cdot
 x_{D,i}}{\alpha_{i,HK} - \frac{L_{\text{min}}}{V_{\text{min}} \cdot
 K_{HK}}}
 \end{equation}\]</span></p>
-<p>Similarly, for the stripping section (Figure 66), a corresponding
+<p>Similarly, for the stripping section (<a class="reference-link" href="Chapters/chapter_9_draft.html#figure-66">Figure 66</a>), a corresponding
 expression can be written:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-187">\[\begin{equation}
 -V&#39;_{\text{min}} = \sum \frac{\alpha&#39;_{i,HK} \cdot B \cdot
 x_{B,i}}{\alpha&#39;_{i,HK} -
 \frac{L&#39;_{\text{min}}}{V&#39;_{\text{min}} \cdot K&#39;_{HK}}}
 \end{equation}\]</span></p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/66 image.jpg" style="width:35.0%" />
-<figcaption>Mass Balance in the Stripping Section of the
-Column</figcaption>
+<figure data-latex-placement="h" id="figure-66">
+<img src="../Figures/Chap_9/Figure_66_Balance_in_the_Tower_Stripping_Section.jpg" style="width:35.0%" />
+<figcaption>Figure 66: Balance in the Tower Stripping Section</figcaption>
 </figure>
 <p>Assuming constant relative volatility along the column:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-188">\[\begin{equation}
 \alpha_{i,HK} = \alpha&#39;_{i,HK}
 \end{equation}\]</span></p>
 <p>Underwood argued that since the absorption factors <span
 class="math inline">\(L / VK\)</span> are uncertain, they can be
 represented by a parameter <span class="math inline">\(\phi\)</span>, so
 that:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-189">\[\begin{equation}
 \frac{L_{\text{min}}}{V_{\text{min}} \cdot K_{HK}} =
 \frac{L&#39;_{\text{min}}}{V&#39;_{\text{min}} \cdot K&#39;_{HK}} = \phi
 \end{equation}\]</span></p>
-<p>Substituting the 9.135 equation into the 9.132 equation:</p>
-<p><span class="math display">\[\begin{equation}
+<p>Substituting the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-189">9.135</a> <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-189">equation</a> into the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-186">9.132</a> <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-186">equation</a>:</p>
+<p><span class="math display" id="equation-block-190">\[\begin{equation}
 V_{\text{min}} = \sum \frac{\alpha_{i,HK} \cdot D \cdot
 x_{D,i}}{\alpha_{i,HK} - \phi} = L_{\text{min}} + D
 \end{equation}\]</span></p>
 <p>Dividing by <span class="math inline">\(D\)</span> gives the second
-Underwood equation:</p>
-<p><span class="math display">\[\begin{equation}
+Underwood <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-191">equation</a>:</p>
+<p><span class="math display" id="equation-block-191">\[\begin{equation}
 \sum \frac{\alpha_{i,HK} \cdot x_{D,i}}{\alpha_{i,HK} - \phi} =
 \frac{L_{\text{min}}}{D} + 1 = R_{\text{min}} + 1
 \end{equation}\]</span></p>
-<p>From 9.133 and 9.136 equations, we also find:</p>
-<p><span class="math display">\[\begin{equation}
+<p>From <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-187">9.133</a> and <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-190">9.136</a> <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-190">equations</a>, we also find:</p>
+<p><span class="math display" id="equation-block-192">\[\begin{equation}
 V_{\text{min}} - V&#39;_{\text{min}} = \sum \frac{\alpha_{i,HK} \cdot (D
 \cdot x_{D,i} + B \cdot x_{B,i})}{\alpha_{i,HK} - \phi}
 \end{equation}\]</span></p>
 <p>From the global mass balance:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-193">\[\begin{equation}
 D \cdot x_{D,i} + B \cdot x_{B,i} = F \cdot z_{i}
 \end{equation}\]</span></p>
-<p>So the 9.138 equation becomes:</p>
-<p><span class="math display">\[\begin{equation}
+<p>So the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-192">9.138</a> <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-192">equation</a> becomes:</p>
+<p><span class="math display" id="equation-block-194">\[\begin{equation}
 V_{\text{min}} - V&#39;_{\text{min}} = \sum \frac{\alpha_{i,HK} \cdot F
 \cdot z_{i}}{\alpha_{i,HK} - \phi}
 \end{equation}\]</span></p>
 <p>And recalling that for a two-phase feed:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-195">\[\begin{equation}
 F = V_{F} + L_{F}
 \end{equation}\]</span></p>
 <p>The mass balance around the feed stage gives:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-196">\[\begin{equation}
 V_{\text{min}} - V&#39;_{\text{min}} = V_{F}
 \end{equation}\]</span></p>
 <p>Thus:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-197">\[\begin{equation}
 V_{F} = \sum \frac{\alpha_{i,HK} \cdot F \cdot z_{i}}{\alpha_{i,HK} -
 \phi}
 \end{equation}\]</span></p>
 <p>And dividing by <span class="math inline">\(F\)</span>, we obtain the
-final expression of the first Underwood equation:</p>
-<p><span class="math display">\[\begin{equation}
+final expression of the first Underwood <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-198">equation</a>:</p>
+<p><span class="math display" id="equation-block-198">\[\begin{equation}
 \frac{V_{F}}{F} = \sum \frac{\alpha_{i,HK} \cdot z_{i}}{\alpha_{i,HK} -
 \phi}
 \end{equation}\]</span></p>
 <p>Where:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-199">\[\begin{equation*}
 \frac{V_{F}}{F} = 0 \quad \text{(at bubble point)}
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-200">\[\begin{equation*}
 \frac{V_{F}}{F} = 1 \quad \text{(at dew point)}
 \end{equation*}\]</span></p>
 <p>The following table shows typical values of number of trays, reflux
@@ -3158,15 +3135,15 @@ processing units (UPGNs):</p>
 <p>Unlike trays that have a specific path for liquid flow, packing fills
 the entire cross-sectional area of the column.</p>
 <p>For a packed column, height determination begins with a mass balance
-over the column, as shown in Figure 67. The absorption and stripping
+over the column, as shown in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-67">Figure 67</a>. The absorption and stripping
 sections have heights <span class="math inline">\(z_{A}\)</span> and
 <span class="math inline">\(z_{B}\)</span>, respectively.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/67 image.jpg" style="width:35.0%" />
-<figcaption>Mass Transfer in a Packed Distillation Column</figcaption>
+<figure data-latex-placement="h" id="figure-67">
+<img src="../Figures/Chap_9/Figure_67_Mass_Transfer_in_a_Distillation_Tower.jpg" style="width:35.0%" />
+<figcaption>Figure 67: Mass Transfer in a Distillation Tower</figcaption>
 </figure>
 <p>The mass transfer for an infinitesimal volume element is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-201">\[\begin{equation}
 A \, d(Vy) = N_{A} \, a \, A \, dz
 \end{equation}\]</span></p>
 <p>Where:</p>
@@ -3181,32 +3158,32 @@ column</p>
 </div>
 <p>Assuming <span class="math inline">\(V\)</span> is constant along the
 column:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-202">\[\begin{equation}
 d(Vy) = V \, dy
 \end{equation}\]</span></p>
 <p>The distillation process can be approximated by equimolar
 counter-diffusion, where vaporization of one species is accompanied by
-condensation of another. The fundamental equation for mass transfer
+condensation of another. The fundamental <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-203">equation</a> for mass transfer
 between points 1 and 2 is:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-203">\[\begin{equation}
 N_{A} = k&#39;_{y} (y_{1} - y_{2})
 \end{equation}\]</span></p>
 <p>where <span
 class="math inline">\(k&#39;_{y}=\frac{cD_{AB}}{z_2-z_1}\)</span></p>
 <p>From the general molar flux expression:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-204">\[\begin{equation}
 N_{A} = k&#39;_{y} (y_{i} - y)
 \end{equation}\]</span></p>
 <p>where y<sub>i</sub> = molar fraction at the gas-liquid interface. We
 obtain:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-205">\[\begin{equation}
 N_{A} = \frac{V \, dy}{a \, dz} = k&#39;_{y} (y_{i} - y)
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-206">\[\begin{equation}
 dz = \frac{V}{k&#39;_{y} \, a} \cdot \frac{dy}{(y_{i} - y)}
 \end{equation}\]</span></p>
 <p>Integrating over the absorption section:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-207">\[\begin{equation}
 \int_{0}^{z_{A}} dz = \int_{y_{q}}^{y_{2}} \frac{V}{k&#39;_{y} \, a}
 \cdot \frac{dy}{(y_{i} - y)}
 \end{equation}\]</span></p>
@@ -3215,7 +3192,7 @@ vapor composition obtained at the intersection of the material balance
 line with the <span class="math inline">\(q\)</span>-line. Since the
 first term of the integral on the right varies little with
 concentration, it can be taken out of the integral.</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-208">\[\begin{equation}
 z_{A} = \frac{V}{k&#39;_{y} \, a} \int_{y_{q}}^{y_{2}} \frac{dy}{(y_{i}
 - y)}
 \end{equation}\]</span></p>
@@ -3223,26 +3200,26 @@ z_{A} = \frac{V}{k&#39;_{y} \, a} \int_{y_{q}}^{y_{2}} \frac{dy}{(y_{i}
 <span class="math inline">\(H_{G}\)</span>, and the second to the number
 of gas-phase transfer units <span
 class="math inline">\(N_{G}\)</span>:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-209">\[\begin{equation}
 H_{G} = \frac{V}{k&#39;_{y} \, a}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-210">\[\begin{equation}
 N_{G} = \int_{y_{q}}^{y_{2}} \frac{dy}{(y_{i} - y)}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-211">\[\begin{equation}
 z_{A} = H_{G} \cdot N_{G}
 \end{equation}\]</span></p>
 <p>Similarly, for the liquid phase:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-212">\[\begin{equation}
 H_{L} = \frac{L}{k&#39;_{x} \, a}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-213">\[\begin{equation}
 N_{L} = \int_{x_{q}}^{x_{2}} \frac{dx}{(x - x_{i})}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-214">\[\begin{equation}
 z_{A} = H_{L} \cdot N_{L}
 \end{equation}\]</span></p>
-<p>For the stripping section, the same equations apply with integration
+<p>For the stripping section, the same <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-214">equations</a> apply with integration
 limits between <span class="math inline">\(y_{1}\)</span> and <span
 class="math inline">\(y_{q}\)</span> for <span
 class="math inline">\(N_{G}\)</span>, and <span
@@ -3250,50 +3227,50 @@ class="math inline">\(x_{1}\)</span> and <span
 class="math inline">\(x_{q}\)</span> for <span
 class="math inline">\(N_{L}\)</span>. Using global mass transfer
 coefficients:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-215">\[\begin{equation}
 z_{A} = H_{OG} \cdot N_{OG} = H_{OL} \cdot N_{OL}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-216">\[\begin{equation}
 H_{OG} = \frac{V}{k&#39;_{Oy} \, a}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-217">\[\begin{equation}
 H_{OL} = \frac{L}{k&#39;_{Ox} \, a}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-218">\[\begin{equation}
 N_{OG} = \int_{Y_{q}}^{Y_{2}} \frac{dy}{(y^{*} - y)}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-219">\[\begin{equation}
 N_{OL} = \int_{X_{q}}^{X_{2}} \frac{dx}{(x - x^{*})}
 \end{equation}\]</span></p>
 <p>From Chapter 2, we know:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-220">\[\begin{equation}
 \frac{1}{k&#39;_{Oy}} = \frac{1}{k&#39;_{y}} + \frac{m}{k&#39;_{x}}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-221">\[\begin{equation}
 \frac{1}{k&#39;_{Ox}} = \frac{1}{m \, k&#39;_{y}} + \frac{1}{k&#39;_{x}}
 \end{equation}\]</span></p>
 <p>Therefore:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-222">\[\begin{equation}
 H_{OG} = H_{G} + \frac{mV}{L} \cdot H_{L} = H_{G} + \lambda \cdot H_{L}
 \end{equation}\]</span></p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-223">\[\begin{equation}
 H_{OL} = H_{L} + \frac{L}{mV} \cdot H_{G} = H_{L} +
 \frac{H_{G}}{\lambda}
 \end{equation}\]</span></p>
 <p>Where:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display" id="equation-block-224">\[\begin{equation}
 m = \frac{y^* - y_{i}}{x - x_{i}}
 \end{equation}\]</span></p>
 <p><strong>Example 2:</strong> Following Example 1, the deethanizer
-column in Figure 68 must be designed. It receives the bottom stream from
+column in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-68">Figure 68</a> must be designed. It receives the bottom stream from
 Separator 2. Consider that ethane recovery in the top stream must be at
 least 90%. Methane, CO<sub>2</sub>, and N<sub>2</sub> do not distribute
 and are present only in the top stream. Propane recovery in the bottom
 stream must be at least 90%. Butane and heavier components do not
 distribute and are present only in the bottom stream.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/68 image.jpg" style="width:90.0%" />
-<figcaption>Separator and Deethanizer Column</figcaption>
+<figure data-latex-placement="h" id="figure-68">
+<img src="../Figures/Chap_9/Figure_68_Separator_and_Deethanizer.jpg" style="width:90.0%" />
+<figcaption>Figure 68: Separator and Deethanizer</figcaption>
 </figure>
 <p>Perform a mass balance and determine the reflux ratio and height of
 the deethanizer using the FUG method. Consider the following
@@ -3553,13 +3530,13 @@ class="math inline">\(x_{HK}\)</span></em> = 0,0500</p>
 <p><strong>Bottom:</strong> <em><span
 class="math inline">\(x_{LK}\)</span></em> = 0,0427 <em><span
 class="math inline">\(x_{HK}\)</span></em> = 0,4779</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-225">\[\begin{equation*}
 \bar{\alpha}_{LK,HK} = \frac{K_{LK}}{K_{HK}} = \frac{0,52}{0,135} =
 3,852
 \end{equation*}\]</span></p>
 <p>Calculation of minimum number of stages (<span
-class="math inline">\(N_{\min}\)</span>) using Fenske equation:</p>
-<p><span class="math display">\[\begin{equation*}
+class="math inline">\(N_{\min}\)</span>) using Fenske <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-226">equation</a>:</p>
+<p><span class="math display" id="equation-block-226">\[\begin{equation*}
 N_{\min} = \frac{\log
 \left[\left(\frac{x_{LK}}{x_{HK}}\right)_D\left(\frac{x_{HK}}{x_{LK}}\right)_B\right]}{\log
 \ \bar{\alpha}_{LK,HK}} = \frac{\log
@@ -3572,15 +3549,15 @@ parameter <span class="math inline">\(\Phi\)</span>, which lies between
 class="math inline">\(\alpha_{LK,HK}\)</span> (relative volatility of
 the light key). <span class="math inline">\(\Phi\)</span> is found by
 trial and error such that the sum on the right-hand side of Underwood’s
-first equation below is <span
+first <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-227">equation</a> below is <span
 class="math inline">\(\frac{V_{F}}{F}\)</span>. In this case, equals
 zero:<span class="math inline">\(\sum \frac{\alpha_{i,HK} \cdot
 z_{i}}{\alpha_{i,HK} - \phi} = 0\)</span></p>
 <p>In the table beneath we can see the result for various values of
-<span class="math inline">\(\Phi\)</span> for the Underwood equations.
+<span class="math inline">\(\Phi\)</span> for the Underwood <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-226">equations</a>.
 The convergency is obtained for <span
 class="math inline">\(\Phi=1.38\)</span>.</p>
-<p><span>Table: First and Second Underwood Equations</span></p>
+<p><span>Table: First and Second Underwood <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-226">Equations</a></span></p>
 <table>
 <thead>
 <tr>
@@ -3682,31 +3659,31 @@ class="math inline">\(\frac{\alpha_i x_i}{\alpha_i - \Phi}\)</span></th>
 </tr>
 </tbody>
 </table>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-227">\[\begin{equation*}
 R_{\min} = \frac{L_{\min}}{D} = 0,245
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-228">\[\begin{equation*}
 R = 1,35 \cdot R_{\min} = 0,3305
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-229">\[\begin{equation*}
 \frac{R - R_{\min}}{R + 1} = 0,0275
 \end{equation*}\]</span></p>
-<p>According to Gilliland’s equation for the calculation of the number
+<p>According to Gilliland’s <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-230">equation</a> for the calculation of the number
 of ideal equilibrium stages <span class="math inline">\(N\)</span>, we
 have:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-230">\[\begin{equation*}
 \frac{N - N_{\text{min}}}{N + 1} = 0{,}75 \left[1 - \left( \frac{R -
 R_{\text{min}}}{R + 1} \right)^{0{,}566} \right] = 0{,}591
 \end{equation*}\]</span></p>
 <p>Given that <span class="math inline">\(N = 11{,}56\)</span> (ideal
 stages with 100% efficiency). Considering 50% efficiency, the number of
 real stages will be:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-231">\[\begin{equation*}
 \frac{N}{\text{Ef}} = \frac{11{,}56}{0{,}5} = 23{,}12 \text{ stages}
 \end{equation*}\]</span></p>
 <p>Therefore, we should adopt 24 stages. As the spacing between stages
 is 0,6 meters, the height of the column will be:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-232">\[\begin{equation*}
 \text{height} = 0{,}6 \cdot 24 = 14{,}4 \text{ m}
 \end{equation*}\]</span></p>
 <p><strong>9.6.3 Diameter of Distillation Columns</strong></p>
@@ -3714,13 +3691,13 @@ is 0,6 meters, the height of the column will be:</p>
 necessary to maintain an ideal gas flow velocity in the column. In this
 case, the diameter is calculated from the cross-sectional area of the
 column:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-233">\[\begin{equation*}
 A = \frac{\pi D^2}{4} = \frac{V}{v}
 \end{equation*}\]</span></p>
 <p>To determine the maximum velocity for a tray column, the Souders and
-Brown equation can be used, similar to that used for gas-liquid
+Brown <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-234">equation</a> can be used, similar to that used for gas-liquid
 separators:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-234">\[\begin{equation*}
 v_{\text{MAX}} = K \sqrt{ \frac{\rho_L - \rho_G}{\rho_G} }
 \end{equation*}\]</span></p>
 <p>For sieve trays, for example, an initial estimate is <span
@@ -3730,27 +3707,27 @@ diameter is to ensure that the velocity is below the flooding velocity.
 Flooding occurs when the liquid blocks gas flow through the column. It
 is common to adopt a velocity between 60% and 80% of the flooding
 velocity.</p>
-<p>Starting from the equation (8.4) for the terminal velocity of a
+<p>Starting from the <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-235">equation</a> (8.4) for the terminal velocity of a
 droplet in a gas medium (adapted):</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-235">\[\begin{equation*}
 v = \sqrt{ \frac{4g \cdot d_p}{3} \cdot \frac{(\rho_L - \rho_G)}{\rho_G}
 }
 \end{equation*}\]</span></p>
-<p>Souders and Brown proposed the following equation for the flooding
+<p>Souders and Brown proposed the following <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-236">equation</a> for the flooding
 velocity:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-236">\[\begin{equation*}
 v_{\text{flooding}} = C_{SB} \left( \frac{\sigma}{20} \right)^{0{,}2}
 \cdot \sqrt{ \frac{(\rho_L - \rho_G)}{\rho_G} }
 \end{equation*}\]</span></p>
-<p>They developed the correlation in Figure 69 to determine <span
+<p>They developed the correlation in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-69">Figure 69</a> to determine <span
 class="math inline">\(C_{SB}\)</span>. This correlation was developed
 for an air-water system, which is why the term <span
 class="math inline">\(\left( \frac{\sigma}{20} \right)^{0{,}2}\)</span>
 was included as a correction for surface tension when using different
 fluids.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/69 image.png" style="width:70.0%" />
-<figcaption>Souders and Brown Correlation</figcaption>
+<figure data-latex-placement="h" id="figure-69">
+<img src="../Figures/Chap_9/Figure_69_Souders_and_Brown_Correlation.png" style="width:70.0%" />
+<figcaption>Figure 69: Souders and Brown Correlation</figcaption>
 </figure>
 <p>The abscissa ratio <span class="math inline">\(L\)</span>/<span
 class="math inline">\(V\)</span> in the graph above corresponds to the
@@ -3758,7 +3735,7 @@ mass flow rate ratio. However, in cases of total condensation, the mass
 flow rate ratio is identical to the molar flow rate ratio, since the
 molecular weight is the same for both streams. Therefore, in such cases,
 the following relation can be used:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-237">\[\begin{equation*}
 \frac{L}{V} = \frac{L}{L + D} = \frac{R}{R + 1}
 \end{equation*}\]</span></p>
 <p><strong>9.6.4 Condenser and Reboiler</strong></p>
@@ -3791,9 +3768,9 @@ gases</td>
 </table>
 <p>To determine the thermal loads of the top condenser and bottom
 reboiler of a distillation column, we must carry out the energy balance
-for the entire column. The total balance, represented in Figure 70,
+for the entire column. The total balance, represented in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-70">Figure 70</a>,
 is:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-238">\[\begin{equation*}
 Q_B - Q_C = h_F F - h_D D + h_B B
 \end{equation*}\]</span></p>
 <p>Where:</p>
@@ -3808,13 +3785,12 @@ distillate</p>
 product</p>
 <p><span class="math inline">\(h_F\)</span> – enthalpy of the feed</p>
 </div>
-<figure data-latex-placement="h">
-<img src="Chapter 9/70 image.png" style="width:50.0%" />
-<figcaption>(a) Energy Balance Entire Column (b) Bottom and
-Top</figcaption>
+<figure data-latex-placement="h" id="figure-70">
+<img src="../Figures/Chap_9/Figure_70_Energy_Balance_Entire_Tower_Bottom_and_Top.png" style="width:50.0%" />
+<figcaption>Figure 70: Energy Balance Entire Tower Bottom and Top</figcaption>
 </figure>
 <p>The energy balance for the condenser is:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-239">\[\begin{equation*}
 Q_C = L (h_L - h_V) + D (h_D - h_V)
 \end{equation*}\]</span></p>
 <p>Where:</p>
@@ -3823,36 +3799,36 @@ stream</p>
 <p><span class="math inline">\(h_V\)</span>: enthalpy of the vapor from
 the top tray</p>
 <p>Thus:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-240">\[\begin{equation*}
 Q_C = V h_V - L h_L - D h_D
 \end{equation*}\]</span></p>
 <p>Since <span class="math inline">\(h_D = h_L\)</span>, we get:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-241">\[\begin{equation*}
 Q_C = V h_V - L h_L - D h_L
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-242">\[\begin{equation*}
 Q_C = V h_V - (L + D) h_L
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-243">\[\begin{equation*}
 Q_C =Vh_V - Vh_L= V(h_V - h_L)
 \end{equation*}\]</span></p>
 <p>Calculation of the reboiler heat duty <span
 class="math inline">\(Q_B\)</span>. The heat duty of the reboiler can be
 obtained from the difference between the total balance and the condenser
 balance:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-244">\[\begin{equation*}
 Q_B = Q_C + h_D D + h_B B - h_F F
 \end{equation*}\]</span></p>
 <p><strong>Example 3:</strong> Column Design of the Debutanizer</p>
 <p>Determine the dimensions of the debutanizer column from the Simple
-Refrigeration UPGN, shown in Figure 71. Consider that the feed (bottom
+Refrigeration UPGN, shown in <a class="reference-link" href="Chapters/chapter_9_draft.html#figure-71">Figure 71</a>. Consider that the feed (bottom
 streams from the deethanizers 1 and 2) corresponds to all the C<span
 class="math inline">\({}_3\)</span>+ in the UPGN feed. Assume the valve
 reduces the pressure from 40 bar to 5 bar and that the feed is heated to
 40ºC.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/71 image.jpg" style="width:50.0%" />
-<figcaption>Debutanizer Column</figcaption>
+<figure data-latex-placement="h" id="figure-71">
+<img src="../Figures/Chap_9/Figure_71_Debutanizer.jpg" style="width:50.0%" />
+<figcaption>Figure 71: Debutanizer</figcaption>
 </figure>
 <p>The top product must ensure at least 90% recovery of butane.
 Additionally, the recovery of C5+ in the bottom product must also be
@@ -3881,7 +3857,7 @@ point</p></li>
 <p>Since the condenser is total and its temperature is 35ºC + 14ºC =
 49ºC, it is necessary to calculate the bubble point pressure using the
 distillate composition. The condition to be satisfied is:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-245">\[\begin{equation*}
 \sum k_i x_i = 1
 \end{equation*}\]</span></p>
 <p>The debutanizer feed corresponds to the C<span
@@ -4000,14 +3976,14 @@ class="math inline">\(x_{HK}\)</span></em> = 0,005</p>
 class="math inline">\(x_{LK}\)</span></em> = 0,145 <em><span
 class="math inline">\(x_{HK}\)</span></em> = 0,0281</p>
 <p>At temperature = 40 ºC and pressure = 30 bar, we have:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-246">\[\begin{equation*}
 K_{LK} = 0{,}19 \quad K_{HK} = 0{,}085
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-247">\[\begin{equation*}
 \bar{\alpha}_{LK,HK} = \frac{K_{LK}}{K_{HK}} = \frac{0{,}19}{0{,}085} =
 2{,}235
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-248">\[\begin{equation*}
 N_{\text{min}} = 14{,}8
 \end{equation*}\]</span></p>
 <p>It is confirmed that the liquid fraction of the feed is 100%. Under
@@ -4093,58 +4069,58 @@ x_i}/{(\alpha_i - \Phi)}\)</span></td>
 </tr>
 </tbody>
 </table>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-249">\[\begin{equation*}
 R_{\text{min}} = \frac{L_{\text{min}}}{D} = 0{,}17
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-250">\[\begin{equation*}
 R = \frac{L}{D} = 1{,}35 \cdot 0{,}17 = 0{,}2295
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-251">\[\begin{equation*}
 L = 0{,}2295 \cdot 21912 = 5029 \text{ kmol/day}
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-252">\[\begin{equation*}
 N = 13{,}3
 \end{equation*}\]</span></p>
 <p>For an efficiency of 85%:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-253">\[\begin{equation*}
 \frac{N}{\text{Ef}} = \frac{13{,}3}{0{,}85} = 15{,}6
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-254">\[\begin{equation*}
 \text{Height} = 15{,}6 \cdot 0{,}6 = 10{,}5 \text{ m}
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-255">\[\begin{equation*}
 D = 3{,}4 \text{ m}
 \end{equation*}\]</span></p>
 <p>To calculate the diameter, we first determine the x-axis value for
 the Souders–Brown correlation. The average molecular weight of the vapor
 stream is 48,5.</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-256">\[\begin{equation*}
 \frac{L}{V} \left( \frac{\rho_V}{\rho_L} \right)^{0{,}5} = \frac{R}{R +
 1} \left( \frac{73{,}17}{600} \right)^{0{,}5} =
 \frac{0{,}2295}{1{,}2295} \cdot \sqrt{\frac{73{,}17}{600}} = 0{,}065
 \end{equation*}\]</span></p>
 <p>For this case, <span class="math inline">\(C_{SB} = 0{,}12\)</span>,
 and the flooding velocity is:</p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-257">\[\begin{equation*}
 v_{\text{flooding}} = C_{SB} \left( \frac{\sigma}{20} \right)^{0{,}2}
 \sqrt{ \frac{ \rho_L - \rho_G }{ \rho_G } } = 0{,}12 \left( \frac{6}{20}
 \right)^{0{,}2} \cdot \sqrt{ \frac{600 - 48{,}5}{48{,}5} } = 0{,}025309
 \, \frac{m}{s}
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-258">\[\begin{equation*}
 v = 0{,}8 \cdot v_{\text{flooding}} = 0{,}8 \cdot 0{,}025309 =
 0{,}020247 \, \frac{m}{s}
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-259">\[\begin{equation*}
 V = \frac{L}{L/V} = \frac{5029}{0{,}2295} = 22427{,}8 \,
 \frac{kmol}{day} = 0{,}2596 \, \frac{kmol}{s}
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-260">\[\begin{equation*}
 A = \frac{V \cdot M_V / \rho_V}{v} = \frac{0{,}2596 \cdot 48{,}5
 \hspace{0.05cm}/ \hspace{0.05cm}73{,}17}{0{,}020247} = 8{,}454 \,
 \text{m}^2
 \end{equation*}\]</span></p>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-261">\[\begin{equation*}
 D = \sqrt{ \frac{4 \cdot A}{\pi} } = \sqrt{ \frac{4 \cdot
 8{,}454}{3{,}1416} } = 3{,}28 \text{ m}
 \end{equation*}\]</span></p>
@@ -4251,9 +4227,9 @@ drop</td>
 <li><p>Based on the flow diagram in the figure below, mark only the
 correct statements.</p></li>
 </ol>
-<figure data-latex-placement="h">
-<img src="Chapter 9/72 image.jpg" style="width:100.0%" />
-<figcaption>Flow Diagram of Gas Processing System with TEG</figcaption>
+<figure data-latex-placement="h" id="figure-72">
+<img src="../Figures/Chap_9/Figure_72_Flow_Diagram_of_a_Gas_Processing_System_with_TEG.jpg" style="width:100.0%" />
+<figcaption>Figure 72: Flow Diagram of a Gas Processing System with TEG</figcaption>
 </figure>
 <div class="itemize*">
 <p>(T) The amount of water in stream 6 is lower than in stream 3.</p>
@@ -4281,29 +4257,29 @@ class="math display">\[\begin{equation*}
 W = \left(\frac{\gamma}{\gamma - 1} \right) P_{1} V_{1}
 \left[\left(\frac{P_{2}}{P_{1}}\right)^{(\gamma - 1)/\gamma} - 1 \right]
 \end{equation*}\]</span></p>
-<p>From the given values: <span class="math display">\[\begin{equation*}
+<p>From the given values: <span class="math display" id="equation-block-262">\[\begin{equation*}
 \frac{P_{2}}{P_{1}} = 10
 \end{equation*}\]</span></p>
-<p>Thus: <span class="math display">\[\begin{equation*}
+<p>Thus: <span class="math display" id="equation-block-263">\[\begin{equation*}
 \left(\frac{P_{2}}{P_{1}}\right)^{(\gamma - 1)/\gamma} = 10^{0,2857} =
 1,931
 \end{equation*}\]</span></p>
-<p>Ideal gas law: <span class="math display">\[\begin{equation*}
+<p>Ideal gas law: <span class="math display" id="equation-block-264">\[\begin{equation*}
 PV = R&#39;T = \frac{RT}{\text{RMM}}
 \end{equation*}\]</span></p>
-<p>Therefore: <span class="math display">\[\begin{equation*}
+<p>Therefore: <span class="math display" id="equation-block-265">\[\begin{equation*}
 P_{1}V_{1} = \frac{RT_{1}}{\text{RMM}} = \frac{8314,3 \,
 \text{J/(kmol·K)} \times 200 \, \text{K}}{28,0 \, \text{kg/kmol}} =
 5,939 \times 10^{4} \, \text{J/kg}
 \end{equation*}\]</span></p>
-<p>We also have: <span class="math display">\[\begin{equation*}
+<p>We also have: <span class="math display" id="equation-block-266">\[\begin{equation*}
 \frac{\gamma}{\gamma - 1} = 3,5
 \end{equation*}\]</span></p>
-<p>Substituting the values into the first equation, we have: <span
+<p>Substituting the values into the first <a class="reference-link" href="Chapters/chapter_9_draft.html#equation-block-267">equation</a>, we have: <span
 class="math display">\[\begin{equation*}
 W \, (\text{1 stage}) = (3,5)(5,939 \times 10^{4} \, \text{J/kg})(1,931
 - 1)
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-267">\[\begin{equation*}
 W \, (\text{1 stage}) = 1,935 \times 10^{5} \, \text{J/kg} = 193,5 \,
 \text{kJ/kg}
 \end{equation*}\]</span></p></li>
@@ -4319,16 +4295,16 @@ class="math display">\[\begin{equation*}
 \left(\frac{P_{2}}{P_{1}}\right)^{(\gamma - 1)/(n\gamma)} = 10^{0,1429}
 = 1,389
 \end{equation*}\]</span></p>
-<p>Thus: <span class="math display">\[\begin{equation*}
+<p>Thus: <span class="math display" id="equation-block-268">\[\begin{equation*}
 \frac{n\gamma}{\gamma - 1} = 7,0
 \end{equation*}\]</span></p>
-<p>And as before: <span class="math display">\[\begin{equation*}
+<p>And as before: <span class="math display" id="equation-block-269">\[\begin{equation*}
 P_{1}V_{1} = 5,939 \times 10^{4} \, \text{J/kg}
 \end{equation*}\]</span></p>
-<p>So: <span class="math display">\[\begin{equation*}
+<p>So: <span class="math display" id="equation-block-270">\[\begin{equation*}
 W \, (\text{2 stages}) = (7,0)(5,939 \times 10^{4} \, \text{J/kg})(1,389
 - 1)
-\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\end{equation*}\]</span> <span class="math display" id="equation-block-271">\[\begin{equation*}
 W \, (\text{2 stages}) = 1,617 \times 10^{5} \, \text{J/kg} = 161,7 \,
 \text{kJ/kg}
 \end{equation*}\]</span></p></li>
@@ -4366,7 +4342,7 @@ sections.</p></li>
 <img src="Chapter 9/Exercícios Propostos - 9.10.png"
 style="width:100.0%" />
 </figure>
-<p><span class="math display">\[\begin{equation*}
+<p><span class="math display" id="equation-block-272">\[\begin{equation*}
 RC = \left(\frac{P_{d}}{P_{s}} \right)^{1/n};
 \hspace{0.1cm}For \hspace{0.1cm}n=2
 \hspace{0.1cm}\Rightarrow\hspace{0.1cm} RC = 5,5 \quad and \quad For
@@ -4440,9 +4416,9 @@ class="math inline">\(z_1 = 0,8\)</span>.</p></li>
 with feed flow rate <span class="math inline">\(F = 100\)</span> mol/h
 and propane composition <span class="math inline">\(z_1 =
 0,8\)</span>.</p>
-<figure data-latex-placement="h">
-<img src="Chapter 9/73.png" style="width:30.0%" />
-<p><span>Scrubber Diagram</span></p>
+<figure data-latex-placement="h" id="figure-73">
+<img src="../Figures/Chap_9/Figure_73_Scrubber.png" style="width:30.0%" />
+<figcaption>Figure 73: Scrubber</figcaption>
 </figure>
 <ol>
 <li><p>If 1,24 and 0,39 are the respective equilibrium constants for
@@ -4524,7 +4500,7 @@ role="doc-endnotes">
 <li id="fn1"><p>The minimum methane content of 85% applies to all of
 Brazil except for the North region, where it is 68%. The current ANP
 specification sets a minimum limit (85%) for methane content and a
-maximum limit (12%) for ethane.<a href="#fnref1" class="footnote-back"
+maximum limit (12%) for ethane.<a href="Chapters/chapter_9_draft.html#fnref1" class="footnote-back"
 role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
