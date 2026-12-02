@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 8 - Oil and Water Processing</title>
+  <base href="../" />
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = { loader: { load: ["[tex]/upgreek"] }, tex: { packages: {"[+]": ["upgreek"]}, inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], tags: "ams", useLabelIds: true } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="chapter-8">
+<h1 class="unnumbered" id="chapter-8-oil-and-water-processing">CHAPTER 8 OIL AND WATER PROCESSING</h1>
+<p>In offshore systems, the production of oil (oil, gas, and water) from each well is sent through production lines to processing plants for phase separation. The production lines converge into a set of lines and valves called a <em>manifold</em>, which may be located on the seabed (subsea manifold) or on the platform (Figure <a href="Chapters/chapter_8.html#figure-1">1</a>). To prevent production from exceeding the planned output for each oil well, a choke valve<sup><a class="footnote-ref" id="footnote-ref-1" href="Chapters/chapter_8.html#footnote-1" aria-label="Footnote 1">[1]</a></sup>  restricts the flow rate. From the manifold, the fluids are sent to the processing plant for separation and treatment, after which they are transported to refineries. To distinguish it from refining processes, the processing carried out in production systems is referred to as primary processing.</p>
+<h3>NOMENCLATURE</h3>
+<div class="columns nomenclature">
+<ul>
+<li>v(ter) - terminal velocity</li>
+<li>g - gravitational field constant</li>
+<li>\(\uprho\)G - specific mass of gas</li>
+<li>\(\uprho\)L - specific mass of oil</li>
+<li>d(pL) - diameter of the liquid particle</li>
+<li>&#181;G - gas viscosity</li>
+<li>\(\uprho\)L - specific mass of oil</li>
+<li>dp - diameter of the water particle</li>
+<li>&#181;L - oil viscosity</li>
+<li>V(L) - volume occupied by the liquid</li>
+<li>q(L) - volumetric flow rate of the liquid stream</li>
+<li>t(RL) - residence time of the liquid</li>
+<li>Lcs - length of the separation chamber</li>
+<li>Lcl - length of the oil chamber</li>
+<li>Q - thermal load, kW</li>
+<li>w - mass flow rate, kg/s</li>
+<li>Cp - heat capacity, kJ/(kg&#176;C)</li>
+<li>\(\mathrm{\Delta}\)T - temperature difference between outlet and inlet</li>
+<li>h - proportionality constant to characterize the resistance of the liquid film</li>
+<li>k - thermal conductivity of the material</li>
+<li>Ai - internal area of the tube</li>
+<li>Ae - external area of the tube</li>
+<li>U - heat transfer coefficient</li>
+<li>A - heat exchange area</li>
+<li>\(\mathrm{\Delta}\)Tm - mean temperature difference</li>
+<li>Eu - overall heat transfer coefficient</li>
+<li>Fe - fouling factor on the external wall of the tube</li>
+<li>Fi - fouling factor on the internal wall of the tube</li>
+<li>Re - Reynolds number</li>
+<li>Nu - Nusselt number</li>
+<li>Pr - Prandtl number</li>
+<li>V - volume</li>
+<li>C - concentrations</li>
+<li>AC - alternating current</li>
+<li>DC - direct current</li>
+<li>F - volumetric flow rate of the treater&#39;s feed</li>
+<li>L - volumetric flow rate of the oily stream discharged by the treater</li>
+<li>W - volumetric flow rate of the aqueous stream discharged by the treater</li>
+<li>BSW(F) - water fraction in the treater</li>
+<li>BSW(L) - water fraction in the oily stream discharged by the treater</li>
+</ul>
+</div>
+<h2>8.1 PRIMARY PROCESSING</h2>
+<p>Oil must be stabilized (removal of light hydrocarbons) and meet specifications regarding water content (BSW<sup><a class="footnote-ref" id="footnote-ref-2" href="Chapters/chapter_8.html#footnote-2" aria-label="Footnote 2">[2]</a></sup> ), salt content, and H\(_2\)S content. The gas must be specified in terms of water, CO\(_2\), and H\(_2\)S content for transportation to onshore refineries. Water is treated before disposal, ensuring compliance with local regulations regarding oil and grease content (TOG).</p>
+<p>During the flow to the platform, emulsions are formed. Although they do not prevent flow, this mixture complicates the task of primary processing plants in separating water, oil, and gas.</p>
+<figure id="figure-1" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_1_Manifold.png" alt="Manifold" style="width:70%" />
+<figcaption>Figure 1: Manifold</figcaption>
+</figure>
+<p>In a typical offshore plant, processing begins with the three-phase separation of gas, oil, and water. This initial separation is coarse (bulk separation), resulting in liquid carryover by the gas, and emulsions are not broken, causing oil carryover by the water and vice versa. These streams are then sent for processing in specific systems, as shown in Figure <a href="Chapters/chapter_8.html#figure-2">2</a>.</p>
+<figure id="figure-2" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_2_Processing_Plant.jpg" alt="Processing Plant" style="width:60%" />
+<figcaption>Figure 2: Processing Plant</figcaption>
+</figure>
+<p>In the processing of each stream, different methods are used for separation: gravitational settling, electrostatic treatment, centrifugal separation, membrane permeation, filtration, chemical treatment, etc., depending on the contaminants present and the characteristics of the oil.</p>
+<p>Oil processing primarily consists of breaking the water-in-oil emulsion and stabilizing the oil.</p>
+<p>Gas processing involves the removal of entrained liquids, compression, contaminant and condensate removal to ensure proper flow to refining units, where it is separated into different components (fractionated) for commercialization<sup><a class="footnote-ref" id="footnote-ref-3" href="Chapters/chapter_8.html#footnote-3" aria-label="Footnote 3">[3]</a></sup> . The products must meet specifications established by regulatory agencies. A portion of the produced gas is used as an energy source for the production unit.</p>
+<p>In remote locations, and in the absence of export pipelines, reinjecting the gas may be a viable option to enable oil production.</p>
+<p>Gas fields typically have high pressure and high GOR (Gas-Oil Ratio), producing relatively small amounts of liquids, usually condensate, compared to oil fields. As we will see later, there is a significant distinction between gas processing plants for oil fields and those for non-associated gas fields.</p>
+<h2>8.2 THREE-PHASE SEPARATION</h2>
+<p>Three-phase separators perform gravitational separation of different phases before further treatment in gas, oil, and water processing systems. They have a horizontal geometry, which facilitates both water-oil separation—by reducing the distance a water droplet must travel in the oil phase—and gas-oil separation—by increasing the gas-liquid interface area. In three-phase separators, the goal is to maximize water removal to prevent overloading the oil processing system and to avoid liquid carryover in the gas stream, which could damage the compression system.</p>
+<p>Figure <a href="Chapters/chapter_8.html#figure-3">3</a> provides a simplified view of a horizontal three-phase separator.</p>
+<figure id="figure-3" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_3_Three_Phase_Separator.png" alt="Three-Phase Separator" style="width:70%" />
+<figcaption>Figure 3: Three-Phase Separator</figcaption>
+</figure>
+<p>A separation chamber is used for both water-oil and gas-liquid separation. The liquid stream accumulates in the separation chamber, where the oil, being lighter, overflows into the oil chamber. Oily water is removed from the separation chamber via level control and sent to the water treatment system. The oily stream, containing emulsified water that has not settled, overflows into the oil chamber, where it is withdrawn through level control acting on a valve. The oily stream is then sent for electrostatic treatment. A pressure controller regulates the gas flow to the gas processing system.</p>
+<p>Due to the short residence time, the outlet streams entrain other phases. The gas stream carries some liquid droplets, and likewise, the oil stream carries water and vice versa.</p>
+<p>To understand the behavior of dispersions and emulsions, we start with the force balance (gravitational, buoyant, and drag) acting on a liquid droplet suspended in a gas medium (Figure <a href="Chapters/chapter_8.html#figure-4">4</a>).</p>
+<figure id="figure-4" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_4_Force_Balance_On_A_Liquid_Droplet.jpg" alt="Force Balance on a Liquid Droplet" style="width:30%" />
+<figcaption>Figure 4: Force Balance on a Liquid Droplet</figcaption>
+</figure>
+<p>For a droplet of diameter \( d_p \), the respective forces are defined as:</p>
+<p>\renewcommand{\theequation}{8.\arabic{equation}}</p>
+<div class="equation" id="equation-8.1">\[F_{\text{drag}} = C_d \frac{\pi d_p^2}{4} \frac{\rho_G v^2}{2} \tag{8.1}\]</div>
+<div class="equation" id="equation-8.2">\[F_{\text{buoyancy}} = \frac{\pi d_p^3}{6} g \rho_G \tag{8.2}\]</div>
+<div class="equation" id="equation-8.3">\[F_{\text{gravitational}} = \frac{\pi d_p^3}{6} g \rho_L \tag{8.3}\]</div>
+<p>By balancing the forces:</p>
+<div class="equation">\[F_{\text{drag}} + F_{\text{buoyancy}} = F_{\text{gravitational}}\]</div>
+<div class="equation">\[F_{\text{drag}} = F_{\text{gravitational}} - F_{\text{buoyancy}}\]</div>
+<div class="equation">\[C_d \frac{\pi d_d^2}{4} \frac{\rho_G v^2}{2} = \frac{\pi d_p^3}{6} g \rho_L - \frac{\pi d_p^3}{6} g \rho_G\]</div>
+<div class="equation">\[C_d \frac{\pi d_d^2}{4} \frac{\rho_G v^2}{2} = \frac{\pi d_p^3}{6} g (\rho_L - \rho_G)\]</div>
+<p>Solving for velocity:</p>
+<div class="equation" id="equation-8.4">\[v = \sqrt{\frac{4g d_p}{3} \frac{(\rho_L - \rho_G)}{\rho_G}} \tag{8.4}\]</div>
+<p>The velocity derived above can also be interpreted as the settling velocity of a liquid droplet in a gas medium when the latter is stationary. For laminar flow, Stokes demonstrated that the commonly known terminal velocity \( v_{\text{ter}} \) is:</p>
+<div class="equation" id="equation-8.5">\[v_{\text{ter}} = \frac{g (\rho_L - \rho_G) d_p^2}{18 \mu_G} \tag{8.5}\]</div>
+<p>Where:</p>
+<ul>
+<li>\( v_{\text{ter}} \) = terminal velocity</li>
+<li>\( g \) = gravitational field constant</li>
+<li>\( \rho_G \) = specific mass of gas</li>
+<li>\( \rho_L \) = specific mass of oil</li>
+<li>\( d_p \) = diameter of the liquid particle</li>
+<li>\( \mu_G \) = gas viscosity</li>
+</ul>
+<p>The <a href="Chapters/chapter_8.html#equation-8.5">equation 8.5</a> is also valid for the settling of a water droplet in an oil medium. In this case, the equation becomes:</p>
+<div class="equation" id="equation-8.6">\[v_{\text{ter}} = \frac{g (\rho_W - \rho_L) d_p^2}{18 \mu_L} \tag{8.6}\]</div>
+<p>Where:</p>
+<ul>
+<li>\( \rho_W \) = specific mass of water</li>
+<li>\( \rho_L \) = specific mass of oil</li>
+<li>\( d_p \) = diameter of the water droplet</li>
+<li>\( \mu_L \) = viscosity of oil</li>
+</ul>
+<p>Note that, according to Stokes&#39;s equation, the terminal velocity is directly proportional to the square of the droplet diameter. Therefore, processes that promote droplet coalescence (increasing the diameter) are highly significant in gravitational separation, as we will see later.</p>
+<figure id="figure-5" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_5_Three_Phase_Separators.jpg" alt="Three-Phase Separators" style="width:50%" />
+<figcaption>Figure 5: Three-Phase Separators</figcaption>
+</figure>
+<p>To reduce liquid carryover by gas streams, mist removal devices are commonly installed in three-phase separators. Their operating principle is based on increasing droplet size through coalescence (Figure <a href="Chapters/chapter_8.html#figure-5">5</a>). Cyclones are also used to improve separation. They are typically installed immediately downstream of the fluid inlet. All these devices are collectively referred to as vessel internals. Figure <a href="Chapters/chapter_8.html#figure-6">6</a> shows some commonly used devices.</p>
+<figure id="figure-6" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_6_Vessel_Internals_Mist_Eliminators_A_TP_Vane_And_Wire_Mesh_B_Cyclone.png" alt="Vessel Internals: Mist Eliminators (a) TP Vane and Wire Mesh (b) Cyclone" style="width:70%" />
+<figcaption>Figure 6: Vessel Internals: Mist Eliminators (a) TP Vane and Wire Mesh (b) Cyclone</figcaption>
+</figure>
+<p>In practical engineering applications, it is often impossible to determine the exact particle diameter or its distribution. To make Stokes&#39; equation more practical, a simplified form was developed, allowing for the adjustment of parameter \( K \) for different mist eliminators. The maximum allowable gas velocity for a given type of mist eliminator is:</p>
+<div class="equation" id="equation-8.7">\[v_{\text{MAX}} = K \sqrt{\frac{\rho_L - \rho_G}{\rho_G}} \tag{8.7}\]</div>
+<p>The <a href="Chapters/chapter_8.html#equation-8.7">equation 8.7</a> determines the maximum allowable gas velocity in the equipment, which enables the calculation of its required area. Apart from the specific masses, the \( K \) value incorporates other factors influencing separation. Equipment suppliers experimentally determine \( K \) values for their devices.</p>
+<figure id="figure-7" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_7_Three_Phase_Separator_With_Cyclone_And_Wire_Mesh.jpg" alt="Three-Phase Separator with Cyclone and Wire Mesh" style="width:50%" />
+<figcaption>Figure 7: Three-Phase Separator with Cyclone and Wire Mesh</figcaption>
+</figure>
+<p>When installing mist eliminators, it is essential to ensure that all gas passes through them. For vessels without internals, the above equation can still be used. The American standard API 12J suggests the following \( K \) values for vessels longer than 3 meters, as shown in Table 1.</p>
+<table>
+<caption>Table 1: K Values According to API 12</caption>
+<tr>
+<th>Vessel Type</th>
+<th>\( K \) (m/s)</th>
+</tr>
+<tr>
+<td>Vertical</td>
+<td>0,055 to 0,107</td>
+</tr>
+<tr>
+<td>Horizontal</td>
+<td>0,122 to 0,152</td>
+</tr>
+</table>
+<p>Some crude oils tend to foam, leading to liquid droplet entrainment in the gas stream, even with mist removal internals. Foam mitigation is achieved by adding antifoaming agents (usually silicone-based) in three-phase separators. The use of silicone-based antifoams should be minimized to ensure plant continuity, as they can poison catalysts<sup><a class="footnote-ref" id="footnote-ref-4" href="Chapters/chapter_8.html#footnote-4" aria-label="Footnote 4">[4]</a></sup>  used in refineries.</p>
+<p>In addition to gas-liquid separation, three-phase separators are responsible for discarding produced water. This water is present both as free water and as an emulsion within the oil. Due to emulsifying agents in crude oil, water droplets can remain trapped in the oil phase and vice versa, forming an emulsion. These emulsifying agents are molecules with dual affinity: for water (hydrophilic) and for oil (lipophilic), as shown in Figure <a href="Chapters/chapter_8.html#figure-8">8</a>.</p>
+<figure id="figure-8" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_8_Emulsifier.png" alt="Emulsifier" style="width:40%" />
+<figcaption>Figure 8: Emulsifier</figcaption>
+</figure>
+<p>In water-in-oil emulsions, the hydrophilic part of the molecule attaches to the water droplet, while the lipophilic part remains outside. These substances migrate to the droplet surface, creating a barrier (steric hindrance), preventing droplet coalescence (Figure <a href="Chapters/chapter_8.html#figure-9">9</a>(a)).</p>
+<p>Electrostatic repulsion (Figure <a href="Chapters/chapter_8.html#figure-9">9</a>(b)) also occurs, where hydrophilic groups form an electric surface layer that repels droplets. Finely divided solids can also possess surface charges, contributing to droplet repulsion. However, this stabilization mechanism is more common when water is the external phase, i.e., in oil-in-water emulsions.</p>
+<figure id="figure-9" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_9_Hindrance_Mechanisms_A_Steric_B_Electrostatic.png" alt="Hindrance Mechanisms: (a) Steric (b) Electrostatic" style="width:60%" />
+<figcaption>Figure 9: Hindrance Mechanisms: (a) Steric (b) Electrostatic</figcaption>
+</figure>
+<p>Examples of emulsifying agents include solid paraffins, naphthenic acids, resins, asphaltenes, corrosion products (e.g., FeS), scale deposits (e.g., BaSO₄), fines (sand, carbonates, etc.), and corrosion inhibitors.</p>
+<p>To break emulsions, demulsifiers are used, typically added upstream of three-phase separators. Demulsifiers are molecules similar to natural crude oil emulsifiers but with a shorter oil-affine segment and stronger interface attraction. They migrate to the interface, displacing emulsifying agents, facilitating droplet coalescence, increasing droplet size, and consequently, their terminal velocity (Figure <a href="Chapters/chapter_8.html#figure-10">10</a>). Their stronger affinity for the interface compared to crude oil emulsifiers can be inferred from interfacial tension measurements. Upon migrating to the water-oil interface, demulsifiers reduce interfacial tension, making them part of the surfactant group.</p>
+<figure id="figure-10" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_10_Action_Of_Demulsifying_Agents_In_Water_In_Oil_Emulsions.png" alt="Action of Demulsifying Agents in Water-in-Oil Emulsions" style="width:60%" />
+<figcaption>Figure 10: Action of Demulsifying Agents in Water-in-Oil Emulsions</figcaption>
+</figure>
+<p>Demulsifiers most commonly used for breaking water-in-oil emulsions consist of block polymer mixtures of ethylene oxide (EO) and propylene oxide (PO). The ethylene chain is the hydrophilic portion, while the propylene chain is the lipophilic portion. Typically, demulsifier bases are obtained through propoxylation followed by ethoxylation of a base substance, which is usually glycerol, a phenolic resin, or an epoxy resin. Commercial demulsifier formulations are achieved by mixing these bases, allowing for the development of demulsifiers with various hydrophilic-lipophilic balances according to the characteristics of the crude oil being treated. Figure <a href="Chapters/chapter_8.html#figure-11">11</a>(a) shows the molecular structure of three different formulations. Figure <a href="Chapters/chapter_8.html#figure-11">11</a>(b) illustrates a demulsifier derived from a phenolic resin.</p>
+<figure id="figure-11" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_11_Molecular_Formulation_Of_Demulsifiers.png" alt="Molecular Formulation of Demulsifiers" style="width:60%" />
+<figcaption>Figure 11: Molecular Formulation of Demulsifiers</figcaption>
+</figure>
+<p>Water-in-oil emulsions are more stable (harder to separate) than oil-in-water emulsions because oil (the continuous phase) has a much higher viscosity than water, which reduces the terminal velocity of water droplets, making coalescence and separation more difficult. Stable emulsions can retain water droplets for extended periods (days or even months). In some cases, even after gravitational separation in the three-phase separator, the oil phase can contain up to 50% water.</p>
+<p>Conversely, oil-in-water emulsions are less stable because the continuous phase (water) has a lower viscosity, promoting higher terminal velocity. Only very small droplets remain trapped in the aqueous phase, making the total volume of retained oil relatively small. Typically, water discharged from three-phase separators contains between 1,000 and 3,000 ppm of oil.</p>
+<p>Water-in-oil emulsions are undesirable because, in addition to retaining water, they increase the viscosity of the oil phase. In these emulsions, the viscosity of the mixture increases as the water concentration rises. This continues until phase inversion occurs, between 60% and 70% BSW, at which point water becomes the continuous phase, making separation much easier.</p>
+<p>The graph in Figure <a href="Chapters/chapter_8.html#figure-12">12</a> shows the behavior of a water-in-oil emulsion generated in the laboratory using a rotary device at 6,000 rpm. This represents extreme shear conditions, rarely encountered in typical production systems, but serves as a benchmark for technical evaluations, representing the &quot;strongest&quot; emulsion that an oil can generate.</p>
+<figure id="figure-12" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_12_Viscosity_Variation_Of_Water_In_Oil_Emulsions.png" alt="Viscosity Variation of Water-in-Oil Emulsions" style="width:60%" />
+<figcaption>Figure 12: Viscosity Variation of Water-in-Oil Emulsions</figcaption>
+</figure>
+<p>These emulsions significantly impact the flow and processing of oil in mature fields. Highly viscous emulsions can cause considerable pressure losses in the flow from the well to the production unit. Breaking the emulsion—and consequently reducing flow friction—can increase production rates. This justifies adding demulsifiers to production lines to prevent emulsion formation. However, the increase in oil production due to demulsifier addition, although observed in some wells in the Campos Basin, is limited to very specific cases. The following aspects should be considered:</p>
+<ul>
+<li>It applies to heavy oils with BSW between 30% and 60%, where a significant viscosity reduction is possible. In fields with BSW above 60%, where phase inversion has already occurred, adding demulsifier will not reduce viscosity.</li>
+<li>It depends on the degree of emulsion formation. Emulsion generation results from the combined action of shear forces and emulsifying agents. The shear experienced by a mixture during flow from the well to the production unit depends on fluid velocities and flow disturbances (valves, bends, pumps, etc.), making it difficult to measure or simulate in laboratory tests. Emulsifying agents present in crude oil interact dynamically, competing with each other during flow.</li>
+<li>Flow losses due to friction are also influenced by the presence of a gas phase, a phenomenon not accounted for when considering only emulsion viscosity reduction.</li>
+<li>The efficiency depends on where the surfactant is applied in the production system. Ideally, demulsifier addition should occur as far upstream as possible, preferably near the perforated region of the producing well.</li>
+<li>Depending on flow conditions, increased production due to viscosity reduction may be negligible, as in vertical flow, where frictional contributions are relatively small.</li>
+</ul>
+<p>Emulsion breaking (or destabilization) in three-phase separation can be achieved by combining chemical treatment with demulsifiers (for coalescence and droplet size increase), settling (residence time), and heating (to reduce oil viscosity). Later, we will see that electrostatic treatment (which promotes coalescence) is an additional and highly effective process for separating water-in-oil emulsions.</p>
+<p>In water-oil emulsion separation, interfacial phenomena (presence of demulsifying agents, interfacial tension, etc.) play a crucial role, reducing the usefulness of phenomenological models such as Stokes’ law in equipment design. Instead, empirical correlations or industry-developed rules of thumb based on practical experience are commonly used. As a result, the design of water-oil separation equipment typically relies on standard residence times. The definition of liquid residence time is:</p>
+<div class="equation" id="equation-8.8">\[t_{RL} = \frac{V_{L}}{q_{L}} \tag{8.8}\]</div>
+<p>Where:</p>
+<ul>
+<li>\( V_{L} \) = volume occupied by the liquid</li>
+<li>\( q_{L} \) = volumetric flow rate of the liquid stream</li>
+</ul>
+<p>In general, the liquid height is assumed to be half the vessel diameter. API 12J recommends the following residence times for the liquid phase in three-phase separators (Table 2).</p>
+<table>
+<caption>Table 2: Recommended Residence Times for Three-Phase Separators</caption>
+<tr>
+<th>Density</th>
+<th>Residence Time (min)</th>
+</tr>
+<tr>
+<td>\( < 0,85 \) (light oil)</td>
+<td>3-5</td>
+</tr>
+<tr>
+<td>\( > 0,85 \) (heavy oil)</td>
+<td></td>
+</tr>
+<tr>
+<td>\( > 100^\circ F \)</td>
+<td>5-10</td>
+</tr>
+<tr>
+<td>\( 80-100^\circ F \)</td>
+<td>10-20</td>
+</tr>
+<tr>
+<td>\( 60-80^\circ F \)</td>
+<td>20-30</td>
+</tr>
+</table>
+<p>In offshore oil field production, the operating temperature of three-phase separators is typically above 100&#186;F (38&#186;C), so for heavy oils, a residence time of 10 minutes is used for the liquid (oil + water) in the separation chamber. For light oils, a residence time of up to 5 minutes may be adopted for the liquid phase.</p>
+<p>In addition to mist eliminators, there are also other devices such as baffles, weirs, wave breakers, sand removal systems, and vortex breakers. These devices used in separator vessels are collectively referred to as vessel internals.</p>
+<p>In the design of production separators, the oil chamber must be sized to maintain proportion with the rest of the vessel. A length-to-diameter ratio of around 5 is frequently adopted.</p>
+<p>Increasing vessel size improves separation efficiency; however, large equipment is avoided in offshore units. Separator design must also consider the maximum allowable gas velocity, as even in non-foaming systems, liquid carryover can still occur.</p>
+<p>Figure <a href="Chapters/chapter_8.html#figure-13">13</a> shows an example of a production separator design with internals, typically installed in floating offshore units. Unlike onshore units, these separators use wave breakers to minimize the effects of vessel movement. \( L_{CS} \) and \( L_{CL} \) are the lengths of the separation chamber and oil chamber, respectively. A cyclone assists in gas-liquid separation, while parallel plates help prevent sloshing<sup><a class="footnote-ref" id="footnote-ref-5" href="Chapters/chapter_8.html#footnote-5" aria-label="Footnote 5">[5]</a></sup> .</p>
+<figure id="figure-13" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_13_Three_Phase_Separator.jpg" alt="Three-Phase Separator" style="width:50%" />
+<figcaption>Figure 13: Three-Phase Separator</figcaption>
+</figure>
+<ol>
+<li>Cyclone for separation assistance</li>
+<li>Mist eliminator device</li>
+<li>Mist eliminator device</li>
+<li>Vortex breaker</li>
+<li>Weir</li>
+<li>Wave breaker</li>
+<li>Sand removal system</li>
+<li>Baffle</li>
+<li>Baffle</li>
+</ol>
+<p>Some designs incorporate coalescers to aid in water separation, but these should not be used in systems prone to scaling.</p>
+<p><strong>Example</strong>. A three-phase separator must be designed for a maximum liquid flow rate of 100,000 bpd. Consider that the gas phase velocity is not a limiting factor for vessel size and that 1 barrel = 0,159 m&#179;. Determine the vessel dimensions (\( L_{CS} \), \( L_{CL} \), and \( D \)) considering:</p>
+<ol>
+<li>Oil density = 850 kg/m&#179;</li>
+<li>Liquid residence time = 10 minutes</li>
+<li>Ratio of separation chamber length to diameter = 4, i.e., \( L_{CS} / D = 4 \)</li>
+<li>Oil chamber length (\( L_{CL} \)) corresponds to 25% of the separation chamber length (\( L_{CS} \))</li>
+</ol>
+<p><strong>Solution</strong></p>
+<div class="equation">\[q_{L} = \frac{100000 \text{ bpd}}{d} \times \frac{d}{24h} \times \frac{h}{60 \text{ min}} \times \frac{0,1591 \text{ m³}}{\text{barrel}} = 11,04 \frac{\text{m}^{3}}{\text{min}}\]</div>
+<div class="equation">\[V_{L} = q_{L} t_{RL} = 11,04 \frac{\text{m}^{3}}{\text{min}} \times 10 \text{ min} = 110,4 \text{ m}^{3}\]</div>
+<div class="equation">\[V = 2 \times V_{L} = 220,8 \text{ m}^{3}\]</div>
+<div class="equation">\[V = \frac{\pi D^{2}}{4} \times L_{CS}\]</div>
+<div class="equation">\[L_{CS} = 4D\]</div>
+<div class="equation">\[D = \sqrt[3]{\frac{V}{\pi}}\]</div>
+<div class="equation">\[D = 4,13 \text{ m}\]</div>
+<div class="equation">\[L_{CS} = 4 \times 4,13 = 16,52 \text{ m}\]</div>
+<div class="equation">\[L_{CL} = \frac{L_{CS}}{4} = 4,0 \text{ m}\]</div>
+<div class="equation">\[L_{CL} + L_{CS} = 16,52 + 4,0 = 20,52 \text{ m}\]</div>
+<p><strong>Example</strong>. For the three-phase separator in the previous example, if the GOR of the produced liquid is 100 and the vessel operates at a temperature of 50&#186;C and pressure of 20 atm, determine the gas phase velocity. Verify whether the previous vessel sizing is correct, considering that it has a gas purification internal with \( K = 0,07 \). Assume the gas is methane and \( Z = 1 \).</p>
+<p>\(q_{G} = RGO \cdot q_{L} = 100 \cdot 11,04 = 1104\, \frac{m^{3}}{\text{min}}\),  at 1 atm and 20&#186;C.</p>
+<p>To convert gas volumetric flow rates \( q_{o} \) from standard conditions to a temperature of 50&#186;C and pressure of 20 atm, we use the equation:</p>
+<div class="equation">\[q = q_{o} \left(\frac{T}{T_{o}}\right) \left(\frac{p_{o}}{p}\right) \left(\frac{Z}{Z_{o}}\right)\]</div>
+<div class="equation">\[q_{G} = 1104,0 \times \frac{(273+50) \times 1}{(273+20) \times 20} = 60,8\, \frac{m^{3}}{\text{min}}\]</div>
+<div class="equation">\[q_{G} = 1,014\, \frac{m^{3}}{\text{s}}\]</div>
+<div class="equation">\[A_{G} = \frac{\pi \, D^{2}}{2 \times 4} = \frac{\pi \times 4,13^{2}}{2 \times 4} = 6,68\, m^{2}\]</div>
+<div class="equation">\[v_{G} = \frac{q_{G}}{A_{G}} = \frac{1,014}{6,68} = 0,151\, \frac{m}{s}\]</div>
+<p>The ideal gas equation corrected with the compressibility factor \( Z \) can be used to estimate the specific mass of the gas:</p>
+<div class="equation">\[\rho _{G} = \frac{p\cdot M}{ZRT}\]</div>
+<div class="equation">\[\rho _{G} = \frac{20 \times 16}{1 \times 0,082 \times (273+50)} = 12,08\, \frac{kg}{m^{3}}\]</div>
+<div class="equation">\[v_{\text{Max}} = K \sqrt{\frac{\rho _{L} -\rho _{G} }{\rho _{G} } }\]</div>
+<div class="equation">\[v_{\text{Max}} = 0,07 \sqrt{\frac{850-12,08}{12,08}} = 0,58\, \frac{m}{s}\]</div>
+<p>Therefore, the gas velocity is below the maximum allowable velocity.</p>
+<p>To determine the gas, oil, and water streams discharged by the three-phase separator, a three-phase flash calculation must first be performed. This flash process will provide the equilibrium among these three phases. However, it cannot account for phase mixing caused by emulsions and dispersions. In this case, the calculations for determining the composition of each stream must consider operational experience. Table 3 provides an example of the BSW specification adopted in the design of three-phase separators.</p>
+<table>
+<caption>Table 3: BSW Specification for the Oil Stream in the Three-Phase Separator</caption>
+<tr>
+<td colspan="2">% BSW -- Three-Phase Separator</td>
+</tr>
+<tr>
+<td>Inlet</td>
+<td>Outlet</td>
+</tr>
+<tr>
+<td>Up to 40</td>
+<td>Equal to Inlet</td>
+</tr>
+<tr>
+<td>Greater than 40</td>
+<td>40</td>
+</tr>
+</table>
+<h2>8.3 HEATING</h2>
+<p>Heating facilitates separation by reducing the viscosity of the oil phase, which varies exponentially with temperature, as shown in Figure <a href="Chapters/chapter_8.html#figure-14">14</a>.</p>
+<figure id="figure-14" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_14_Viscosity_Variation_With_Temperature_For_Oils_With_Different_API_Gravities_Farouq_Ali_And_Meldau_1983.png" alt="Viscosity Variation with Temperature for Oils with Different API Gravities (Farouq Ali and Meldau, 1983)" style="width:60%" />
+<figcaption>Figure 14: Viscosity Variation with Temperature for Oils with Different API Gravities (Farouq Ali and Meldau, 1983)</figcaption>
+</figure>
+<p>Note that lighter crude oils tend to have lower viscosity. The heating temperature used in offshore system designs is typically based on the viscosity required for electrostatic treatment, as discussed later. For very heavy crudes, extremely high temperatures may be necessary, resulting in high costs for vessel and piping materials, heating systems, etc. An alternative to increasing temperature is increasing residence time in separation vessels, which requires larger separators.</p>
+<p>Since oil viscosity decreases significantly with increasing temperature, heating facilitates the separation of water from the oil phase. However, this is not the case for oil-in-water emulsions because water viscosity is already very low and changes very little with temperature. Practically, water viscosity can be considered constant with temperature.</p>
+<h3>8.3.1 HEAT EXCHANGERS</h3>
+<p>To heat the fluids, heat exchangers are used, which can be either Shell-and-Tube or Plate type, as shown in Figures <a href="Chapters/chapter_8.html#figure-15">15</a> and <a href="Chapters/chapter_8.html#figure-16">16</a>.</p>
+<figure id="figure-15" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_15_Shell_And_Tube_Heat_Exchanger.png" alt="Shell-and-Tube Heat Exchanger" style="width:60%" />
+<figcaption>Figure 15: Shell-and-Tube Heat Exchanger</figcaption>
+</figure>
+<figure id="figure-16" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_16_Plate_Heat_Exchanger.png" alt="Plate Heat Exchanger" style="width:60%" />
+<figcaption>Figure 16: Plate Heat Exchanger</figcaption>
+</figure>
+<p>Shell-and-tube heat exchangers are large, heavy, and difficult to maintain in offshore units. Plate heat exchangers are more compact but have the disadvantage of not being suitable for high-pressure and high-temperature applications. They often exhibit leaks at the gasket-plate junction when subjected to fatigue.</p>
+<p>In offshore systems, the heating fluid is typically water in a closed system, at a temperature between 140 and 160&#186;C. To estimate the size of heat exchangers, an energy balance must first be performed.</p>
+<p>The thermal load (heat) associated with a fluid undergoing a temperature change (without phase change) is given by:</p>
+<div class="equation" id="equation-8.9">\[Q = wC_{p} \Delta T \tag{8.9}\]</div>
+<p>Where:</p>
+<ul>
+<li>\( Q \) = thermal load, kW</li>
+<li>\( w \) = mass flow rate, kg/s</li>
+<li>\( C_{p} \) = heat capacity, kJ/(kg&#176;C)</li>
+<li>\( \Delta T \) = temperature difference between outlet and inlet, &#176;C</li>
+</ul>
+<figure id="figure-17" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_17_Energy_Balance_In_A_Heat_Exchanger.jpg" alt="Energy Balance in a Heat Exchanger" style="width:30%" />
+<figcaption>Figure 17: Energy Balance in a Heat Exchanger</figcaption>
+</figure>
+<p>Based on Figure <a href="Chapters/chapter_8.html#figure-17">17</a>, where the indices \( q \) and \( f \) correspond to the hot and cold fluids, respectively, we obtain:</p>
+<div class="equation">\[Q = w_{q} C_{p_{q}} \Delta T_{q}\]</div>
+<div class="equation">\[Q = w_{f} C_{p_{f}} \Delta T_{f}\]</div>
+<p>Where:</p>
+<div class="equation">\[\Delta T_{q} = T_{q2} - T_{q1}\]</div>
+<div class="equation">\[\Delta T_{f} = T_{f2} - T_{f1}\]</div>
+<p>The energy balance performed above does not provide information about the dimensions of the heat exchanger. If we want to size it, we need an equation that relates the heat exchange area to temperature, fluid physical properties, heat transfer, etc.</p>
+<p><strong>Shell-and-Tube Heat Exchanger</strong></p>
+<p>To understand the heat transfer process in a heat exchanger, consider a counterflow single-tube heat exchanger, as shown in Figure <a href="Chapters/chapter_8.html#figure-18">18</a>, where a cold fluid exchanges heat with a hot fluid.</p>
+<figure id="figure-18" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_18_Counterflow_Single_Tube_Heat_Exchanger.jpg" alt="Counterflow Single-Tube Heat Exchanger" style="width:40%" />
+<figcaption>Figure 18: Counterflow Single-Tube Heat Exchanger</figcaption>
+</figure>
+<p>In heat exchangers, energy transfer occurs through convection within the fluids:</p>
+<div class="equation" id="equation-8.10">\[Q = h A \Delta T \tag{8.10}\]</div>
+<p>and through conduction in the metallic surface, represented in cylindrical geometry as:</p>
+<div class="equation" id="equation-8.11">\[Q = \frac{k 2 \pi L}{\ln (r_{e} / r_{i})} \Delta T \tag{8.11}\]</div>
+<p>The values of \( h \) are proportionality constants used to characterize the resistance of the liquid film and are determined by experimental data or correlations. The value of \( k \) is the thermal conductivity of the metal. The equations above were presented in Chapter 5 in the section on Thermal Insulation of Pipelines.</p>
+<p>In a heat exchanger, heat flows in a series process (internal convection, conduction through the exchanger walls, and external convection). The sum of thermal resistances in cylindrical geometry leads to:</p>
+<div class="equation" id="equation-8.12">\[\sum R_{i} = \frac{1}{A_{i} h_{i}} + \frac{\ln (r_{e} / r_{i})}{k 2 \pi L} + \frac{1}{A_{e} h_{e}} \tag{8.12}\]</div>
+<p>where \( A_{i} \) and \( A_{e} \) refer to the internal and external areas of the tube, respectively. Based on the concept of resistances in series, we have:</p>
+<div class="equation" id="equation-8.13">\[Q = \frac{\Delta T}{\frac{1}{A_{i} h_{i}} + \frac{\ln (r_{e} / r_{i})}{k 2 \pi L} + \frac{1}{A_{e} h_{e}}} = \frac{\Delta T}{\sum R_{i}} \tag{8.13}\]</div>
+<p>The total heat transfer for the combined convection and conduction process, as described above, is commonly represented by the overall heat transfer coefficient \( U \) and its corresponding heat exchange area \( A \):</p>
+<div class="equation" id="equation-8.14">\[Q = UA \Delta T_{m} \tag{8.14}\]</div>
+<p>Taking the internal area \( A_{i} \) as a reference, we have \( U_{i} \):</p>
+<div class="equation" id="equation-8.15">\[U_{i} = \frac{1}{\frac{A_{i}}{h_{i}} + \frac{A_{i} \ln (r_{e} / r_{i})}{k 2 \pi L} + \frac{A_{i}}{A_{e} h_{e}}} \tag{8.15}\]</div>
+<p>If we take the external area \( A_{e} \) as a reference, we have \( U_{e} \):</p>
+<div class="equation" id="equation-8.16">\[U_{e} = \frac{1}{\frac{A_{e}}{A_{i} h_{i}} + \frac{A_{e} \ln (r_{e} / r_{i})}{k 2 \pi L} + \frac{1}{h_{e}}} \tag{8.16}\]</div>
+<p>For shell-and-tube heat exchangers, &quot;A&quot; is the external wall of the tube. For plate heat exchangers, &quot;A&quot; is the plate area. For finned tubes, &quot;A&quot; can be an extended area (including the finned surface area) or the bare tube area.</p>
+<p>\( \Delta T_{m} \) is the logarithmic mean temperature difference, given by <a href="Chapters/chapter_8.html#equation-8.17">equation 8.17</a> (see derivation in Chapter 2), as temperature varies along the heat exchanger:</p>
+<div class="equation" id="equation-8.17">\[\Delta T_{m} = \frac{(T_{q2} - T_{f2}) - (T_{q1} - T_{f1})}{\ln \left[\frac{(T_{q2} - T_{f2})}{(T_{q1} - T_{f1})}\right]} = \left[\frac{\Delta T_{1} - \Delta T_{2}}{\ln \left(\frac{\Delta T_{1}}{\Delta T_{2}}\right)}\right] \tag{8.17}\]</div>
+<p><strong>Example</strong></p>
+<p>A heat exchanger heats oil from 35&#186;C to 75&#186;C using water that enters at 110&#186;C and exits at 75&#186;C. The calculated thermal load is 189,5 kW, and the overall heat transfer coefficient is 320 W/m&#178;K. Calculate the heat exchanger area.</p>
+<p><strong>Solution</strong></p>
+<p>Since all fluid temperatures are known, \( \Delta T_{m} \) can be calculated as follows:</p>
+<div class="equation">\[\Delta T_{m} = \frac{(110 - 75) - (75 - 35)}{\ln \left[\frac{(110 - 75)}{(75 - 35)}\right]} = 37,44^\circ C\]</div>
+<p>From the equation \( Q = UA\Delta T_{m} \), we deduce:</p>
+<div class="equation">\[A = \frac{Q}{U \Delta T_{m}} = \frac{1,895 \times 10^{5}}{(320)(37,44)} = 15,82 \text{ m}^{2}\]</div>
+<p>Additionally, fouling factors are used to account for scaling, corrosion products, and other deposits that accumulate on tube surfaces over time, reducing heat transfer efficiency. The fouling factor varies greatly depending on operational conditions.</p>
+<p>Thus, taking the external tube wall as a reference, the overall heat transfer coefficient \( U \) for shell-and-tube heat exchangers can be expressed as:</p>
+<div class="equation" id="equation-8.18">\[\frac{1}{U_{e}} = \frac{1}{h_{e}} + \frac{A_{e} L}{k A_{w}} + \frac{A_{e}}{h_{i} A_{i}} + F_{i} + F_{e} \tag{8.18}\]</div>
+<p>Where:</p>
+<ul>
+<li>\( U_{e} \) = overall heat transfer coefficient \( (kcal/hm^2\mathtt{{}^\circ\!{C}}) \)</li>
+<li>\( F_{e} \) = fouling factor on the external tube wall</li>
+<li>\( F_{i} \) = fouling factor on the internal tube wall</li>
+</ul>
+<p>In general, heat transfer processes are represented by:</p>
+<div class="equation" id="equation-8.19">\[Nu = a Re^{b} Pr^{c} \tag{8.19}\]</div>
+<p>where the dimensionless Reynolds, Prandtl, and Nusselt numbers (introduced in Chapter 5) are:</p>
+<div class="equation">\[Re = \frac{Dv\rho}{\mu}, \quad Pr = \frac{C_{p} \mu}{k}, \quad Nu = \frac{hD}{k}\]</div>
+<p>For forced convection heat transfer, Dittus and Boelter proposed the following equation:</p>
+<div class="equation" id="equation-8.20">\[Nu = 0,023 Re^{0,8} Pr^{n} \tag{8.20}\]</div>
+<p>Where:</p>
+<ul>
+<li>\( n = 0,4 \) for fluid heating</li>
+<li>\( n = 0,3 \) for fluid cooling</li>
+</ul>
+<p>The equation \(Q = UA\Delta T_{m}\) was derived for a heat exchanger with one pass in the tubes in counterflow. The number of passes in the tubes represents the number of times the tube fluid travels the length of the exchanger, as seen in Figure <a href="Chapters/chapter_8.html#figure-19">19</a>.</p>
+<figure id="figure-19" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_19_Heat_Exchanger_With_A_One_Pass_B_Two_Passes.png" alt="Heat Exchanger with (a) One Pass (b) Two Passes" style="width:60%" />
+<figcaption>Figure 19: Heat Exchanger with (a) One Pass (b) Two Passes</figcaption>
+</figure>
+<p>There are configurations in which the shell fluid also has multiple passes. To apply the equation broadly (to different heat exchanger configurations), a correction factor \( F \) must be applied to the heat transfer equation:</p>
+<div class="equation" id="equation-8.21">\[Q = UAF\, \Delta T_{m} \tag{8.21}\]</div>
+<p>The value of \( F \) depends on how the fluid distributes within the heat exchanger, meaning its geometry. For counterflow exchangers, \( F = 1.0 \), but it will be less than 1.0 for crossflow and multipass exchangers, where both counterflow and parallel flow occur. The equation below presents the value of \( F \) for exchangers with \( n \) passes in the tubes and 1 pass in the shell:</p>
+<div class="equation" id="equation-8.22">\[F = \frac{(R^{2} +1)^{0,5} \ln [(1-P)/(1-RP)]}{(R-1)\ln \left[\frac{2-P[R+1-(R^{2} +1)^{0,5} ]}{2-P[R+1+(R^{2} +1)^{0,5} ]} \right]} \tag{8.22}\]</div>
+<p>where:</p>
+<div class="equation">\[P = \frac{T_{f2} -T_{f1} }{T_{q1} -T_{f1}}, \quad R = \frac{T_{q1} -T_{q2} }{T_{f2} -T_{f1}}\]</div>
+<p>If \( R = 1 \), then:</p>
+<div class="equation" id="equation-8.23">\[F = \frac{P\sqrt{2} }{(1-P)\ln \left[\frac{2-P(2-\sqrt{2} )}{2-P(2+\sqrt{2} )} \right]} \tag{8.23}\]</div>
+<p>In operational heat exchangers, only the inlet and outlet temperatures can be measured. Thus, two temperature differences (\(\Delta T\)) between the hot and cold fluids can be measured. The smaller \(\Delta T\) is also called the approach temperature. It indicates how close the two fluid temperatures are.</p>
+<p>The approach temperature, \(\Delta T\), is an economic parameter. The smaller the approach, the smaller \(\Delta T_{ML}\), and consequently, the required heat exchange area increases. When the approach approaches zero, the area approaches infinity. Since the heat exchanger cost depends on the area, the approach specification directly affects costs. On the other hand, if the approach is too high, heat exchange is minimal and may not meet the project objectives. For oil-water and oil-oil exchangers, approaches between 8&#176;C and 12&#176;C are commonly used.</p>
+<p>When a phase change occurs, such as in condensation or evaporation, pure fluids typically maintain an almost constant temperature, simplifying calculations. However, in mixtures like crude oil, temperature variations occur during phase change, which must be considered using phase diagrams presented in Chapter 2.</p>
+<figure id="figure-20" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_20_Shell_And_Tube_Heat_Exchanger_TEMA.png" alt="Shell-and-Tube Heat Exchanger (TEMA)" style="width:60%" />
+<figcaption>Figure 20: Shell-and-Tube Heat Exchanger (TEMA)</figcaption>
+</figure>
+<p>Figure <a href="Chapters/chapter_8.html#figure-20">20</a> schematically illustrates a shell-and-tube heat exchanger. Due to its extensive industrial use, its configurations (types of head, number of passes, etc.) have been standardized by TEMA, as shown in <a href="Chapters/chapter_8.html#table-4">Table 4</a>.</p>
+<p><a href="Chapters/chapter_8.html#table-4">Table 4</a> Configurations (TEMA)</p>
+<figure id="table-4" class="supplemental-figure">
+<p class="missing-figure">Image not included in the supplied Cap8.zip archive.</p>
+<figcaption>Table 4: TEMA Heat Exchanger Configurations</figcaption>
+</figure>
+<p>The cleanest fluid should flow through the tubes, as tube cleaning is more complex than cleaning the external shell side.</p>
+<p><strong>Plate Heat Exchanger</strong></p>
+<p>Plate heat exchangers involve heat conduction through a flat surface, so \( U \) does not need to be referenced to the internal or external surface of ducts (Figure <a href="Chapters/chapter_8.html#figure-21">21</a>). From the conduction equation:</p>
+<div class="equation">\[Q = KA\frac{dT}{dx}\]</div>
+<figure id="figure-21" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_21_Heat_Flow_In_A_Flat_Surface.jpg" alt="Heat Flow in a Flat Surface" style="width:40%" />
+<figcaption>Figure 21: Heat Flow in a Flat Surface</figcaption>
+</figure>
+<div class="equation">\[\int _{0}^{L}Qdx =\int _{T1}^{T2}kAdT\]</div>
+<div class="equation">\[Q=\frac{kA(T_{1} -T_{2} )}{L}\]</div>
+<div class="equation">\[Q=\frac{\Delta T}{R}\]</div>
+<p>Thus, the conduction and convection resistances are:</p>
+<div class="equation">\[R=\frac{L}{kA}, \quad R=\frac{L}{hA}\]</div>
+<p>Since resistances are in series, the heat transfer equation becomes:</p>
+<div class="equation">\[Q=\frac{\Delta T}{\sum R_{i}  } =\frac{\Delta T}{\frac{1}{A_{i} h_{i} } +\frac{L}{kA} +\frac{1}{A_{e} h_{e} }} = UA\Delta T_{ML}\]</div>
+<p>For plate heat exchangers, \( A = A_{i} = A_{e} \), so:</p>
+<div class="equation">\[Q=\frac{A\Delta T}{\frac{1}{h_{i} } +\frac{L}{k} +\frac{1}{h_{e} }} = UA\Delta T_{ML}\]</div>
+<p>Finally:</p>
+<div class="equation">\[U=\frac{1}{h_{i} } +\frac{L}{k} +\frac{1}{h_{e} }\]</div>
+<h2>8.4 OIL TREATMENT</h2>
+<p>In the international market, BS&amp;W is typically specified between 0.5% and 1%. Since produced water contains high salt concentrations that are undesirable in refineries, crude oil specifications set limits on salt content. In some cases, the maximum limit is 570 mg/L (milligrams of salt per liter of crude oil). Therefore, oil processing primarily aims to remove excess salt carried by the produced water because these salts deposit in refining equipment. Since salts are insoluble in oil and remain in the aqueous phase, their removal occurs through crude oil dehydration.</p>
+<p>Mass balances determine the required amount of water for dilution. Assuming water and oil are incompressible, this balance follows volumetric mixing rules:</p>
+<div class="equation" id="equation-8.24">\[C_{1} V_{1} + C_{2} V_{2} = C(V_{1} + V_{2}) \tag{8.24}\]</div>
+<p>Where \( V \) represents volumes and \( C \) concentrations.</p>
+<p><strong>Example.</strong></p>
+<p>If crude oil for international sale must meet a maximum BS&amp;W of 0.5% and a salt content of 285 mg/L of crude oil, what is the maximum salt concentration in the produced water to meet this specification?</p>
+<p><strong>Solution.</strong></p>
+<p>The volume relationship is shown in Figure <a href="Chapters/chapter_8.html#figure-22">22</a>.</p>
+<div class="equation">\[C mg salt \times 0,005 = 285\]</div>
+<div class="equation">\[C = \frac{285}{0,005} = 57,000 \text{ mg/L of } H_2O\]</div>
+<figure id="figure-22" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_22_Crude_Oil_Volumetric_Calculation.png" alt="Crude Oil Volumetric Calculation" style="width:50%" />
+<figcaption>Figure 22: Crude Oil Volumetric Calculation</figcaption>
+</figure>
+<p>The electrostatic treatment is the most commonly used process in offshore systems to adjust the oil&#39;s water content according to specifications. Its principle is based on applying an electric field to the oil phase, which attracts water droplets, leading to their coalescence, an increase in diameter, and an increase in settling velocity (Figure <a href="Chapters/chapter_8.html#figure-23">23</a>).</p>
+<figure id="figure-23" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_23_Electrostatic_Treatment.png" alt="Electrostatic Treatment" style="width:60%" />
+<figcaption>Figure 23: Electrostatic Treatment</figcaption>
+</figure>
+<p>This effect is more intense when the salt concentration in the produced water is higher. The objective is to work with oil viscosity in the electrostatic treater within the range of 3 to 10 cP. Rheological analyses (viscosity vs. temperature) are performed on crude oil to determine at what temperature this viscosity range is achieved. For quick sizing of treaters, residence times of 20 minutes for light oil and 30 minutes for heavy oil are typically adopted. The electrostatic dehydration process generally uses an electric field density between 0,2 kV/cm and 2 kV/cm with alternating current (AC) at frequencies between 50 Hz and 100 Hz. The alternating current causes successive stretching and contraction of the droplets, helping to remove some emulsifying agents located around the water droplets. It is recommended not to exceed 4 kV/cm, as excessive stretching of the droplets may cause them to break, generating smaller droplets, which further complicates separation.</p>
+<p>Some treaters use direct current (DC) to promote droplet coalescence, while others use both AC and DC.</p>
+<p>In production unit treaters, it is common to operate with BSW between 5% and 20%. Very low BSW values make droplet coalescence difficult, while very high values may cause excessive electric current, reducing the efficiency of the treater. The electrostatic treater must be designed to meet the agreed water content for oil refining or international export.</p>
+<p>Common operational issues include leakage in sealing bushings, electrical arcing due to excess water between electrodes, and plate corrosion. When the water treatment system is operating inefficiently, it is possible to improve the quality of the water discharged by the treater by increasing the interface level. However, this increases the water content in the discharged oil, potentially increasing current between the electrodes. The target amperage is around 50 A. Higher values indicate current leakage, which may cause plate corrosion and reduced electrostatic treatment efficiency.</p>
+<p>The presence of gas between the electrodes negatively affects the efficiency of the electrostatic treatment process. Therefore, the typical configuration includes a two-phase separator upstream of the treater to remove gas from the oil stream, as shown in Figure <a href="Chapters/chapter_8.html#figure-24">24</a>. In the absence of this separator, the treater should operate at the same pressure and temperature as the upstream three-phase separator to ensure no gas is present inside the treater.</p>
+<figure id="figure-24" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_24_Electrostatic_Treatment.png" alt="Electrostatic Treatment" style="width:40%" />
+<figcaption>Figure 24: Electrostatic Treatment</figcaption>
+</figure>
+<p><strong>Example.</strong></p>
+<p>The inlet stream (F) of an electrostatic treater has a liquid flow rate of 12,000 barrels per day (bpd) with a BSW of 11%. After treatment, the oil leaves with a BSW of 0,8%. Assuming the amount of oil leaving in the aqueous stream (W) is negligible, determine its flow rate.</p>
+<figure id="figure-25" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_25_Mass_Balance_In_The_Electrostatic_Treater.jpg" alt="Mass Balance in the Electrostatic Treater" style="width:50%" />
+<figcaption>Figure 25: Mass Balance in the Electrostatic Treater</figcaption>
+</figure>
+<p><strong>Solution.</strong> According to Figure <a href="Chapters/chapter_8.html#figure-25">25</a>, we define:</p>
+<ul>
+<li>\( F \) = volumetric flow rate of the treater inlet stream</li>
+<li>\( L \) = volumetric flow rate of the oil stream discharged by the treater</li>
+<li>\( W \) = volumetric flow rate of the aqueous stream discharged by the treater</li>
+<li>\( BSW_{F} \) = water fraction in the treater inlet stream</li>
+<li>\( BSW_{L} \) = water fraction in the discharged oil stream</li>
+</ul>
+<p><strong>Mass balance for the total treater:</strong></p>
+<div class="equation">\[F = W + L \Rightarrow L = 12,000 - W\]</div>
+<p><strong>Mass balance for water in the treater:</strong></p>
+<div class="equation">\[F \cdot BSW_{F} = W + L \cdot BSW_{L}\]</div>
+<div class="equation">\[12,000 \times 0,11 = W + (12,000 - W) \times 0,008\]</div>
+<div class="equation">\[W = 1,233.9 \text{ bpd}\]</div>
+<p>Two-phase separators (Figure <a href="Chapters/chapter_8.html#figure-26">26</a>) are horizontal vessels designed for liquid residence times between 3 and 5 minutes, depending on the API gravity of the oil and operating temperature. Their primary function is to ensure that most of the gas is separated from the liquid phase.</p>
+<figure id="figure-26" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_26_Two_Phase_Separator.png" alt="Two-Phase Separator" style="width:50%" />
+<figcaption>Figure 26: Two-Phase Separator</figcaption>
+</figure>
+<p>These separators are designed so that the liquid phase occupies half the volume. Like three-phase separators, two-phase separators also contain several internal mist eliminators.</p>
+<p>In offshore systems, the gas stream exiting these vessels is usually compressed in a booster compressor before being sent to the main compression system. A scrubber vessel is typically installed downstream to prevent liquid carryover into the compressor.</p>
+<p><strong>Stabilization</strong></p>
+<p>After electrostatic treatment, the oil must be stabilized before being sent to refineries. This stabilization ensures that the oil will not vaporize under ambient conditions but does not imply reducing the concentration of light components in the liquid stream to zero. The standard criterion used is a laboratory test known as Reid Vapor Pressure (RVP). Two-phase separators are used as the final stage of this stabilization.</p>
+<p>Both in three-phase and two-phase separators, gas removal from the oil occurs through pressure reduction and temperature increase. Therefore, it is possible to alter the composition of the streams by using multiple flash stages in series at different pressures and temperatures. Consider a mixture containing C1, C2, C3, C4, and C5+. Suppose the goal is to obtain a stabilized C5+ liquid stream, meaning it will not evaporate at atmospheric pressure. This requires minimizing the concentrations of light components (C1, C2, C3, and C4) in this stream. Figure <a href="Chapters/chapter_8.html#figure-27">27</a> illustrates a comparison between a single flash separation (p = 10 bar, T = 40&#186;C) and separation using three flash stages. Note how, in the second case, the liquid stream (mostly C5+) contains fewer light components due to multi-stage separation.</p>
+<figure id="figure-27" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_27_Flash_Simulation.jpg" alt="Flash Simulation" style="width:60%" />
+<figcaption>Figure 27: Flash Simulation</figcaption>
+</figure>
+<p>Similarly, a typical offshore oil processing plant has three gas-liquid separation stages, as shown in Figure <a href="Chapters/chapter_8.html#figure-28">28</a>.</p>
+<p>When heating is applied upstream of the three-phase separator, an inconvenience arises: both the aqueous and gaseous phases are also heated. Since the heat capacity of water is greater than that of oil, and considering that BSW values tend to increase significantly in the later stages of field production, the resulting heating system must be large. For this reason, newer designs have adopted downstream heating (only for the oil phase), as illustrated in Figure <a href="Chapters/chapter_8.html#figure-28">28</a>.</p>
+<figure id="figure-28" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_28_Oil_Plant_With_Three_Stage_Gas_Separation.jpg" alt="Oil Plant with Three-Stage Gas Separation" style="width:60%" />
+<figcaption>Figure 28: Oil Plant with Three-Stage Gas Separation</figcaption>
+</figure>
+<p>The pressure of the three-phase separator typically ranges between 10 and 20 bar. This is considered an optimal range because lower pressures would increase the power required in gas compressors due to a higher gas compression ratio. It should also be noted that reducing the pressure does not significantly increase well production rates, since the flow is dominated by gravity (static column) and the weight of the liquid column<sup><a class="footnote-ref" id="footnote-ref-6" href="Chapters/chapter_8.html#footnote-6" aria-label="Footnote 6">[6]</a></sup>  is considerable.</p>
+<p>In three-phase separator simulations, C12+ is commonly used as a pseudo-component, meaning all components with a molecular weight equal to or greater than C12 are grouped as a single component.</p>
+<p>Downstream of the three-phase separator, the two-phase separator (from the electrostatic treater) operates at a pressure of 4 to 5 bar. Following this, another two-phase separator is used for oil stabilization, operating at near-atmospheric pressure, which is why it is also called an atmospheric separator.</p>
+<p>It is important to note that although the oil is considered “stabilized,” it may still contain traces of gas and experience shrinkage after several days in storage tanks at terminals. As a result, it is common for measured production volumes at offshore facilities to be higher than those recorded by refineries receiving oil from storage terminals.</p>
+<h2>8.5 WATER TREATMENT</h2>
+<p>Oil-in-water emulsions tend to retain very little oil due to the low viscosity of water. Since water is the continuous phase, heating is not required to aid separation, as its viscosity is already very low (compared to the oil phase) and remains nearly constant with temperature. Polyelectrolytes are frequently added to assist in oil removal. These act as flocculants for dispersed oil in produced water. Polyelectrolytes are high-molecular-weight polymers with charged sites (usually positive) that bind to oil droplets (hydrocarbons tend to have a negative charge due to carbonyl and carboxyl groups, etc.) and accelerate coagulation and flotation processes. These are different from the coagulants used in industrial wastewater treatment, such as aluminum sulfate or iron sulfate, which act by precipitation, forming sludge—undesirable in offshore applications because the oil phase must be reintegrated into the process.</p>
+<p>Offshore produced water is typically treated and discharged into the ocean rather than reinjected into reservoirs. Reservoir injection is avoided due to concerns that suspended solids could cause injectivity loss (clogging) in wells, requiring costly interventions (by drilling rigs or vessels) to restore production. However, carbonate reservoirs are less affected by suspended solids in reinjected water because they tend to have high permeability due to microfractures typically found in these rock formations.</p>
+<p>Currently, Brazilian regulations<sup><a class="footnote-ref" id="footnote-ref-7" href="Chapters/chapter_8.html#footnote-7" aria-label="Footnote 7">[7]</a></sup>  state that: <em>the disposal of produced water must comply with a simple arithmetic monthly average concentration of oils and greases up to 29 mg/L, with a maximum daily value of 42 mg/L.</em></p>
+<p>In the Gulf of Mexico, the standard is 29 mg/L. In the North Sea (Norwegian and UK sectors), the limit is 30 mg/L.</p>
+<p>The first offshore processing units (on fixed platforms) used water-oil separators (WO separators) for water treatment. These systems relied on gravitational separation (settling) but had low efficiency and required long residence times, occupying a lot of space.</p>
+<h3>8.5.1 HYDROCYCLONES</h3>
+<p>The need to reduce weight and space motivated the development of hydrocyclones for oil removal (de-oiler) from water in the 1980s, quickly becoming standard equipment for water treatment in offshore production systems. These devices use the pressure energy of fluids to generate a centrifugal field, thereby increasing the gravitational field on oil droplets.</p>
+<p>They are manufactured with diameters of 40-70 mm and are generally constructed from duplex stainless steel for maximum durability and resistance. They consist of a tube composed of cylindrical and conical sections, where the operational principle involves the entry of oily water into the section with the largest diameter, being directed in a spiral flow toward the narrower section. The tangential injection of oily water, combined with the continuous decrease in diameter, accelerates this flow, generating a centrifugal force that pushes the heavier component (water) against the walls and the lighter component (oil) toward the center of the hydrocyclone. The oil-concentrated central liquid phase that exits the hydrocyclone through the upper part via a small orifice is called the reject (overflow). The water outlet is located at the bottom of the equipment (underflow), containing some residual oil. Figure <a href="Chapters/chapter_8.html#figure-29">29</a> shows one of these devices.</p>
+<figure id="figure-29" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_29_Hydrocyclone_De_Oiling.jpg" alt="Hydrocyclone De-oiling" style="width:18%" />
+<figcaption>Figure 29: Hydrocyclone De-oiling</figcaption>
+</figure>
+<p>The smaller the oil droplet, the lower its sedimentation velocity. Droplets with very small diameters (\(\mathrm{<}\)10 micrometers) are not separated in hydrocyclones. Thus, depending on the distribution of oil droplets in the aqueous phase, another technology may be required.</p>
+<p>They are designed for a flow rate of around 5 m&#179;/h per hydrocyclone (or liner). In primary oil treatment processes, hydrocyclone modules (or batteries) are used, meaning multiple hydrocyclones are mounted in parallel so that the feed flow is divided, passing approximately equal fractions through each device (Figure <a href="Chapters/chapter_8.html#figure-30">30</a>).</p>
+<figure id="figure-30" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_30_Hydrocyclone_Vessel_Design_Source_Ditria_J_C_Hoyack_M_E_1994.png" alt="Hydrocyclone Vessel Design. Source: Ditria, J.C. Hoyack, M.E., (1994)" style="width:60%" />
+<figcaption>Figure 30: Hydrocyclone Vessel Design. Source: Ditria, J.C. Hoyack, M.E., (1994)</figcaption>
+</figure>
+<p>Figure <a href="Chapters/chapter_8.html#figure-31">31</a> reproduces the curve provided by the manufacturer (Cyclonixx) for the hydrocyclone vessel diameter as a function of the design flow rate.</p>
+<p>The expansion in the use of these devices is justified by their compactness (replacing large-scale equipment), ease of operation, and low maintenance (as they have no moving parts). Additionally, the gravitational forces generated in de-oilers are very high, allowing them to be installed vertically, horizontally, or in floating units such as FPSOs. They can reach 1000 times the gravitational field force, making this equipment insensitive to the movements of floating vessels.</p>
+<p>Stokes&#39; equation can also be applied to centrifugal systems like the hydrocyclone. In these cases, gravity \( g \) should be replaced by centrifugal acceleration \( a \):</p>
+<div class="equation" id="equation-8.25">\[v_{\text{ter}} = \frac{a \cdot (\rho_W - \rho_L) \cdot d_{pL}^{2}}{18 \cdot \mu_G} \tag{8.25}\]</div>
+<figure id="figure-31" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_31_Hydrocyclone_De_Oiler_Vessel_Capacity_Adapted_From_Www_Apexprocess_Com_Au.png" alt="Hydrocyclone De-oiler Vessel Capacity. Adapted from www.apexprocess.com.au" style="width:60%" />
+<figcaption>Figure 31: Hydrocyclone De-oiler Vessel Capacity. Adapted from www.apexprocess.com.au</figcaption>
+</figure>
+<p>De-oilers separate oil with an efficiency of 70 to 90% for the typical oil droplet distributions found in the field. Hydrocyclones enable greater water disposal from production separators. They are designed to specify the oil concentration in water between 0.1% and 0.2%, or between 1000 mg/L and 2000 mg/L. With de-oilers, a final oil concentration of between 50 mg/L and 200 mg/L is achieved, with a residence time of 2 to 3 seconds. Additional treatment is still required to reach 29 mg/L for disposal, for which flotation technology is suitable.</p>
+<h3>8.5.2 FLOTATION</h3>
+<p>Flotation is a process where small-diameter gas bubbles are used to carry the dispersed oil to the top. The generation of appropriately sized gas bubbles directly impacts system efficiency, as large-diameter droplets have a high velocity that hinders oil entrainment. On the other hand, very small droplets may require long residence times, making the necessary separation equipment excessively large. The bubbles must have a diameter such that their velocity is compatible with oil entrainment and the vessel&#39;s residence time, typically 10 minutes for conventional offshore flotation units. To reduce residence time and increase the compactness of flotation units, new developments aim to combine centrifugal separation with flotation (Melo).</p>
+<p>In general terms, flotation units can capture very small oil droplets, smaller than 20 \(\mu\)m in diameter, and ensure that the produced water meets the required disposal specifications. They typically receive aqueous streams containing 300 to 400 mg/L of total oil and grease (TOG). The use of polyelectrolytes is essential to assist flotation, as they induce the formation of oil aggregates, but excessive use can lead to oily sludge formation. Therefore, the water to be treated must be chemically characterized for optimal flotation performance (Melo 2002). Flotation units can be classified according to the principles used to generate gas bubbles:</p>
+<ul>
+<li>Natural/Gravitational Flotation</li>
+<li>Dissolved Gas Flotation</li>
+<li>Induced Gas Flotation</li>
+</ul>
+<p><strong>Natural/Gravitational Flotation</strong></p>
+<p>The gas used in flotation is already dissolved in water, as seen in the water discharged from three-phase separators. Near the flotation unit, the pressurization of the treated stream is reduced, leading to nucleation and the formation of micro gas bubbles. There are basically two types of vessels used:</p>
+<ul>
+<li><strong>Tank Flotation.</strong> Flotation tanks are the simplest flotation systems. They require residence times of hours, have low cost but occupy large areas. They are used in some onshore units.</li>
+<li><strong>Degassing Vessel Flotation.</strong> These were widely used in the first projects for produced water treatment in offshore environments. They are designed (Marcel) for residence times of approximately 10 minutes.</li>
+</ul>
+<p><strong>Dissolved Gas Flotation</strong></p>
+<p>The most efficient flotation units use an external gas source, a technology known as dissolved gas flotation (DGF). A pump recirculates the water-gas mixture and pressurizes the stream so that the added gas dissolves in the water. A valve at the flotation unit inlet causes a pressure drop in the stream, generating a distribution of micro gas bubbles (Figure <a href="Chapters/chapter_8.html#figure-32">32</a>(a)). This technology allows the generation of bubbles between 1--100 \(\upmu\)m. Natural gas is typically used for flotation, but when unavailable, nitrogen may be used. In onshore units, air can also be used.</p>
+<figure id="figure-32" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_32_Dissolved_Gas_Flotation.png" alt="Dissolved Gas Flotation" style="width:60%" />
+<figcaption>Figure 32: Dissolved Gas Flotation</figcaption>
+</figure>
+<p><strong>Induced Gas Flotation</strong></p>
+<p>Here, an external gas phase (gas or air) is also introduced into the aqueous phase to be treated, but it is not dissolved in the water. These devices are less efficient than dissolved gas systems.</p>
+<ul>
+<li><strong>Rotor Induction.</strong> These are the least efficient flotation systems with gas induction, as they generate bubbles in the range of 200--2,000 \(\upmu\)m mechanically via a special rotor. Since they require space and frequent maintenance of rotor moving parts, they are no longer applied in offshore environments (Figure <a href="Chapters/chapter_8.html#figure-32">32</a>(b)).</li>
+<li><strong>Sparger Induction.</strong> Gas bubbles are generated by a porous disperser (``sparge tube&#39;&#39;) in the range of 100--300 \(\upmu\)m. These are prone to clogging due to sludge and inorganic scaling. Such systems are being avoided for offshore use, where the water to be treated has a high tendency for scaling.</li>
+<li><strong>Eductor Induction.</strong> Gas bubbles are hydraulically generated via a gas-liquid eductor. Bubbles in the range of 100--300 \(\upmu\)m are produced. This is an easy-to-operate system without moving parts (Figures <a href="Chapters/chapter_8.html#figure-32">32</a>(c) and 33).</li>
+</ul>
+<figure id="figure-33" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_33_Detail_Of_Eductor_In_Induced_Gas_Flotation.png" alt="Detail of Eductor in Induced Gas Flotation" style="width:50%" />
+<figcaption>Figure 33: Detail of Eductor in Induced Gas Flotation</figcaption>
+</figure>
+<h3>8.5.3 SLOP TANK</h3>
+<p>As a contingency measure in produced water processing, offshore plants have slop tanks where off-spec water can be sent for settling. These tanks have volumes ranging from 4,000 to 6,000 m&#179;. Depending on the water characteristics, it is possible to condition it in the slop tanks for settling before disposal at sea. The floating oil should be returned to the processing plant. Water from the slop tank can be discharged into the sea if it meets the specifications; otherwise, it must also be sent back to the processing plant (Figure <a href="Chapters/chapter_8.html#figure-34">34</a>).</p>
+<figure id="figure-34" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_34_Slop_Tank_Configuration_In_FPSO.png" alt="Slop Tank Configuration in FPSO" style="width:70%" />
+<figcaption>Figure 34: Slop Tank Configuration in FPSO</figcaption>
+</figure>
+<h3>8.5.4 SEAWATER INJECTION</h3>
+<p>In offshore systems, seawater injection aims to enhance oil recovery. Seawater contains significant amounts of sulfate ions (SO\({}_{4}\)\({}^{-2}\)), around 2,800 mg/L. When seawater is injected into fields where formation water contains sufficient amounts of barium (Ba\({}^{+2}\)), strontium (Sr\({}^{+2}\)), or calcium (Ca\({}^{2+}\)) ions in solution, the contact between these two streams usually causes the precipitation of their sulfates: barium sulfate (BaSO\({}_{4}\)), strontium sulfate (SrSO\({}_{4}\)), or calcium sulfate (CaSO\({}_{4}\)). These salts are extremely insoluble and can cause formation damage due to pore blockages from precipitated salts. They can also precipitate in production lines and processing equipment.</p>
+<figure id="sulfate-removal-unit" class="supplemental-figure">
+<p class="missing-figure">Image not included in the supplied Cap8.zip archive.</p>
+<figcaption>Sulfate Removal Unit</figcaption>
+</figure>
+<p>Depending on the barium and strontium levels in formation water, a sulfate removal unit (SRU) may be required for injected water.</p>
+<p><strong>Sulfate Removal with Membranes</strong>. In SRUs, polymeric membranes are used to remove sulfate ions from seawater in a process known as nanofiltration. Since seawater contains solid particles, as well as marine flora and fauna components, pre-filtration is required to protect the SRU. Filtration is initially performed with coarse filters, followed by finer cartridge filters. Recently, ultrafiltration technology has been replacing cartridge filters to ensure better water quality for SRU membranes.</p>
+<p>In the SRU, water permeates through membranes, while a fraction, typically 25%, which accumulates sulfate ions, does not permeate and is discharged into the sea. The design specification is usually 100 mg/L of sulfate ions in treated water, but in some cases, values as low as 40 mg/L are required. To achieve this specification, two sets of membranes are used in series (Figure <a href="Chapters/chapter_8.html#figure-35">35</a>).</p>
+<figure id="figure-35" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_35_Series_Membrane_Configuration_With_SO_4_Concentrations.png" alt="Series Membrane Configuration with \(SO_4\) concentrations" style="width:60%" />
+<figcaption>Figure 35: Series Membrane Configuration with \(SO_4\) concentrations</figcaption>
+</figure>
+<p>The separation process of chemical species with membranes is based on two models (Figure <a href="Chapters/chapter_8.html#figure-36">36</a>). In the pore-flow model, the permeate is transported through convective flow, driven by a pressure difference across micropores, where separation occurs purely due to size exclusion. In the solution-diffusion model, the permeate dissolves into the membrane material and then diffuses through it due to a concentration gradient.</p>
+<figure id="figure-36" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_36_Membranes_Separation_Models.png" alt="Membranes separation models" style="width:50%" />
+<figcaption>Figure 36: Membranes separation models</figcaption>
+</figure>
+<p>In general, membranes can be classified into two main categories: dense and porous. The characteristics of the membrane surface in contact with the solution define its classification. Both dense and porous membranes can be isotropic or anisotropic, meaning they may or may not exhibit the same morphological characteristics throughout their thickness. Figure <a href="Chapters/chapter_8.html#figure-37">37</a> illustrates the cross-section of different membrane morphologies.</p>
+<figure id="figure-37" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_37_Cross_Section_Of_Different_Membrane_Morphologies.png" alt="Cross-section of Different Membrane Morphologies" style="width:60%" />
+<figcaption>Figure 37: Cross-section of Different Membrane Morphologies</figcaption>
+</figure>
+<p><strong>Membrane Composition:</strong></p>
+<ul>
+<li><strong>Cellulose Acetate (CA)</strong> is the original membrane used for RO, NF, and UF applications. Its main limitations relate to pH and temperature. Its main advantage is its low cost and hydrophilic nature, making it less prone to contamination. However, it is sensitive to microbial attacks.</li>
+<li><strong>Polysulfone (PSO)</strong> has been used for UF and MF membranes since 1975. Its main advantage is its exceptional resistance to temperature and pH. PSO is practically the only material widely used in certain food applications, particularly in dairy processing. Generally, PSO membranes do not tolerate oil, grease, fat, and polar solvents.</li>
+<li><strong>Polyvinylidene Difluoride (PVDF)</strong> is a traditional material. Its main advantage is its high resistance to hydrocarbons and oxidizing environments. However, it is difficult to manufacture with good and consistent separation characteristics.</li>
+<li><strong>Polyamide</strong> is a polymer in which monomers are linked by amide bonds. These are formed by polymerization and condensation. Frequently, the monomers are dicarboxylic acids and diamines.</li>
+<li><strong>Thin-film composite membranes</strong> were developed to replace cellulose acetate RO membranes. Their main advantage is the combination of relatively high flux and very high rejection (around 99.5% for NaCl in desalination processes). They also have good temperature and pH resistance but do not tolerate oxidizing environments.</li>
+<li>Materials such as <strong>polyacrylonitrile (PAN)</strong>, ceramic materials (SiO\({}_{2}\)), and cellulose (hydrolyzed cellulose acetate) are also used for separation purposes.</li>
+</ul>
+<p>The membranes used in SRUs are spiral-wound (Figure <a href="Chapters/chapter_8.html#figure-38">38</a>(a)) and have approximately 40 m\({}^{2}\) per element, with the capacity to treat 40 m\({}^{3}\)/d of seawater. Six elements in series are required to achieve the necessary water quality. These six elements are installed in tubes, as shown in Figure <a href="Chapters/chapter_8.html#figure-38">38</a>(b).</p>
+<figure id="figure-38" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_38_A_Spiral_Membrane_B_Sulfate_Removal_Unit.png" alt="(a) Spiral Membrane (b) Sulfate Removal Unit" style="width:60%" />
+<figcaption>Figure 38: (a) Spiral Membrane (b) Sulfate Removal Unit</figcaption>
+</figure>
+<p>Membranes have broad applications in oil production, from solid particle filtration for seawater treatment to CO\({}_{2}\) separation from natural gas, as discussed in the Gas Processing Chapter. Generally, membrane separation processes require less energy than other methods. Their advantage lies in scalability (linear) by simply replicating units (number of modules).</p>
+<p>Reverse Osmosis (RO) is the most rigorous liquid/liquid separation process. Water is, in principle, the only substance that passes through the membrane, with almost all dissolved and suspended material being rejected.</p>
+<p>Nanofiltration (NF) membranes reject only ions with more than one charge, such as sulfate or phosphate, while allowing monovalent ions to pass through. NF membranes also reject uncharged materials dissolved according to their molecular size and shape.</p>
+<p>Figure <a href="Chapters/chapter_8.html#figure-39">39</a> illustrates the relationship between pore diameter and its ability to separate species in membranes used for liquid treatment.</p>
+<figure id="figure-39" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_39_Relationship_Between_Membrane_Pores_And_Permeation_Of_Different_Species.png" alt="Relationship Between Membrane Pores and Permeation of Different Species" style="width:52%" />
+<figcaption>Figure 39: Relationship Between Membrane Pores and Permeation of Different Species</figcaption>
+</figure>
+<p>The table below presents membrane separation processes that use a pressure gradient as the driving force.</p>
+<p><a href="Chapters/chapter_8.html#table-5">Table 5</a> Membrane separation processes</p>
+<figure id="table-5" class="supplemental-figure">
+<p class="missing-figure">Image not included in the supplied Cap8.zip archive.</p>
+<figcaption>Table 5: Membrane Separation Processes</figcaption>
+</figure>
+<p><strong>Scaling.</strong> To mitigate scaling, scale inhibitors are injected. Scaling formation can be caused by variations in the pressure or temperature of produced water, leading to reduced salt solubility. A typical example is the reaction involving the equilibrium of bicarbonate and calcium ions, carbon dioxide gas, and solid calcium carbonate. In the presence of CO\({}_{2}\), carbonate rock formations (CaCO\({}_{3}\)) tend to generate calcium bicarbonate, which is soluble in water. When this water is produced along with oil, CO\({}_{2}\), being highly volatile, tends to migrate to the gas phase, whose volume increases with pressure drop from the well to the platform. The decrease in CO\({}_{2}\) concentration in water shifts the equilibrium to the right (<a href="Chapters/chapter_8.html#equation-8.27">Equation 8.27</a>), precipitating <sup><a class="footnote-ref" id="footnote-ref-8" href="Chapters/chapter_8.html#footnote-8" aria-label="Footnote 8">[8]</a></sup> calcium carbonate.</p>
+<div class="equation" id="equation-8.26">\[CO_{2} +H_{2} O \leftrightarrow HCO_{3}^{-} +H^{+} \tag{8.26}\]</div>
+<div class="equation" id="equation-8.27">\[Ca^{+2} +2HCO_{3}^{-} \leftrightarrow CaCO_{3} +CO_{2} +H_{2} O \tag{8.27}\]</div>
+<p>For carbonate fields, the reaction of sulfate with calcium producing CaSO\({}_{4}\) indicates that this sulfate will be consumed near the injection well, reducing the chances of BaSO\({}_{4}\) and SrSO\({}_{4}\) formation. In such cases, the use of an SRU may not be necessary.</p>
+<p>Before injection, water must be deaerated to reduce its corrosiveness; otherwise, the entire injection system (pumps, pipelines, wells, valves, etc.) would need to be built with expensive special steels. Seawater is chlorinated to prevent microbial growth in upstream equipment. Since hypochlorite is an oxidizer, it must be removed before reaching the membranes to avoid degradation. Bacterial growth prevention in membranes is achieved using specific biocides such as DBNPA.</p>
+<p>The main equipment in seawater intake, treatment, and injection systems (Figure <a href="Chapters/chapter_8.html#figure-40">40</a>) includes:</p>
+<ol>
+<li>Intake pumps;</li>
+<li>Electrochlorination unit;</li>
+<li>Coarse filters;</li>
+<li>Fine (cartridge) filters;</li>
+<li>Sulfate Removal Unit (SRU);</li>
+<li>Deaerator;</li>
+<li>Water injection pumps;</li>
+</ol>
+<figure id="figure-40" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_40_Seawater_Intake_Treatment_And_Injection.png" alt="Seawater Intake, Treatment, and Injection" style="width:60%" />
+<figcaption>Figure 40: Seawater Intake, Treatment, and Injection</figcaption>
+</figure>
+<p>Seawater intake, performed by submersible pumps, aims to meet the reinjection demand and the cooling system.</p>
+<figure id="figure-41" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_41_Water_Injection_System.png" alt="Water injection system" style="width:60%" />
+<figcaption>Figure 41: Water injection system</figcaption>
+</figure>
+<p>Injection pumps are high-power centrifugal pumps because they combine high pressure and high flow rate.</p>
+<p>Hypochlorite, biocides (hypochlorite, THPS, etc.), biodispersants, oxygen scavengers, and scale inhibitors are chemical products used in seawater treatment for injection.</p>
+<p>If the formation water has a carbonate precipitation potential, the URS is not effective for this type of scaling as it removes sulfates.</p>
+<p>Formation water can also be self-precipitating due to pressure drop along the flow, leading to the formation of barium and strontium sulfates even at low proportions of seawater in the produced water. If oil lifting is performed using ESP, continuous dosing of scale inhibitor should be applied upstream through specific umbilicals.</p>
+<p>Deaeration aims to reduce the corrosive potential of the injection water. It can be executed by <em>stripping</em><sup><a class="footnote-ref" id="footnote-ref-9" href="Chapters/chapter_8.html#footnote-9" aria-label="Footnote 9">[9]</a></sup>  dissolved oxygen with natural gas or nitrogen in countercurrent or by a vacuum system. Typically, the deaerator is designed to reduce dissolved oxygen levels from 8 ppm to values below 50 ppb. The removal of remaining oxygen is achieved by injecting an oxygen scavenger (sodium bisulfite, NaHSO\({}_{3}\)). Up to 10 ppb of oxygen is acceptable in deaerated water.</p>
+<p><strong>Oil and Water Processing Plants</strong></p>
+<p>There is no standard international specification for the maximum BSW value in traded oils, but 1% is a typical value. Since produced water has high salt concentrations, which are undesirable in refineries, crude oil specifications include salt content limits. In some cases, the limit is set at 570 mg/L (milligrams of salt per liter of crude oil). In refineries, oil is desalted using dilution water washing and electrostatic treatment.</p>
+<p>Depending on the oil and processing method, BSW values below 1% and 570 mg/L of salt can be achieved. Lighter oils are more easily treated, making it possible to reach BSW values below 0.5%. Onshore units have better conditions (tanks with long residence times) compared to offshore units for oil compliance.</p>
+<p>The H\({}_{2}\)S content is also limited in crude oil specifications. In Brazil, this value is 1 ppm. H\({}_{2}\)S is a light gas that tends to migrate to the gas phase during processing, but small amounts can remain in the oil. Treatment is usually based on chemical scavengers that react irreversibly with H\({}_{2}\)S. Triazine or glyoxal are examples of scavengers, typically added at the wells to allow time for reaction, protecting the processing plant equipment. H\({}_{2}\)S scavengers are water-soluble and tend to remove H\({}_{2}\)S from the oil phase, improving oil quality.</p>
+<p>Below is a typical flowchart of the first-generation oil and water treatment plants used in offshore platforms installed in Brazil in the 1980s. These plants were adopted on fixed platforms, and oil was exported to land via pipelines. After heating the multiphase mixture from the wells, the first separation equipment in the plant is the three-phase separator, operating at approximately 10 kgf/cm\({}^{2}\). The water discharged from these separators, called &quot;free water,&quot; is sent to the water treatment system, while the oil phase (oil + remaining water) is sent for electrostatic treatment.</p>
+<p>A two-phase separator with a pressure between 4 and 5 kgf/cm\({}^{2}\) ensures gas removal before final dehydration in the electrostatic treater.</p>
+<p>After electrostatic treatment, the oil moves to an atmospheric separator (a two-phase separator operating at near-atmospheric pressure) to remove residual gas for stabilization (Figure <a href="Chapters/chapter_8.html#figure-42">42</a>). It should be noted that despite being &quot;stabilized,&quot; this oil may contain gas traces and undergo &quot;shrinkage&quot; after days of resting in terminal tanks. The oil is then fiscally measured and exported via pipelines. &quot;Fiscal measurement&quot; is a requirement of the ANP and determines the amount produced and the taxes to be paid.</p>
+<figure id="figure-42" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_42_Oil_And_Water_Processing_Plant_Offshore_1980s.jpg" alt="Oil and Water Processing Plant Offshore, 1980s" style="width:80%" />
+<figcaption>Figure 42: Oil and Water Processing Plant Offshore, 1980s</figcaption>
+</figure>
+<p>To determine each well&#39;s contribution to the platform&#39;s total production, individual well tests are performed. Therefore, primary processing plants have test separators. These tests determine oil, gas, and water flow rates. The entire allocation process is called &quot;ownership measurement.&quot; This measurement is crucial since a single platform may produce oil from wells located in different municipalities. For more details, see the chapter on Fiscal and Legal Systems.</p>
+<p>A second generation of plants emerged in the 1990s, where hydrocyclones and flotation units replaced the old SAOs. Many of these units are FPSOs, where the conditioned oil is measured and sent to cargo tanks before being transferred to shuttle tankers (Figure <a href="Chapters/chapter_8.html#figure-43">43</a>).</p>
+<figure id="figure-43" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_43_Oil_And_Water_Processing_Plant_Offshore_1990s.jpg" alt="Oil and Water Processing Plant Offshore, 1990s" style="width:60%" />
+<figcaption>Figure 43: Oil and Water Processing Plant Offshore, 1990s</figcaption>
+</figure>
+<p>In fields with high salt concentrations in the produced water, washing the oil with fresh or seawater is necessary to meet the salt content specifications. These platforms use a pre-treater to reduce the water content before sending the oil to the electrostatic treater. Using fresh water instead of seawater further reduces the required washing water. Some platforms have adopted membranes for seawater desalination. It is worth noting that a well-designed and well-operated mixing valve provides a mixing efficiency of around 70%.</p>
+<figure id="figure-44" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_44_Offshore_Oil_And_Water_Processing_Plant_With_Oil_Washing.png" alt="Offshore Oil and Water Processing Plant with Oil Washing" style="width:70%" />
+<figcaption>Figure 44: Offshore Oil and Water Processing Plant with Oil Washing</figcaption>
+</figure>
+<p>In recent projects, one of the ship&#39;s tanks has been used for oil-water separation. In this case, the oil is stabilized before being sent to a settling tank, where water and oil separate and are pumped to their respective treatment systems. This has been used for fields with very heavy oils (Figures <a href="Chapters/chapter_8.html#figure-44">44</a> and <a href="Chapters/chapter_8.html#figure-45">45</a>).</p>
+<figure id="figure-45" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_45_Offshore_Oil_And_Water_Processing_In_Platforms_With_Oil_Washing_Tank.png" alt="Offshore Oil and Water Processing in Platforms with Oil Washing Tank" style="width:70%" />
+<figcaption>Figure 45: Offshore Oil and Water Processing in Platforms with Oil Washing Tank</figcaption>
+</figure>
+<p>Well construction and operational costs in onshore fields are significantly lower than those in offshore environments. Therefore, it is common to find fields with a large number of wells. Operating costs are also much lower (work regime, logistics, etc.), allowing mature fields to continue operating despite high water production and low oil production.</p>
+<p>With a large number of wells, the development strategy for these fields typically involves setting up gathering stations that send fluids to central processing facilities. Transportation is mainly via pipelines, but depending on the flow rate, oil can be transported to gathering stations by tanker trucks. Due to available space, onshore processing technologies use large settling tanks instead of the compact systems seen in offshore units.</p>
+<p>Figures <a href="Chapters/chapter_8.html#figure-46">46</a> and <a href="Chapters/chapter_8.html#figure-47">47</a> show the flowchart and a typical processing plant image found in onshore units, respectively. These usually have one or more two-phase vessels for gas removal and stabilization of the oil phase before transferring it to an oil treatment station. The oil is sent to a free water tank (FWT), which, through settling, removes most of the water present. Subsequently, the oil is heated before being sent to the wash tank (WQT) for water content compliance. The residence times in these tanks can be several hours, allowing the oil to meet specifications without the need for electrostatic treaters in onshore systems.</p>
+<figure id="figure-46" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_46_Oil_And_Produced_Water_Processing_In_Onshore_Units.png" alt="Oil and Produced Water Processing in Onshore Units" style="width:70%" />
+<figcaption>Figure 46: Oil and Produced Water Processing in Onshore Units</figcaption>
+</figure>
+<figure id="figure-47" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_47_Typical_Processing_Plant_Found_In_Onshore_Units.png" alt="Typical processing plant found in onshore units" style="width:50%" />
+<figcaption>Figure 47: Typical processing plant found in onshore units</figcaption>
+</figure>
+<p>Water treatment is generally done through settling in tanks and filtration, with walnut shell filters being the most commonly used. In most onshore fields, the produced water is reinjected into the reservoir. When this is not possible, the water is discharged into the sea via a submarine outfall, as it is saline and requires a highly complex and costly treatment for river disposal (Figure <a href="Chapters/chapter_8.html#figure-48">48</a>).</p>
+<figure id="figure-48" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_48_Settling_Tank_And_Walnut_Shell_Filters.png" alt="Settling Tank and Walnut Shell Filters" style="width:70%" />
+<figcaption>Figure 48: Settling Tank and Walnut Shell Filters</figcaption>
+</figure>
+<p>Treatment stations usually receive production from multiple wells and send the oil to central collection stations, where it is measured and exported to refineries.</p>
+<figure id="figure-49" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_49_Onshore_Production_System.png" alt="Onshore production system" style="width:80%" />
+<figcaption>Figure 49: Onshore production system</figcaption>
+</figure>
+<p>In the North Sea, BP implemented a partial offshore oil processing where the achieved BSW is 5%. At onshore terminals, further processing ensures compliance with the 1% specification. Figure <a href="Chapters/chapter_8.html#figure-50">50</a> shows the configuration of the platform network and export pipelines.</p>
+<figure id="figure-50" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_50_Platform_Network_And_Export_Pipeline_Configuration.png" alt="Platform Network and Export Pipeline Configuration" style="width:80%" />
+<figcaption>Figure 50: Platform Network and Export Pipeline Configuration</figcaption>
+</figure>
+<p><strong>PROCESSING OF SHALE, OIL SHALE, AND OIL SANDS</strong></p>
+<p>The processing of oil from unconventional reservoirs has specific characteristics similar to refining processes. This applies to obtaining oil from rocks such as shale, low-permeability formations, etc., as discussed in Chapter 4. Figure <a href="Chapters/chapter_8.html#figure-51">51</a> presents a flowchart of this process.</p>
+<figure id="figure-51" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_51_Oil_Sands_Processing_Flowchart.png" alt="Oil Sands Processing Flowchart" style="width:80%" />
+<figcaption>Figure 51: Oil Sands Processing Flowchart</figcaption>
+</figure>
+<p>In the process of obtaining oil from oil sands, the extracted rock undergoes pyrolysis, where heat application in the absence of oxygen results in the chemical decomposition of kerogen into bitumen and gas. Between 300 and 400 degrees Celsius, kerogen transforms into bitumen, liquefying and separating from the rock. A combination of hot water and agitation releases the bitumen from the sand. Air is introduced to form bubbles that carry bitumen droplets to the top through flotation. The bitumen layer collected on the separation vessel surface is then removed. Further processing removes residual water and remaining solids. The bitumen is then transported and refined.</p>
+<p>In the treatment process, produced water from shale gas, shale oil, or oil shale production is sometimes treated using electrocoagulation, which utilizes electricity to aggregate solids and suspend them. If needed, pH adjustment aids in coagulation, followed by filtration to remove suspended material for water reuse in fracking.</p>
+<p>In electrocoagulation, an anode tube releases positive ions that bind to negative ions, causing solid particle aggregation. The agglomerated solids are then separated via flotation (lifted to the surface by gas bubbles).</p>
+<p>1. The feed stream of a three-phase gravity separator has a BS&amp;W of 17%. The oil stream discharged from this separator has a flow rate of 12,000 bpd (barrels per day) and a BS&amp;W of 11%. This stream is sent to an electrostatic treater, where the treated oil exits with a BS&amp;W of 0.8%.</p>
+<figure id="figure-52" data-latex-placement="h">
+<img src="Figures/Chap_8/Figure_52_Mass_Balance_In_Electrostatic_Treater_And_Separator.jpg" alt="Mass Balance in Electrostatic Treater and Separator" style="width:40%" />
+<figcaption>Figure 52: Mass Balance in Electrostatic Treater and Separator</figcaption>
+</figure>
+<p>Considering that gas generation in these systems is negligible and oil presence in discarded aqueous streams is also negligible, determine:</p>
+<p>a. What is the liquid flow rate at the inlet of the gravity separator?</p>
+<p>Water Balance in the Three-Phase Separator</p>
+<div class="equation">\[F \cdot BSW_F = W_S + BSW_{LS} \cdot L_S\]</div>
+<div class="equation">\[W_S = F - L_S\]</div>
+<div class="equation">\[F \cdot 0,17 = F - 12000 + 0,11 \cdot 12000\]</div>
+<div class="equation">\[F = 12867,5 \text{ bpd}\]</div>
+<div class="equation">\[W_S = 12867,5 - 12000 = 867,47 \text{ bpd}\]</div>
+<p>b. What is the water flow rate at the outlet of the electrostatic treater?</p>
+<p>Water Balance in the Electrostatic Treater</p>
+<div class="equation">\[L_S \cdot BSW_{LS} = W_T + (L_T \cdot BSW_{LT})\]</div>
+<div class="equation">\[12000 \cdot 0,11 = W_T + (12000 - W_T) \cdot 0,008\]</div>
+<div class="equation">\[1320 = 96 - 0,008 W_T + W_T\]</div>
+<div class="equation">\[1124 = 0,992 W_T\]</div>
+<div class="equation">\[W_T = 1233,9 \text{ bpd}\]</div>
+<p>c. Estimate the percentage of free water at the inlet of the gravity separator.</p>
+<div class="equation">\[\text{Free water fraction} = \frac{867,5}{0,17 \cdot 12867,5} = 39,7 \%\]</div>
+<p>2. If produced water has a salt concentration of 250,000 mg/L, determine how much fresh water should be added per part of produced water to dilute it and meet the electrostatic treater specification of 0.5% BSW and 285 mg of salt per liter of crude oil.</p>
+<p>R:</p>
+<div class="equation">\[C_1 V_1 + C_2 V_2 = C (V_1 + V_2)\]</div>
+<div class="equation">\[250000 \cdot 1 + 0 \cdot V_2 = 57000 (1 + V_2)\]</div>
+<div class="equation">\[V_2 = 3,4\]</div>
+<p>3. Recalculate the previous question considering the use of seawater for washing crude oil. Seawater has a salt content of 35000 mg/liter.</p>
+<p>R:</p>
+<div class="equation">\[C_1 V_1 + C_2 V_2 = C (V_1 + V_2)\]</div>
+<div class="equation">\[250000 \cdot 1 + 35000 \cdot V_2 = 57000 (1 + V_2)\]</div>
+<div class="equation">\[V_2 = \frac{250000 - 57000}{57000 - 35000}\]</div>
+<div class="equation">\[V_2 = 8,7\]</div>
+<p>4. Is dilution necessary if the salt concentration of the produced water from a field is 70000 mg/liter and the oil specification is 1% BSW with a salt content of 570 mg/liter\({}_{\text{oil\ crude}}\)?</p>
+<p>5. A crude oil purchasing company requires the following specification: BSW = 0.5% and a salt content of 285 mg salt/liter\({}_{\text{crude\ oil}}\). The producing company can achieve BSW = 0.5% and does not have an oil washing system. In this case, what should be the maximum salt concentration (C) in the produced water to meet the specification?</p>
+<p>R:</p>
+<div class="equation">\[0.5\% \text{ of BSW corresponds to } 0.005 \text{ liter}_{H_2O}/\text{liter}_{\text{oil\ crude}}\]</div>
+<div class="equation">\[C \left(\frac{\text{mg salt}}{\text{liter water}}\right) \times 0.005 \left(\frac{\text{liter water}}{\text{liter crude oil}}\right) = 285 \left(\frac{\text{mg salt}}{\text{liter crude oil}}\right)\]</div>
+<div class="equation">\[C = \frac{285}{0.005} \left(\frac{\text{mg salt}}{\text{liter water}}\right)\]</div>
+<div class="equation">\[C = 57000 \left(\frac{\text{mg salt}}{\text{liter water}}\right)\]</div>
+<p>6. Consider a three-phase separator. The maximum expected liquid flow rate is 100000 bpd. Design the vessel considering:</p>
+<ul>
+<li>Pressure = 10 bar</li>
+<li>Liquid residence time = 10 minutes</li>
+<li>Gas phase velocity is not a limiting factor for vessel sizing</li>
+<li>Oil chamber length (LCL) corresponds to 25% of the separation chamber length (LCS)</li>
+<li>Ratio between separation chamber length and diameter is 4, i.e., \(LCS / D = 4\)</li>
+</ul>
+<p>7. Consider an oil with GOR = 100 and 0% BSW. Determine the gas phase velocity in the separator from the previous exercise. Assume the gas is ideal and the vessel operates at 25&#186;C.</p>
+<p>8. Still for the previous exercise, assume a mist eliminator is installed over an area equal to 25% of the vessel&#39;s total cross-sectional area. Determine the gas velocity in this region. If the mist eliminator has an internal value of K = 0.07 and assuming the gas is pure methane (Molecular Weight = 16), Z = 1, and the liquid density is 850 kg/m&#179;, determine the maximum allowable velocity in this device.</p>
+<p>9. If an electrostatic treatment supplier requires viscosity equal to 8 cp, what should be the thermal load for heating a plant with a capacity of 100000 bpd of oil with 20&#186; API? Consider an arrival temperature of 70&#186;C, \(C_P\) of oil = 2.11 kJ/kg. The oil will be heated by water from the WRHU, i.e., the inlet and outlet temperatures of the hot water are 180&#186;C and 130&#186;C, respectively.</p>
+<p>R: For a viscosity of 8 cp, the oil must exit the heat exchanger at 127&#186;C. Performing the calculations, the heat exchanger must be designed for a thermal load of 20.67 MW.</p>
+<h2>BIBLIOGRAPHIC REFERENCES</h2>
+<p>Melo, M. V.; Vasconcelos, D.B.; Pereira JR., O. A. . <em>Qualitative Evaluation of Capacity versus Performance of a Degassing Vessel on Offshore Platforms Aiming at Produced Water Treatment</em>, Proceedings of Rio Oil &amp; Gas Expo and Conference 2008, Rio de Janeiro.</p>
+<p>MELO, M. V.; et al: <em>Centrifugal Flotation Technology Evaluation for Dissolved Organics Removal from Produced Water in Produced Water: Environmental Risks and Advances in Mitigation Technologies</em>. New York: Springer, 2011. v. 01. 608p.</p>
+<p>MELO, M. V., <em>Treatment of Oily Waters by Flotation</em>, Doctoral Thesis, Chemical Engineering Program, COPPE/UFRJ, 2002.</p>
+<p>Foust, A. S., Wenzel, L. A., Clump, C. W., Maus, L., Andersen, L. B., <em>Principles of Unit Operations</em>, LTC Editora, 1982.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes" aria-label="Footnotes">
+<hr />
+<ol>
+<li id="footnote-1">See appendix for choke description <a class="footnote-back" href="Chapters/chapter_8.html#footnote-ref-1" aria-label="Back to footnote reference">↩︎</a></li>
+<li id="footnote-2">Basic Sediments and Water <a class="footnote-back" href="Chapters/chapter_8.html#footnote-ref-2" aria-label="Back to footnote reference">↩︎</a></li>
+<li id="footnote-3">An excellent reference is the book *Natural Gas Processing*. <a class="footnote-back" href="Chapters/chapter_8.html#footnote-ref-3" aria-label="Back to footnote reference">↩︎</a></li>
+<li id="footnote-4">Silicon reacts irreversibly with active catalyst sites in cracking processes. <a class="footnote-back" href="Chapters/chapter_8.html#footnote-ref-4" aria-label="Back to footnote reference">↩︎</a></li>
+<li id="footnote-5">Lateral movement of fluids, generally resulting in waves that impact the vessel structure. <a class="footnote-back" href="Chapters/chapter_8.html#footnote-ref-5" aria-label="Back to footnote reference">↩︎</a></li>
+<li id="footnote-6">The product of the column height and the fluid density results in a very high value for \(\rho gh\). <a class="footnote-back" href="Chapters/chapter_8.html#footnote-ref-6" aria-label="Back to footnote reference">↩︎</a></li>
+<li id="footnote-7">CONAMA Resolution 393, see Legal Compliance chapter. <a class="footnote-back" href="Chapters/chapter_8.html#footnote-ref-7" aria-label="Back to footnote reference">↩︎</a></li>
+<li id="footnote-8">Term used by chemists to describe the formation of a solid from a chemical reaction in a liquid medium. <a class="footnote-back" href="Chapters/chapter_8.html#footnote-ref-8" aria-label="Back to footnote reference">↩︎</a></li>
+<li id="footnote-9">Also known as &quot;exhaustion,&quot; it is a process of removing a component from the liquid phase by injecting gas. See Chapter 4 for more details. <a class="footnote-back" href="Chapters/chapter_8.html#footnote-ref-9" aria-label="Back to footnote reference">↩︎</a></li>
+</ol>
+</section>
+</div>
+</body>
+</html>

@@ -117,6 +117,12 @@ blockquote {
 .columns.nomenclature {
     column-count: 1;
 }
+.chapter-11 .columns.nomenclature {
+    column-count: 2;
+}
+.chapter-8 .columns.nomenclature {
+    column-count: 2;
+}
 .columns ul {
     list-style: none;     
     padding-left: 10px;     
@@ -177,6 +183,35 @@ table {
     max-width: 100%;
 }
 
+.chapter-11 .mep-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.chapter-11 .mep-table th,
+.chapter-11 .mep-table td {
+    border: 0;
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.chapter-11 .mep-table th + th,
+.chapter-11 .mep-table td + td {
+    border-left: 1px solid #999;
+}
+
+.chapter-11 .mep-table thead th {
+    border-bottom: 1px solid #555;
+    font-weight: normal;
+}
+
+.chapter-11 .mep-table th:nth-child(1) { width: 24%; }
+.chapter-11 .mep-table th:nth-child(2) { width: 23%; }
+.chapter-11 .mep-table th:nth-child(3) { width: 31%; }
+.chapter-11 .mep-table th:nth-child(4) { width: 22%; }
+
 th,
 td {
     border: 1px solid #999;
@@ -206,12 +241,18 @@ caption {
 }
 
 .chapter-7 a:not(.footnote-ref):not(.footnote-back),
-.chapter-7 a:not(.footnote-ref):not(.footnote-back):visited {
+.chapter-7 a:not(.footnote-ref):not(.footnote-back):visited,
+.chapter-8 a:not(.footnote-ref):not(.footnote-back),
+.chapter-8 a:not(.footnote-ref):not(.footnote-back):visited,
+.chapter-11 a:not(.footnote-ref):not(.footnote-back),
+.chapter-11 a:not(.footnote-ref):not(.footnote-back):visited {
   color: inherit;
   text-decoration: none;
 }
 
-.chapter-7 a:not(.footnote-ref):not(.footnote-back):hover {
+.chapter-7 a:not(.footnote-ref):not(.footnote-back):hover,
+.chapter-8 a:not(.footnote-ref):not(.footnote-back):hover,
+.chapter-11 a:not(.footnote-ref):not(.footnote-back):hover {
   text-decoration: underline;
 }
 
@@ -219,6 +260,8 @@ caption {
 a[data-reference-type="ref"],
 a[data-reference-type="eqref"],
 a.footnote-ref,
+a[role="doc-noteref"],
+a[role="doc-noteref"]:visited,
 /* Links de equações (MathJax) */
 mjx-container a {
   color: inherit;
