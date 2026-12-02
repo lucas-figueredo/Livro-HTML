@@ -35,6 +35,8 @@
       "Chapters/chapter_3.html",
       "Chapters/chapter_4.html",
       "Chapters/chapter_5.html",
+      "Chapters/chapter_6.html",
+      "Chapters/chapter_7.html",
       "Chapters/chapter_9.html",
       "Chapters/chapter_10.html",
       "Chapters/chapter_14.html"
@@ -120,6 +122,11 @@
             const targetId = decodeURIComponent(target.hash.slice(1));
             if ((target.pathname === chapterPath || href.startsWith("#")) && chapterIds.has(targetId)) {
               link.setAttribute("href", `#${chapterIds.get(targetId)}`);
+            } else if (targetId && chapters.some(chapter =>
+              new URL(chapter, window.location.href).pathname === target.pathname
+            )) {
+              const targetChapterPrefix = target.pathname.split("/").pop().replace(/\.html$/i, "");
+              link.setAttribute("href", `#${targetChapterPrefix}-${targetId}`);
             }
           });
           book.appendChild(section);

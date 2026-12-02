@@ -114,6 +114,9 @@ blockquote {
     column-count: 2;
     column-gap: 50px;
 }
+.columns.nomenclature {
+    column-count: 1;
+}
 .columns ul {
     list-style: none;     
     padding-left: 10px;     
@@ -200,6 +203,16 @@ caption {
 /* Referências */
 .references p {
     text-align: left;
+}
+
+.chapter-7 a:not(.footnote-ref):not(.footnote-back),
+.chapter-7 a:not(.footnote-ref):not(.footnote-back):visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.chapter-7 a:not(.footnote-ref):not(.footnote-back):hover {
+  text-decoration: underline;
 }
 
 /* Links de referência (figuras/tabelas) */
