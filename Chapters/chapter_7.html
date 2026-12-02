@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Chapter 7 - Maritime Units</title>
+  <base href="../" />
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      loader: { load: ['[tex]/upgreek'] },
+      tex: {
+        packages: {'[+]': ['upgreek']},
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        tags: 'ams',
+        useLabelIds: true
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="chapter-7">
+<h1 class="unnumbered" id="chapter-7-maritime-units">CHAPTER 7 MARITIME UNITS</h1>
+<p>Various types of vessels are used in offshore oil exploration. There are platforms designed for oil production, others for drilling and completing wells, oil transport ships, and support vessels.</p>
+<p>Offshore production platforms are stationary vessels as they do not move and are therefore referred to as stationary production units (SPUs). Drilling and completion platforms are designed for efficient mobilization and demobilization, making it easier to relocate them to other sites. With a certain flexibility of terminology, they are also called drilling rigs.</p>
+<p>Oil tankers and support vessels are units that navigate and are constantly in motion, which is why they are designed to withstand corresponding forces.</p>
+<p>In general terms, platforms can be classified as fixed (applicable to depths of up to 400 meters) and floating (for deeper waters, beyond 400 meters).</p>
+<p>Production platforms receive, process, and treat the produced fluids, and send oil and gas to shore. They are equipped with facilities for fluid processing, such as separators, treaters, compressors, etc., and the corresponding utilities needed for their operation, such as electric power generation systems, cooling and heating water systems, etc.</p>
+<p>Drilling rigs have plants dedicated to treating drilling fluids and cuttings. Oil and gas produced during well drilling and testing are sent to appropriate burners.</p>
+<p>Platforms are equipped with the necessary support systems for offshore operations, such as helipads and accommodations for personnel reception and lodging, cranes for cargo handling, escape vessels, gas flares, and more.</p>
+<h3>NOMENCLATURE</h3>
+<div class="columns nomenclature">
+<ul>
+<li><span class="math inline">\(\nabla\)</span> – volume of fluid displaced</li>
+<li>g – acceleration due to gravity</li>
+<li>F<span class="math inline">\(\nabla\)</span> – thrust force</li>
+<li><span class="math inline">\(\mathrm{P}\)</span> – specific mass</li>
+<li><span class="math inline">\(\Delta\)</span>V – increase in displacement volume</li>
+<li>A<span class="math inline">\({}_{WL\ --\ }\)</span> Area of the water plane</li>
+<li>M<span class="math inline">\({}_{H\ --\ }\)</span> Rotational balance</li>
+<li>Y – lever arm</li>
+<li>G – center of gravity</li>
+<li>T – period of a wave</li>
+<li><span class="math inline">\(\uplambda\)</span> – wavelength</li>
+<li><span class="math inline">\(\upomega\)</span> – frequency</li>
+<li>H – height</li>
+<li>c – speed of the wave</li>
+<li><span class="math inline">\(\zeta\)</span> – free surface position</li>
+<li><span class="math inline">\(\zeta_a\)</span> – amplitude</li>
+<li>Z – depth</li>
+<li><span class="math inline">\(\frac{\partial \phi }{\partial t}\)</span> – derivative with respect to at</li>
+<li>F(t) – function of time</li>
+<li>t – time</li>
+<li>v<span class="math inline">\({}_{x\ }\)</span> – horizontal velocity of the wave particle</li>
+<li><span class="math inline">\(\rho\)</span> – specific mass</li>
+<li><span class="math inline">\(\mu\)</span> – dynamic viscosity</li>
+<li>(Tv<span class="math inline">\({}_{x\ }\)</span>(t)) – diameter of the wave particle orbit</li>
+<li>D – diameter of the structure</li>
+<li>C<span class="math inline">\({}_{M\ --\ }\)</span> coefficient of inertia</li>
+<li>C<span class="math inline">\({}_{D\ --\ }\)</span> Coefficient of friction</li>
+<li>A<span class="math inline">\({}_{l,}\)</span> A<span class="math inline">\({}_{D\ }\)</span> – Areas according to the diameter</li>
+<li>D – cylinder diameter</li>
+<li>C<span class="math inline">\({}_{v\ --\ }\)</span> Vertical coefficient</li>
+<li>n<span class="math inline">\({}_{z\ }\)</span> – Normal component in the Z direction</li>
+<li><span class="math inline">\(F_\zeta\)</span> – wave power</li>
+<li>m – mass of the cylinder</li>
+<li>a – mass coefficient</li>
+<li>b – damping coefficient</li>
+<li>C – spring damping coefficient</li>
+<li>A – area of the water plane</li>
+<li>D – cylinder diameter</li>
+<li>T – cylinder draft</li>
+<li><span class="math inline">\(H(s)\)</span> – transfer function</li>
+<li>N – number of individual wave heights</li>
+<li><span class="math inline">\(N_{glb}\)</span> – number of global maxima</li>
+<li><span class="math inline">\(N_{max}\)</span> – number of maxima in T</li>
+<li>H<span class="math inline">\({}_{S\ --\ }\)</span> Significant height</li>
+<li><span class="math inline">\(\gamma\)</span> – peak shape parameter</li>
+<li><span class="math inline">\(\upsigma\)</span> – spectrum peak width</li>
+<li>m<span class="math inline">\({}_{0\ }\)</span> – moment zero</li>
+<li><span class="math inline">\(\upvarepsilon\)</span> – bandwidth parameter</li>
+<li>m – expected number of maxima for the duration of the process</li>
+<li>u – position parameter</li>
+<li><span class="math inline">\(\upalpha\)</span> – scale parameter</li>
+<li>R<span class="math inline">\({}_{S\ --\ }\)</span> significant response</li>
+<li>R<span class="math inline">\({}_{ext\ }\)</span> – external response</li>
+<li>f(hs) – distribution of Hs</li>
+<li>f(tphs) – distribution of Tp</li>
+<li><span class="math inline">\(\Phi\)</span>(·) – Standard Normal Probability Density Function, and</li>
+<li><span class="math inline">\(\Phi\)</span> <span class="math inline">\({}^{-1\ }\)</span>(·) – Inverse of the Cumulative Function of the Standard-Normal Distribution</li>
+<li>r10 – Response with a return period of 10 years, considering that the system is always exposed to environmental conditions</li>
+<li><span class="math inline">\(F^{LT}_{Rmax} (\cdot)\)</span> – Long-term distribution of individual highs</li>
+<li>Tmed – Long-term average period between events</li>
+<li><span class="math inline">\({\hat{r}}_{10}\)</span> – Response with a return period of 10 years, considering that the system is exposed only 7 days a year.</li>
+<li>aL – longitudinal acceleration</li>
+<li>FL – longitudinal cutter</li>
+<li>aV – vertical acceleration</li>
+<li>aT – transverse acceleration</li>
+<li>Mt – torsional moment</li>
+<li>FS – split force</li>
+</ul>
+</div>
+<p><strong>7.1 FIXED PLATFORMS</strong></p>
+<p>Fixed platforms have a supporting structure, either metallic or made of concrete, which bears the weight of their equipment. The vast majority are metallic, featuring lattice support structures that can be arranged in various ways. Strictly speaking, all structures deform under the force of waves, but if these deformations are small, the structures are considered rigid. They are classified into Self-Elevating Platforms, Jackets, and Compliant Towers.</p>
+<p><strong>7.1.1 Self-Elevating Platforms</strong></p>
+<p>These platforms are used as drilling rigs. They are mounted on metallic structures and used for drilling and completion (<a href="#fig1">Figure 1</a>). They are applied in offshore shallow water fields and are low-cost. They are not used for oil production.</p>
+<figure id="fig1" data-latex-placement="h">
+<div class="center">
+<img src="Figures/Chap_7/Figure_1_Self_Elevating_Platform_Drilling_Rig.png" style="width:79.0%" />
+</div>
+<figcaption>Figure 1: Self-Elevating Platform: Drilling Rig</figcaption>
+</figure>
+<p><strong>7.1.2 Jackets</strong></p>
+<p>Jackets are used as stationary production units (SPUs) and may also include drilling rigs. Platforms with jackets are employed in shallow waters ranging from 50 m to 300 m for oil production. Jackets have a structure considered hyperstatic, meaning they are rigid and do not deform under environmental loads (winds, waves, and currents). As seen in the previous chapter, they predominantly use dry completion. They typically have their own drilling rig and are connected to the wells via casings that pass through the platform’s support structure (<a href="#fig2">Figure 2</a>).</p>
+<figure id="fig2" data-latex-placement="h">
+<div class="center">
+<img src="Figures/Chap_7/Figure_2_Jacket_Platform.png" style="width:80.0%" />
+</div>
+<figcaption>Figure 2: Jacket Platform</figcaption>
+</figure>
+<p>Jackets can have between 4 and 12 legs in lattice structures, which are fixed to the seabed by a pile system. The modules are placed on the jacket in a process known as deck mating.</p>
+<p>Wells can be drilled either before or after the jacket is installed. They may also use satellite wells with subsea trees. In this case, the produced fluids are sent to the platform through pipelines laid on the seabed.</p>
+<p><strong>7.1.3 Compliant Towers</strong></p>
+<p>Compliant towers are used for production in intermediate depths ranging from 100 m to 300 m, where the hyperstatic structure of jackets would struggle to withstand environmental and structural loads. Like jackets, they predominantly use dry completion and are connected to the wells via casings that pass through the platform’s support structure (<a href="#fig3">Figure 3</a>).</p>
+<figure id="fig3" data-latex-placement="h">
+<div class="center">
+<img src="Figures/Chap_7/Figure_3_Compliant_Tower_Platform_SPU.png" style="width:50.0%" />
+</div>
+<figcaption>Figure 3: Compliant Tower Platform: SPU</figcaption>
+</figure>
+<p><strong>7.2 FLOATING PLATFORMS</strong></p>
+<p>Floating platforms are used in deep waters. They can serve both as stationary production units (SPUs) and as drilling rigs.</p>
+<p>The most commonly used floating units in deep waters are semi-submersibles and converted ships. Their anchoring systems are designed to ensure that these vessels remain relatively stable and operable in a fixed position, whether for drilling or oil production.</p>
+<p>In oil production, semi-submersibles (SS) and floating, production, storage, and offloading units (FPSOs) adopt wet completion, as it is not feasible to use vertical riser arrangements typical of dry completion. This is due to the vertical stresses caused on the wells by the movement of these vessels, especially heave.</p>
+<p><strong>7.2.1 Floating, Production, Storage, and Offloading (FPSO)</strong></p>
+<p>FPSOs are ships used for oil production, storage, and transfer. The initial motivation for using ships as SPUs arose from changes to international regulations in the 1990s, which mandated that oil transport in open waters be conducted only by double-hull tankers to minimize environmental risks. This led to a surplus of old, single-hull tankers, reducing their prices and making it economically viable to convert them into oil production platforms.</p>
+<p>FPSOs feature large deck areas and high load capacity (<a href="#fig4">Figure 4</a>). They are typically designed to store between 1.0 and 1.5 million barrels of oil in their cargo tanks. The oil is transferred in an operation known as offloading to shuttle tankers. FPSOs have costs that are relatively insensitive to variations in water depth. They are easy to demobilize and relocate.</p>
+<figure id="fig4" data-latex-placement="h">
+<div class="center">
+<img src="Figures/Chap_7/Figure_4_FPSO_a_City_of_Angra_dos_Reis_b_Riser_Balcony_Detail.png" style="width:80.0%" />
+</div>
+<figcaption>Figure 4: FPSO: (a) City of Angra dos Reis (b) Riser Balcony Detail</figcaption>
+</figure>
+<p><strong>Riser Balcony.</strong> The arrival of risers is concentrated in an area of the vessel known as the riser balcony. In older FPSO designs, risers were distributed on both sides of the vessel, but in more recent designs, the riser balcony is typically located on one side. These concentrated weight loads must be considered when designing the SPU’s anchoring system.</p>
+<p><strong>Ballast System.</strong> The ballast system allows for changes in the vessel’s draft by alternating between operating and survival conditions. This is achieved by filling or emptying ballast tanks with seawater. The system also performs emergency suction from flooded compartments. Filling and emptying the cargo tanks can cause deformations in the hull. FPSOs are equipped with monitoring systems for bending moments.</p>
+<p><strong>Anchoring.</strong> Even when positioned at their reference location, floating units are subject to various movements caused by currents, winds, and waves, some of which can damage the production system. Vessel movements are defined as shown in Figure <a href="#fig5" data-reference-type="ref" data-reference="fig5">5</a>, with the center of gravity (CG) as the reference point. Note that sway and surge result in drift, which refers to deviations from the reference position.</p>
+<figure id="fig5" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_5_Vessel_Movements.png" style="width:60.0%" />
+<figcaption>Figure 5: Vessel Movements</figcaption>
+</figure>
+<p>Anchoring for these units can be achieved using mooring lines anchored to the seabed or thrusters. Meteoceanographic data are used to assess environmental impacts and to design vessels, anchoring systems, pipelines, etc. Ships are designed for movement and therefore struggle to handle severe sea conditions in stationary positions.</p>
+<p>Most stationary production units are anchored using mooring systems embedded in the seabed, known as Spread Mooring.</p>
+<p><strong>Spread Mooring.</strong> In spread mooring, the platform is positioned in a symmetrical arrangement. The mooring lines can be made of steel or polyester. As a result, the section between the platform and the touchpoint on the seabed forms a curve known as a free catenary (Figure <a href="#fig6" data-reference-type="ref" data-reference="fig6">6</a>). Anchoring to the seabed can be done using anchors or piles.</p>
+<figure id="fig6" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_6_Catenary_Free_Mooring_Line.png" style="width:70.0%" />
+<figcaption>Figure 6: Catenary Free Mooring Line</figcaption>
+</figure>
+<p>Although anchored, environmental forces cause the unit to shift position (drift, as per nautical terminology). The design of this type of anchoring allows for a certain variation in the SPU’s position within a predefined area around the intended location. Generally, this area corresponds to a circle whose radius is determined by the tension restrictions of the risers.</p>
+<p>The spread mooring system has a large anchoring radius (about three times the water depth), which can lead to congestion in the subsea arrangement. However, the environmental forces acting on the anchors are reduced by the friction of the line segment resting on the seabed.</p>
+<p><strong>Taut Leg Mooring.</strong> Spread mooring can also be implemented as a tensioned system using polyester cables instead of traditional steel cables (Figure <a href="#fig7" data-reference-type="ref" data-reference="fig7">7</a>). In this case, the restoring force results from the deformation of the polyester cable, acting like a spring. Compared to the free catenary arrangement, the Taut Leg system offers the following advantages:</p>
+<ul>
+<li><p>Smaller anchoring radius, resulting in less congested subsea arrangements, making it easier to connect wells to the SPU.</p></li>
+<li><p>A lighter anchoring system because the mooring lines are shorter and polyester cables are lighter, allowing anchoring in deep and ultra-deep waters.</p></li>
+<li><p>Increased system stiffness, resulting in reduced vessel drift.</p></li>
+</ul>
+<figure id="fig7" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_7_Taut_Leg_Mooring.png" style="width:60.0%" />
+<figcaption>Figure 7: Taut Leg Mooring</figcaption>
+</figure>
+<p>However, the forces on the anchors are much higher compared to the free catenary system, and the anchors must be reinforced.</p>
+<p><strong>Turret.</strong> For FPSOs, turret anchoring is an alternative to spread mooring (<a href="#fig8">Figure 8</a>). The turret can be external or internal.</p>
+<figure id="fig8" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_8_Spread_Mooring_and_Turret.png" style="width:60.0%" />
+<figcaption>Figure 8: Spread Mooring and Turret</figcaption>
+</figure>
+<p>The internal turret is a cylindrical structure embedded in the ship’s hull, anchored to the seabed, and equipped with bearings that allow the ship to rotate around it. This allows the ship to align with the resulting environmental forces without leaving its location. The turret is anchored to the seabed and supports the risers, while the ship is free to align with environmental forces, minimizing their effects.</p>
+<p>The risers and mooring lines are fixed in the central part of the turret. A bearing between the fixed (anchored) part and the external structure of the turret allows the vessel to rotate freely. The risers remain fixed (without rotational movement) along with the turret, while the platform rotates freely to align with wind and marine current conditions, minimizing stress on the mooring systems.</p>
+<p>The connection between the risers and the platform is achieved through a device called a <strong>swivel</strong>, which allows the vessel to rotate 360º without causing riser entanglement. The swivel enables the continuous flow of various products between the seabed lines and the vessel, without losses, interruptions, or contamination, even with the vessel’s constant rotation.</p>
+<p>A large number of risers would require an excessively large turret structure, which could make the project economically unfeasible and overly complex. Therefore, there is a limitation on the number of wells (producers and injectors) that can be connected to an FPSO with this type of anchoring.</p>
+<p><strong>7.2.2 Floating Storage and Offloading - FSO</strong> These units are used for storing oil produced by other units. FSOs are widely used for storing oil produced by semi-submersibles (SSs) in locations where pipelines are not available.</p>
+<p><strong>7.2.3 Drill Ship</strong></p>
+<p>Drill ships equipped with drilling rigs are frequently used as Early Production Systems (EPS) or Extended Well Tests (EWT).</p>
+<figure id="fig9" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_9_Drill_Ship.png" style="width:60.0%" />
+<figcaption>Figure 9: Drill Ship</figcaption>
+</figure>
+<p><strong>Anchoring</strong> These vessels use Dynamic Positioning (DP) anchoring systems, which are automated systems based on thrusters for continuous position correction. By measuring external forces, the system determines the power to be applied to the thrusters to return the vessel to its original position. Predictive and corrective algorithms allow the system to reposition the platform in response to environmental disturbances.</p>
+<figure id="fig10" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_10_Thrusters_of_the_Dynamic_Positioning_System.png" style="width:60.0%" />
+<figcaption>Figure 10: Thrusters of the Dynamic Positioning System</figcaption>
+</figure>
+<p>Dynamic positioning systems are classified as follows:</p>
+<ul>
+<li><p><strong>DP Class 1:</strong> Position loss occurs due to a single failure;</p></li>
+<li><p><strong>DP Class 2:</strong> Position loss cannot occur due to a single failure. Redundancies must be provided in active systems (generators, control panels, etc.) and passive systems (wiring, piping, etc.);</p></li>
+<li><p><strong>DP Class 3:</strong> The system must be protected against failures from a Class 2 system. Additionally, redundancy must be ensured for flooding and fire cases, for all critical components located in compartments and subdivisions of a drilling rig.</p></li>
+</ul>
+<p>In shallow waters, floating rigs equipped with dynamic positioning have disadvantages compared to self-elevating platforms due to their higher construction and operational costs (requiring more personnel for operation and maintenance), higher fuel consumption, and higher daily service rates charged by service companies. They can lose position in extreme weather conditions, and their thrusters pose risks to divers and remotely operated vehicles (ROVs). Alternatively, they can be stabilized with anchors deployed on the seabed without piling, but in this case, the risk of drift is higher.</p>
+<figure id="fig11" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_11_Dynamic_Positioning_of_a_Drill_Ship.png" style="width:60.0%" />
+<figcaption>Figure 11: Dynamic Positioning of a Drill Ship</figcaption>
+</figure>
+<p><strong>7.2.4 Semi-Submersibles</strong></p>
+<p>Semi-submersibles (SSs) can be used as SPUs or as drilling and completion rigs. They were initially used as drilling rigs, and some of these were later converted into oil production platforms since their hulls had relatively low costs.</p>
+<p>They are floating units stabilized by columns supported by pontoons. Semi-submersibles can have various configurations (from 3 to 6 columns). Some examples are shown in <a href="#fig12">Figure 12</a>.</p>
+<figure id="fig12" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_12_Semi_Submersible_SPU.png" style="width:61.0%" />
+<figcaption>Figure 12: Semi-Submersible SPU</figcaption>
+</figure>
+<p>Semi-submersibles used in oil production have limitations on the total weight of the processing plant. Unlike FPSOs, they do not store oil. Therefore, either an oil pipeline must be available for oil export, or an FSO must be present for storage and subsequent offloading.</p>
+<figure id="fig13" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_13_Semi_Submersible_Drilling_Rig.png" style="width:50.0%" />
+<figcaption>Figure 13: Semi-Submersible Drilling Rig</figcaption>
+</figure>
+<p><strong>Workover Rigs.</strong> Once a well is completed and operational, there may be occasions when intervention is required. In such cases, interventions are carried out using workover rigs. Workover rigs are simpler than drilling rigs since they do not handle heavy drill strings. Consequently, the daily rate for workover rigs is about one-tenth that of drilling rigs.</p>
+<p><strong>Anchoring.</strong> When used for oil production, semi-submersibles (SSs) are typically anchored using Spread Mooring. When used as drilling or workover rigs, they employ a Dynamic Positioning (DP) system, as they frequently change position (with each new well). DP systems are not used for SPUs because they do not ensure vessel stability and are subject to occasional loss of position. The risks of riser failure are very high, requiring a costly quick-disconnect system.</p>
+<figure id="fig14" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_14_Semi_Submersible_with_Dynamic_Positioning.png" style="width:60.0%" />
+<figcaption>Figure 14: Semi-Submersible with Dynamic Positioning</figcaption>
+</figure>
+<p>Floating drilling rigs must be designed with a <strong>Vertical Motion Compensation System</strong> to prevent damage to the drilling riser (Figure <a href="#fig15" data-reference-type="ref" data-reference="fig15">15</a>).</p>
+<figure id="fig15" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_15_Vertical_Motion_Compensation_System.png" style="width:70.0%" />
+<figcaption>Figure 15: Vertical Motion Compensation System.</figcaption>
+</figure>
+<p><strong>7.2.5 Tension Leg Platform (TLP)</strong></p>
+<p>TLP stands for Tension Leg Platform. It is a platform with tendons anchored to the seabed, as shown in Figure <a href="#fig16" data-reference-type="ref" data-reference="fig16">16</a>.</p>
+<figure id="fig16" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_16_Tension_Leg_Platform_TLP.png" style="width:60.0%" />
+<figcaption>Figure 16: Tension Leg Platform (TLP).</figcaption>
+</figure>
+<p>Its partially submerged positioning keeps the <strong>mooring system</strong> permanently under tension, resulting in extremely reduced vertical movement (minimized heave), allowing dry completion. However, its depth capability is limited due to the use of steel tendons.</p>
+<p>The hull construction costs are similar to those of semi-submersible platforms, as their characteristics are alike. However, the tendons, mooring devices, and installation processes for TLPs result in higher costs than those for semi-submersible mooring systems. Therefore, installation and fabrication costs increase with depth. The current depth limit for TLPs is considered to be 1.500 meters.</p>
+<p>Tension Leg Wellhead Platform (TLWP) is a unit without a processing plant, mainly containing wellheads, a rig, and necessary utilities. Its use requires a second platform with a processing plant.</p>
+<p><strong>7.2.6 SPAR</strong></p>
+<p>SPARs are large-draft cylindrical platforms (deep hulls) anchored to the seabed by tendons (Figure <a href="#fig17" data-reference-type="ref" data-reference="fig17">17</a>). They provide excellent stability and are not highly sensitive to weight variations. Their reduced dynamic response movements allow the use of rigid risers or dry completion. Risers remain protected from wave effects. They can be used in deep and ultra-deep water. Their cost is not highly sensitive to depth. They can be built from steel or reinforced concrete. However, their deck load capacity is limited since heavier loads require a deeper draft for support.</p>
+<p>The first SPAR platform was Neptune, located in the Gulf of Mexico, installed in September 1996. The Perdido platform, a truss SPAR in the Gulf of Mexico, is the deepest production platform in the world, operating at a depth of 2.438 meters. It is operated by Shell and was built at a cost of USD 3 billion.</p>
+<figure id="fig17" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_17_SPAR_Platform.png" style="width:50.0%" />
+<figcaption>Figure 17: SPAR Platform</figcaption>
+</figure>
+<p>SPAR platforms can be anchored using Top Tension Risers (TTR) or Buoyancy Can systems. The Buoyancy Can system presents challenges related to inspection and component fatigue. However, it has a lower cost compared to more modern systems like TTR, which is the same system used in TLPs. TTR has the advantage of being installed on the unit’s deck, allowing easier inspection and higher deck load capacity.</p>
+<p><strong>7.3 ANCHORING</strong></p>
+<p>In general, mooring systems using cables can be classified as shown in Figure <a href="#fig18" data-reference-type="ref" data-reference="fig18">18</a>.</p>
+<figure id="fig18" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_18_Types_of_Mooring_Systems.png" style="width:59.0%" />
+<figcaption>Figure 18: Types of Mooring Systems</figcaption>
+</figure>
+<p>The deployment of spread mooring lines can be performed using torpedo piles (Figure <a href="#fig19" data-reference-type="ref" data-reference="fig19">19</a>). These piles have a torpedo-like shape and are driven into the seabed by free-fall impact at approximately <strong>20 meters</strong> from the seabed. This simplified installation method results in lower installation costs. Winches are used to connect the mooring lines to the platform (pull-in operation).</p>
+<p>For mooring line installation, special vessels known as Anchor Handling vessels are used.</p>
+<p>Typically, mooring line installation is carried out in two stages: In the first stage, the torpedo pile and seabed mooring lines are installed up to the connection shackle for the KS hook. At this stage, it is necessary to verify that the inclinations and penetration depths achieved by the torpedo pile meet the specifications. In the second stage, the seabed mooring lines are retrieved, and, through connection with the KS hook, the polyester lines are deployed toward the FPSO.</p>
+<p>For connecting the lines to the FPSO, mooring chains are used. These are passed to the FPSO through installation mooring lines.</p>
+<p>After all lines have been passed to the FPSO (an operation known as hook-up), the FPSO’s winches are used to tension the mooring lines.</p>
+<figure id="fig19" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_19_Torpedo_Pile_for_Mooring.png" style="width:70.0%" />
+<figcaption>Figure 19: Torpedo Pile for Mooring</figcaption>
+</figure>
+<p>In <a href="#fig20">Figure 20</a>, we see an example of an anchor line composition in spread mooring with a polyester rope and a torpedo pile. For FPSOs with a processing capacity of 150.000 bopd and under the sea conditions of the Brazilian coast, 24 anchor lines like this one are adopted.</p>
+<figure id="fig20" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_20_Composition_of_a_Deep_Water_Anchor_Line.png" style="width:80.0%" />
+<figcaption>Figure 20: Composition of a Deep-Water Anchor Line</figcaption>
+</figure>
+<ol>
+<li><p>Torpedo 120t with instrumentation support for penetration and pile-driving angle measurement;</p></li>
+<li><p>Anchor shackle for chain DN 120 mm;</p></li>
+<li><p>Studless chain DN 120 mm R4 with 40 m, with EF at the ends;</p></li>
+<li><p>End joining shackle for studlink chain DN 120 mm R4;</p></li>
+<li><p>Triangular plate R4 with holes for connecting end joining shackle for chain DN 120 mm;</p></li>
+<li><p>Studless chain DN 120 mm with 100 m, with EF at the ends;</p></li>
+<li><p>Stand-by shackle for KS 50 hook connection;</p></li>
+<li><p>KS 50 hook with shackle;</p></li>
+<li><p>Studless chain DN 120 mm R3S with EF at the ends;</p></li>
+<li><p>Polyester rope DN 208 mm, 1250 t MBL;</p></li>
+<li><p>Chain tail studless DN 120 mm R3S, 5.5 m, with EF at the ends;</p></li>
+<li><p>Studless chain DN 120 mm R, 10 m, with EF at the ends;</p></li>
+<li><p>Joining shackle R4 for chain DN 120 mm;</p></li>
+<li><p>Studless chain DN 120 mm R, 256 m, with EC at the ends;</p></li>
+</ol>
+<h2 class="unnumbered" id="note-on-item-9">Note on Item 9</h2>
+<p>Chain lengths:</p>
+<ul>
+<li><p>Lines #1 to #6: 115 m</p></li>
+<li><p>Lines #7 to #12: 163 m</p></li>
+<li><p>Lines #13 to #18: 167 m</p></li>
+<li><p>Lines #19 to #24: 175 m</p></li>
+</ul>
+<h2 class="unnumbered" id="note-on-item-10">Note on Item 10</h2>
+<p>Polyester rope lengths:</p>
+<ul>
+<li><p>Lines #1 to #6: 880 m</p></li>
+<li><p>Lines #7 to #12: 954 m</p></li>
+<li><p>Lines #13 to #18: 880 m</p></li>
+<li><p>Lines #19 to #24: 954 m</p></li>
+</ul>
+<p><strong>7.4 OIL AND GAS TRANSPORTATION</strong></p>
+<p>The export of oil from production platforms can be carried out through pipelines or shuttle tankers. In both cases, the destination is an oil storage terminal. The export of gas from platforms is generally done through gas pipelines, as offshore gas storage and transportation would require compression systems and a cooling process at extremely low temperatures for liquefaction.</p>
+<p>From the terminals, oil can be sent to other terminals by oil tankers. These are large vessels, bigger than shuttle tankers. Oil transport ships are classified as shown in Table 1.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Ship Type</strong></th>
+<th style="text-align: left;"><strong>Size (deadweight tonnage)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tanker</td>
+<td style="text-align: left;">10.000 - 60.000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Panamax</td>
+<td style="text-align: left;">60.000 - 80.000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Aframax</td>
+<td style="text-align: left;">80.000 - 120.000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Suezmax</td>
+<td style="text-align: left;">120.000 - 200.000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Very Large Crude Carrier (VLCC)</td>
+<td style="text-align: left;">200.000 - 320.000</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ultra Large Crude Carrier (ULCC)</td>
+<td style="text-align: left;">320.000 - 550.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The maximum speed of these ships is around 10 to 12 knots (nautical miles per hour). They are used for transporting oil over long distances. <a href="#fig21">Figure 21</a> shows the different ship sizes.</p>
+<figure id="fig21" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_21_Different_Ship_Sizes.png" style="width:60.0%" />
+<figcaption>Figure 21: Different Ship Sizes</figcaption>
+</figure>
+<p>For crude oil offloading from FPSOs, large vessels have low maneuverability and pose a high risk in case of collision. Compared to large oil tankers, shuttle tankers are smaller, generally smaller than Suezmax, and equipped with dynamic positioning (DP) anchoring, reducing collision risks. Large oil tankers do not need DP anchoring as their operations are restricted to terminal-to-terminal transfers.</p>
+<p>In offshore systems, pipelines are used in shallow waters. In deep waters, oil transportation by shuttle tankers is an available alternative only for FPSOs. Shuttle tankers transport the oil to onshore terminals, from where the oil can be transferred to nearby refineries or other terminals.</p>
+<p>The offloading system includes pumps, pipelines, and the hose reel used for oil transfer. Below is an example of a system with electric pumps, which can also be hydraulically driven.</p>
+<figure id="fig22" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_22_Cargo_Tanks.png" style="width:60.0%" />
+<figcaption>Figure 22: Cargo Tanks</figcaption>
+</figure>
+<p>The offloading systems installed on production platforms are designed to complete the oil transfer operation in approximately 24 hours. Centrifugal pumps with a pressure differential (<span class="math inline">\(\Delta P\)</span>) of approximately 7 bar are used.</p>
+<figure id="fig23" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_23_Offloading_Hose.png" style="width:60.0%" />
+<figcaption>Figure 23: Offloading Hose</figcaption>
+</figure>
+<p>The operation is carried out using a flexible hose of 20 inches or 24 inches in diameter, approximately 200 meters long. The hoses are stored on FPSOs wound on reels, as shown in <a href="#fig23">Figure 23</a>. The system’s pressure limit is 300 psi, or approximately 20 bar, to protect the hoses.</p>
+<p>Offloading can be done using two distinct processes: single buoy mooring (SBM) or in-tandem.</p>
+<p><strong>7.4.1 Single Buoy Mooring (SBM) Offloading</strong></p>
+<p>The single buoy mooring (SBM) is a floating equipment that allows a vessel, moored to it by means of cables, to rotate freely (360º), aligning itself with the resultant direction of environmental forces (<a href="#fig24">Figure 24</a>).</p>
+<figure id="fig24" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_24_a_Monobuoy_Docked_to_Ship_b_Monobuoy_Detail.png" style="width:60.0%" />
+<figcaption>Figure 24: (a) Monobuoy Docked to Ship (b) Monobuoy Detail</figcaption>
+</figure>
+<figure id="fig25" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_25_Offloading_with_Monobuoy.png" style="width:60.0%" />
+<figcaption>Figure 25: Offloading with Monobuoy</figcaption>
+</figure>
+<p>The monobuoys can be used in water depths ranging from a few meters (20m) to several hundred meters (deep waters), and oil flow is carried out through floating flexible hoses (<a href="#fig25">Figure 25</a>).</p>
+<p>When production is carried out by an SS platform, it is possible to use an FSO to store the oil and later perform offloading, as seen in <a href="#fig26">Figure 26</a>. In black are the anchoring lines, and in brown are the oil lines.</p>
+<figure id="fig26" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_26_Offloading_from_an_FSO.png" style="width:55.0%" />
+<figcaption>Figure 26: Offloading from an FSO</figcaption>
+</figure>
+<p><strong>7.4.2 In-Tandem Offloading</strong></p>
+<p>In in-tandem transfer, the shuttle tanker is docked directly to the FPSO, eliminating the need for a monobuoy. The distance from the shuttle tanker to the FPSO must be greater than 150 meters to ensure operational safety. The shuttle tanker must have a DP anchoring system to reduce collision risks. Additionally, a tugboat assists by pulling the shuttle tanker away from the FPSO, as shown in <a href="#fig27">Figure 27</a>.</p>
+<figure id="fig27" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_27_In_Tandem_Transfer.png" style="width:60.0%" />
+<figcaption>Figure 27: In-Tandem Transfer</figcaption>
+</figure>
+<p>In deep waters, monobuoy anchoring becomes costly, making in-tandem transfer advantageous.</p>
+<figure id="fig28" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_28_Offloading.png" style="width:60.0%" />
+<figcaption>Figure 28: Offloading</figcaption>
+</figure>
+<p>The offloading time from the FPSO to the shuttle tanker usually takes around 24 hours. These oil property transfers, or custody transfers as they are commonly called, are recorded in documents certified by independent inspectors. Additional time must be considered for approach maneuvers, when the shuttle tanker must reduce its speed, hose retrieval, and anchoring. The offloading from the shuttle tankers to terminal storage tanks is generally shorter since it takes place in sheltered waters, and there is no need for hose retrieval.</p>
+<p>Below are typical time values for shuttle tanker offloading to terminal tanks:</p>
+<ol>
+<li><p>Anchoring: 1,0 h</p></li>
+<li><p>Ballasting: 3,5 h</p></li>
+<li><p>Discharge Time: 10,0 h</p></li>
+<li><p>Documentation: 2,0 h</p></li>
+<li><p>Unanchoring: 0,5 h</p></li>
+<li><p>Total: 16,5 h</p></li>
+</ol>
+<p>Adding the time for offloading from the production vessel to the shuttle tanker and the travel time gives the total cycle time of a shuttle tanker.</p>
+<p><strong>7.5 SUPPORT VESSELS</strong></p>
+<p>Support vessels perform maritime activities to support oil exploration and production operations at sea.</p>
+<p><strong>Logistical Support.</strong> These vessels transport cargo and passengers, assist in contingency control, tow other vessels, support offloading operations, handle anchors, and maintain ocean terminals. They are classified according to their functions, such as supply, oil spill cleanup, passenger transport, mooring handling, towing, and anchor handling.</p>
+<p><strong>Supply Vessels.</strong> These vessels transport oil, water, and provisions to offshore units. They are classified into two types: Supply Vessel (SV) and Platform Supply Vessel (PSV).</p>
+<p>Utility vessels (Utility or Workboat) are employed for transporting small cargo and passengers to offshore units (<a href="#fig29">Figure 29</a>).</p>
+<figure id="fig29" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_29_Utility_Vessels.png" style="width:60.0%" />
+<figcaption>Figure 29: Utility Vessels</figcaption>
+</figure>
+<p>Vessels used for pollution control originating from offshore wells and units are known as Offshore Spill Response Vessels (OSRV), as shown in <a href="#fig30">Figure 30</a>.</p>
+<figure id="fig30" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_30_Offshore_Spill_Response_Vessel_OSRV.png" style="width:49.0%" />
+<figcaption>Figure 30: Offshore Spill Response Vessel (OSRV)</figcaption>
+</figure>
+<p><strong>AHTS (Anchor Handling Tug Supply).</strong> Vessels are used for anchor handling operations and towing offshore exploration and production units (<a href="#fig31">Figure 31</a>).</p>
+<figure id="fig31" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_31_AHTS_Anchor_Handling_Tug_Supply.png" style="width:60.0%" />
+<figcaption>Figure 31: AHTS - Anchor Handling Tug Supply</figcaption>
+</figure>
+<p>Crew Boats are passenger vessels used for transporting personnel in coastal areas (<a href="#fig32">Figure 32</a>).</p>
+<figure id="fig32" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_32_a_Passenger_Boat_b_Line_Handling_Boat_LH.png" style="width:60.0%" />
+<figcaption>Figure 32: (a) Passenger Boat (b) Line Handling Boat (LH)</figcaption>
+</figure>
+<p>Line Handling Boats are employed to support offloading operations and standby duties.</p>
+<p><strong>DSVs (Diving Support Vessels).</strong> Vessels are used for diving operations (<a href="#fig33">Figure 33</a>).</p>
+<figure id="fig33" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_33_DSV.png" style="width:60.0%" />
+<figcaption>Figure 33: DSV</figcaption>
+</figure>
+<p><strong>RSV - (ROV Support Vessel).</strong> Vessels support operations with ROVs Remotely Operated Vehicles (<a href="#fig34">Figure 34</a>).</p>
+<figure id="fig34" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_34_RSV_and_ROV.png" style="width:60.0%" />
+<figcaption>Figure 34: RSV and ROV</figcaption>
+</figure>
+<p>Which are unmanned vehicles remotely controlled for underwater operations. They are widely used for seabed analysis before equipment or anchor deployment and for maintaining subsea pipelines and equipment. They can operate at depths of up to 3.000 meters.</p>
+<p><strong>SDSVs (Shallow Diving Support Vessels).</strong> Vessels are equipped with shallow diving systems for subsea intervention operations (<a href="#fig35">Figure 35</a>).</p>
+<figure id="fig35" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_35_SDSV.png" style="width:50.0%" />
+<figcaption>Figure 35: SDSV</figcaption>
+</figure>
+<p><strong>WSVs (Well Stimulation Vessels).</strong> Specialize in injecting chemical agents to monitor and improve well and pipeline productivity (<a href="#fig36">Figure 36</a>).</p>
+<figure id="fig36" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_36_WSV.png" style="width:60.0%" />
+<figcaption>Figure 36: WSV</figcaption>
+</figure>
+<p><strong>SESVs (Subsea Equipment Support Vessels).</strong> Vessels are specialized vessels used to install subsea equipment with motion-compensated cable systems (<a href="#fig37">Figure 37</a>).</p>
+<figure id="fig37" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_37_SESV.png" style="width:60.0%" />
+<figcaption>Figure 37: SESV</figcaption>
+</figure>
+<p><strong>PLSVs (Pipe Laying Support Vessels).</strong> Vessels are designed for laying, positioning, and maintaining offshore production pipelines on the seabed (<a href="#fig38">Figure 38</a>).</p>
+<figure id="fig38" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_38_PLSV_Pipe_Laying_Support_Vessel.png" style="width:60.0%" />
+<figcaption>Figure 38: PLSV - Pipe Laying Support Vessel</figcaption>
+</figure>
+<p>There are three primary riser-laying methods: S-Lay, Reel, and J-Lay.</p>
+<p><strong>S-Lay.</strong> Developed for shallow waters and adapted for deep waters. Pipe sections are welded onboard and deployed in a free catenary from the stern or moon pool. It allows fast installation up to a depth limit of 2.000 meters. The laying geometry follows an S-shape (<a href="#fig39">Figure 39</a>).</p>
+<figure id="fig39" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_39_S_Lay.png" style="width:60.0%" />
+<figcaption>Figure 39: S-Lay</figcaption>
+</figure>
+<p><strong>J-Lay.</strong> Designed for deep-water applications and is the most commonly used method. It requires lower horizontal traction compared to S-Lay, reducing DP power requirements. It has one or two welding and workstations, making the laying speed slower than S-Lay. To compensate for this, pipes are pre-fabricated in sections, typically four joints (48m) long. Handling these sections requires careful maneuvering from the storage area to the J-Lay tower. It is limited in shallow-water applications (<a href="#fig40">Figure 40</a>).</p>
+<p>The Saipem platform is a reference for this type of laying. It is capable of deploying pipe sections up to 48 meters long with a maximum diameter of 32 inches.</p>
+<figure id="fig40" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_40_J_Lay.png" style="width:50.0%" />
+<figcaption>Figure 40: J-Lay</figcaption>
+</figure>
+<p><strong>Reel.</strong> Involves assembling long pipeline sections onshore, coiling them onto a drum onboard the laying vessel, transporting them to the site, and unspooling them in a free catenary from a ramp at the stern or moon pool (<a href="#fig41">Figure 41</a>). This method allows for faster laying speeds than J-Lay and S-Lay. However, since the pipe undergoes plastic deformation cycles before reaching the deployment ramp, highly ductile materials must be used.</p>
+<figure id="fig41" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_41_Reel.png" style="width:60.0%" />
+<figcaption>Figure 41: Reel</figcaption>
+</figure>
+<p><strong>Firefighting Boats.</strong> There are specialized vessels for firefighting services (<a href="#fig42">Figure 42</a>).</p>
+<figure id="fig42" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_42_Firefighting_Boat.jpg" style="width:60.0%" />
+<figcaption>Figure 42: Firefighting Boat</figcaption>
+</figure>
+<p>Water flow rate and jet reach are classification parameters for these vessels, as shown in Table 2.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Class</strong></th>
+<th style="text-align: center;"><strong>Flow Rate (m<span class="math inline">\(^3\)</span>/h)</strong></th>
+<th style="text-align: center;"><strong>Reach L(m)</strong></th>
+<th style="text-align: center;"><strong>Reach H(m)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">FF*</td>
+<td style="text-align: center;">500</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: center;">FF**</td>
+<td style="text-align: center;">1200</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: center;">FFI</td>
+<td style="text-align: center;">2400</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">45</td>
+</tr>
+<tr>
+<td style="text-align: center;">FFII</td>
+<td style="text-align: center;">7200</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;">70</td>
+</tr>
+<tr>
+<td style="text-align: center;">FFIII</td>
+<td style="text-align: center;">9600</td>
+<td style="text-align: center;">150</td>
+<td style="text-align: center;">70</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>The Maintenance and Safety Unit (UMS)</strong> is used for offshore system maintenance. It is essentially a floating hotel, which is why it is often referred to as a flotel. It accommodates a large workforce for construction operations. The unit has a bridge for personnel transfer between the UMS and the platform under maintenance. It features dynamic positioning (<a href="#fig43">Figure 43</a>).</p>
+<figure id="fig43" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_43_UMS.png" style="width:43.0%" />
+<figcaption>Figure 43: UMS</figcaption>
+</figure>
+<p><strong>Platform Transport Ships</strong> (<a href="#fig44">Figure 44</a>)</p>
+<figure id="fig44" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_44_Platform_Transport_Ships.png" style="width:60.0%" />
+<figcaption>Figure 44: Platform Transport Ships</figcaption>
+</figure>
+<p><strong>7.6 STABILITY OF OCEAN STRUCTURES</strong></p>
+<p>A floating structure will experience both external loads (e.g., wind and waves) and "internal" loads (such as the weight of the hull, modules, and equipment, the hydrostatic pressure resulting from buoyancy at the considered draft, etc.). The structural design must ensure its static stability. However, excessive stability can be undesirable because it can affect the natural roll frequency of a vessel, resulting in excessive movements that may impact the lifespan and operational time of risers, as well as generally increasing construction costs, making the project more expensive. Since a floating structure will be subject to various conditions throughout its lifetime, its ability to remain stable should be expressed statistically according to internationally established stability standards. In practice, it is impossible to guarantee that a floating structure will be stable under all possible conditions.</p>
+<p>In the balance of forces, the buoyant force is proportional to the submerged volume, while the gravitational force applies to the entire mass of the object, as shown in <a href="#fig45">Figure 45</a>.</p>
+<figure id="fig45" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_45_Buoyancy_and_Gravity_Forces.png" style="width:70.0%" />
+<figcaption>Figure 45: Buoyancy and Gravity Forces</figcaption>
+</figure>
+<p>Archimedes demonstrated that the buoyant force is proportional to the submerged volume:</p>
+<p><span class="math display">\[\begin{equation*}
+    F_\nabla = \rho g \nabla
+\end{equation*}\]</span></p>
+<p>where <span class="math inline">\(\nabla\)</span> is the submerged volume. Since the hydrostatic pressure at any chosen point on the lower side of a submerged body will be greater than the pressure on the upper surface directly above that point, there will be a net upward force on the body. This buoyant force equals the integral of the pressure vector over the body’s surface.</p>
+<p>Both static and dynamic properties influence the stability of ocean structures. Let’s first consider static aspects. Consider the coordinate system convention of the structure in <a href="#fig46">Figure 46</a>.</p>
+<figure id="fig46" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_46_Axis_convention.png" style="width:70.0%" />
+<figcaption>Figure 46: Axis convention</figcaption>
+</figure>
+<p>Ships have a single plane of symmetry, which in the hull representation above is the (x,z) plane. The center of the displaced fluid volume by a floating structure is called the center of buoyancy <span class="math inline">\(B\)</span>. The center of gravity <span class="math inline">\(G\)</span> of a structure is the point through which, in static considerations, the entire weight of the structure acts.</p>
+<p>Equilibrium can be defined in three situations. In horizontal equilibrium, the sum of horizontal forces is zero. In vertical equilibrium, the sum of vertical forces is zero. In rotational equilibrium, the sum of moments around the center of gravity is zero. For ocean structures involved in oil production, horizontal equilibrium is not relevant.</p>
+<p><strong>Vertical Equilibrium.</strong> For a floating structure, a downward vertical movement increases the buoyant force, which will push the structure back up. This tends to restore the structure to its original equilibrium state, meaning the structure is stable for this type of disturbance. Archimedes’ principle applies to vertical equilibrium between buoyant and gravitational forces:</p>
+<p><span class="math display">\[\begin{equation*}
+    \rho g \nabla = gm
+\end{equation*}\]</span></p>
+<blockquote>
+<p>Where:</p>
+<p>g = gravitational acceleration</p>
+<p><span class="math inline">\(\rho\)</span> = specific mass</p>
+<p><span class="math inline">\(V\)</span> = displaced fluid volume</p>
+</blockquote>
+<p>If an additional mass <span class="math inline">\(\rho\)</span> is placed on this structure, its original equilibrium will be disturbed. The structure will sink further until a new equilibrium state is reached. This new equilibrium condition is given by</p>
+<p><span class="math display">\[\begin{equation*}
+   \rho g \cdot (\nabla + \Delta \nabla) = g \cdot (m + p)
+\end{equation*}\]</span></p>
+<p>where <span class="math inline">\(\Delta \nabla\)</span> is the increase in the displacement volume of the floating structure. If the mass <span class="math inline">\(p\)</span> has been placed in such a way that the structure sinks parallel to the waterplane without tilting, the draft change <span class="math inline">\(\Delta T\)</span> can be calculated as:</p>
+<p><span class="math display">\[\begin{equation*}
+   \Delta \nabla = \Delta T \cdot A_{WL} = \frac{p}{\rho}
+   \hspace{1cm}
+   or
+   \hspace{1cm}
+   \Delta T = \frac{p}{\rho \cdot A_{WL}}
+\end{equation*}\]</span></p>
+<blockquote>
+<p>where <span class="math inline">\(A_{WL}\)</span> is the waterplane area, assumed constant over the draft range.</p>
+</blockquote>
+<p><strong>Rotational Equilibrium.</strong> A moment acting on the structure results in a rotation around its center of gravity <span class="math inline">\(G\)</span>. If an external rotational moment <span class="math inline">\(M_H\)</span> acts on the structure, as shown in <a href="#fig47">Figure 47</a>:</p>
+<figure id="fig47" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_47_Rotational_Moment.png" style="width:50.0%" />
+<figcaption>Figure 47: Rotational Moment</figcaption>
+</figure>
+<p>Then the rotational equilibrium equation is:</p>
+<p><span class="math display">\[\begin{equation*}
+    M_H = \rho g \nabla \cdot y = gm \cdot y
+\end{equation*}\]</span></p>
+<blockquote>
+<p>Where <span class="math inline">\(y\)</span> is called the lever arm and corresponds to the horizontal distance between <span class="math inline">\(G\)</span> and <span class="math inline">\(B\)</span>.</p>
+</blockquote>
+<p>From this, it follows that if no external moment acts on the structure, the lever arm <span class="math inline">\(y\)</span> must be zero:</p>
+<p>In other words, if <span class="math inline">\(M_H\)</span> = 0, then y = 0. This means that for any structure at rest, the center of buoyancy B and the center of gravity G will be aligned along the same vertical line. If this is not the case, the structure will tilt until they become vertically aligned. This also implies that the position of the center of gravity can be easily determined from the position of the center of buoyancy, which can be derived from the geometry of the structure below the waterline. Consider the displacement shown in <a href="#fig48">Figure 48</a>.</p>
+<figure id="fig48" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_48_Buoyancy_Center.png" style="width:50.0%" />
+<figcaption>Figure 48: Buoyancy Center</figcaption>
+</figure>
+<p>Static stability problems are mainly related to the addition, removal, or displacement of masses. The key aspects of these actions are the displacement of the total center of gravity <span class="math inline">\(G\)</span> and/or the center of buoyancy <span class="math inline">\(B\)</span>.</p>
+<p>It is observed that the center of buoyancy shifts parallel to the line passing through the centers of the volumes of the emerged and submerged water wedges (line connecting points <span class="math inline">\(z_e\)</span> and <span class="math inline">\(z_i\)</span>) when a floating body tilts due to an external action (external moment). The volume of the emerged wedge is displaced to the submerged wedge, as shown in the figure below. Since these two volumes are equal, two successive water planes, with a small angular difference, intersect along a line in relation to which the first moments of the volumes of both wedges are zero. This is a line that crosses the center of the water plane. This means that the structure tilts around a line that crosses the center of the water plane.</p>
+<p>When an external moment <span class="math inline">\(M_H\)</span> is applied, the structure tilts at an angle <span class="math inline">\(\Phi\)</span>. As a result of this inclination, the center of buoyancy shifts from <span class="math inline">\(B\)</span> to <span class="math inline">\(B_\Phi\)</span> along a line parallel to the <span class="math inline">\(z_e - z_i\)</span> line (through the center of the emerged and submerged wedges). Equilibrium is reached when the righting stability moment <span class="math inline">\(M_S\)</span> equals the tilting (external) moment <span class="math inline">\(M_H\)</span>, as shown in <a href="#fig49">Figure 49</a>.</p>
+<figure id="fig49" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_49_Rotational_Equilibrium_under_External_Moment_Effect.png" style="width:50.0%" />
+<figcaption>Figure 49: Rotational Equilibrium under External Moment Effect</figcaption>
+</figure>
+<p>The so-called metacenter, <span class="math inline">\(N_\Phi\)</span>, is the intersection point of buoyancy forces at zero heel angle and at a heeled angle <span class="math inline">\(\Phi\)</span>. The position of this metacenter <span class="math inline">\(N_\Phi\)</span> depends on the new position of the center of buoyancy, <span class="math inline">\(B_\Phi\)</span>. Therefore, it depends on the shape of the structure within and near its water plane. This zone is sometimes referred to as the "air-water interface zone." The angle <span class="math inline">\(\Phi\)</span> and the shape of the emerged volumes control the displacement of the center of buoyancy from <span class="math inline">\(B\)</span> to <span class="math inline">\(B_\Phi\)</span> and, consequently, also the position of <span class="math inline">\(N_\Phi\)</span>.</p>
+<figure id="fig50" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_50_Stability_Study_of_Semi_Submersibles.png" style="width:60.0%" />
+<figcaption>Figure 50: Stability Study of Semi-Submersibles</figcaption>
+</figure>
+<p>Therefore, the stability of an oceanic structure depends not only on the hull shape but also on the mass distribution resulting from the equipment arrangement (<a href="#fig50">Figure 50</a>). In the equipment arrangement design, it is possible to increase the height of the modules to incorporate a larger process plant and increase the unit’s capacity. This will affect <span class="math inline">\(B_\Phi\)</span>, <span class="math inline">\(CG\)</span>, and <span class="math inline">\(N_\Phi\)</span>. The design should also aim for the situation that least impacts riser movement, requiring an understanding of the structure’s hydrodynamics.</p>
+<p><strong>7.7 HYDRODYNAMICS OF OCEAN STRUCTURES</strong></p>
+<p>The hydrodynamic model aims to estimate the floating unit’s movements and assess the resulting forces acting on the structure. In motion analysis, the study focuses on how the vessel will behave under environmental disturbances. For vessels such as semi-submersibles (SSs) and floating production storage and offloading units (FPSOs), structural efforts due to currents and wind actions are generally negligible, with waves being the most significant disturbances. Meanwhile, mooring and riser systems are affected by both vessel movement-induced loads and ocean currents.</p>
+<p>The interaction problem between ocean waves and offshore structures is complex, and often only an approximate solution is obtained. To adequately represent this phenomenon, various theoretical models have been developed based on the balance of forces applied to the structures. When combined with laboratory and field data, they can accurately predict structural behavior. Analytical and numerical solutions for motion equations are used as tools for designing such units.</p>
+<p>Similar to seismic studies, wave behavior studies are based on wave physics, where reflection is the most significant phenomenon. Diffraction corresponds to the change in wave direction when passing around obstacles, while refraction refers to changes in wave speed and direction due to variations in water depth, which has little relevance for deep-water systems.</p>
+<p>Ocean waves can be generated by ships or any other moving floating structure, by wind-surface interactions, by astronomical forces that generate tides, or by underwater earthquakes or landslides, as in the case of tsunamis. Ocean waves, which are the main concern for vessel design, are generally generated by winds.</p>
+<p>When tracking the movement of a water particle on the surface during wave passage, it is observed that these describe orbits, which may be circular or elliptical, depending on the water depth <span class="math inline">\(h\)</span> and wave length <span class="math inline">\(\lambda\)</span>, as illustrated in <a href="#fig51">Figure 51</a>.</p>
+<figure id="fig51" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_51_Displacement_of_a_Water_Particle_on_a_Wave_Surface.png" style="width:70.0%" />
+<figcaption>Figure 51: Displacement of a Water Particle on a Wave Surface</figcaption>
+</figure>
+<p>Additionally, it is noted that a vessel’s displacement under wave effects is a function of the ratio between its equivalent diameter <span class="math inline">\(D\)</span> and the wave length <span class="math inline">\(\lambda\)</span>. Deep-water waves are often referred to as short waves and have the spherical shape shown in <a href="#fig51">Figure 51</a>(a). Water is considered deep if the depth <span class="math inline">\(h\)</span> is greater than half the wavelength <span class="math inline">\(\lambda\)</span>, meaning: <span class="math inline">\(\frac{h}{\lambda} &gt; \frac{1}{2} \quad \text{or} \quad \frac{\lambda}{h} &lt; 2\)</span>. These relatively short waves do not "feel" the presence of the seabed. Naval engineering literature discusses various depth scenarios. In this text, we focus on deep-water conditions since this is the most relevant practical situation for petroleum production systems. It is important to note that an offshore project is commonly referred to as "deep-water" when dealing with depths of hundreds of meters, whereas for a wave with a wavelength of 100 meters, the condition <span class="math inline">\(h/\lambda &gt; 1/2\)</span> results in <span class="math inline">\(h &gt; 50\)</span> meters, which applies to practically all cases of our interest. These are distinct criteria. Later, we will discuss how this relationship affects the structure’s response. Before that, let’s explore the theoretical models that describe wave behavior</p>
+<p><strong>7.7.1 Wave Modeling</strong></p>
+<p>Despite various attempts to model wave generation from winds, there are still no reliable deterministic models that can be used for the design of ocean structures. In practice, waves are represented by statistical (stochastic) models developed from wave measurements taken at different locations in the ocean. Despite their limitations, theoretical models allow us to understand how waves interact with ocean structures, indicating the best way to use stochastic models in the design of these units.</p>
+<figure id="fig52" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_52_Regular_Waves_Pierson_Neuman_and_James.png" style="width:30.0%" />
+<figcaption>Figure 52: Regular Waves (Pierson, Neuman, and James)</figcaption>
+</figure>
+<p>Among the various theoretical models of sea wave propagation developed <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, the most notable are the regular wave models (or the linear sinusoidal wave model), second-, third-, and fifth-order Stokes models, the cnoidal model, and the stream function model. The linear model applies the principle of superposition, where the combination of waves with different amplitudes, wavelengths, and directions allows representing an apparently irregular wave, as seen in <a href="#fig52">Figure 52</a> (Pierson, Neuman, and James). Thus, we must first describe a sinusoidal wave before making the necessary combinations (<a href="#fig53">Figure 53</a>).</p>
+<figure id="fig53" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_53_Wave_Representation_and_Wave_Profile_in_Deep_Water.png" style="width:60.0%" />
+<figcaption>Figure 53: Wave Representation and Wave Profile in Deep Water</figcaption>
+</figure>
+<p>A wave can be defined by its period, wavelength, and height. The period <span class="math inline">\(T\)</span> of a wave is the time it takes for the crest to travel a distance equal to one wavelength <span class="math inline">\(\lambda\)</span>, and the height <span class="math inline">\(H\)</span> corresponds to the distance between the crest and the trough. It relates to the frequency as follows:</p>
+<p><span class="math display">\[\begin{equation*}
+   \omega T = 2 \pi
+\end{equation*}\]</span></p>
+<p>Similarly, the wavelength is related to the wave number:</p>
+<p><span class="math display">\[\begin{equation*}
+    k \lambda = 2 \pi
+\end{equation*}\]</span></p>
+<p>The wave speed <span class="math inline">\(c\)</span> is given by:</p>
+<p><span class="math display">\[\begin{equation*}
+    c = \frac{\lambda}{T} = \frac{\omega}{k}
+\end{equation*}\]</span></p>
+<p>Considering that <span class="math inline">\(\zeta\)</span> represents the position of the free surface (the surface in contact with the air), a sinusoidal wave can be described as:</p>
+<p><span class="math display">\[\begin{equation*}
+    \zeta = \zeta_a \cos(kx - \omega t)
+\end{equation*}\]</span></p>
+<p>where <span class="math inline">\(\zeta_a\)</span> is the wave amplitude. <a href="#fig54">Figure 54</a> illustrates the coordinate system adopted in this chapter. Note that we assume the wave is infinite along the <span class="math inline">\(y\)</span>-axis, which extends into the depth of the page.</p>
+<figure id="fig54" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_54_Free_Surface.jpg" style="width:60.0%" />
+<figcaption>Figure 54: Free Surface</figcaption>
+</figure>
+<p>When a sea wave reflects off an ocean structure, it returns in the opposite direction. This causes both an incoming and an outgoing wave at the ship’s wall. The sum of the two results in an amplitude near the ship that is twice the amplitude of the original wave.</p>
+<p><span class="math display">\[\begin{equation*}
+\zeta = \zeta_a \cos (kx - \omega t) + \zeta_a \cos(kx + \omega t)
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\zeta = 2\zeta_a \cos(kx)cos(\omega t)
+\end{equation*}\]</span></p>
+<p>The wave shown in <a href="#fig54">Figure 54</a> is called a standing wave.</p>
+<p>The simplest approach to wave modeling assumes potential flow. To determine the movement of wave particles (orbit, velocity, acceleration, etc.) at any position, we start from the principle that velocities are related to a potential function as follows:</p>
+<p><span id="eq-7.1"></span><span class="math display">\[\begin{equation}\tag{7.1}
+\phi (x,z,t) = P(z)\sin(kx-\omega t)
+\end{equation}\]</span></p>
+<p>The term P(z) was introduced because the wave amplitude depends on the depth <span class="math inline">\(z\)</span>, assuming that waves behave as shown in <a href="#fig53">Figure 53</a>. Since we assume potential flow, the velocity components are given by the spatial derivatives of the potential function:</p>
+<p><span class="math display">\[\begin{equation*}
+    v_x = \frac{\partial \phi}{\partial x}, \quad v_y = \frac{\partial \phi}{\partial y}, \quad v_z = \frac{\partial \phi}{\partial z}
+\end{equation*}\]</span></p>
+<p>Since the proposed model must satisfy the continuity equation:</p>
+<p><span class="math display">\[\begin{equation*}
+0 = \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z}
+\end{equation*}\]</span></p>
+<p>and considering that there are no variations in the <span class="math inline">\(y\)</span>-direction, substituting the expressions for <span class="math inline">\(v_x\)</span> and <span class="math inline">\(v_z\)</span> leads to Laplace’s equation <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p><span class="math display">\[\begin{equation*}
+\frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial z^2} = 0
+\end{equation*}\]</span></p>
+<p>Substituting the proposed expression (<a href="#eq-7.1">Equation 7.1</a>) into Laplace’s equation, we have:</p>
+<p><span class="math display">\[\begin{equation*}
+- k^2 P(z)\sin(kx-\omega t) + \frac{\partial P(z)}{\partial z}\sin(kx-\omega t) = 0
+\end
+
+\begin{equation*}
+\frac{\partial P(z)}{\partial z} - k^2 P(z) = 0
+\end{equation*}\]</span></p>
+<p>Whose solution is:</p>
+<p><span class="math display">\[\begin{equation*}
+P(z) = C_1e^{kz} + C_2e^{-kz}
+\end{equation*}\]</span></p>
+<p>Thus, the potential equation becomes:</p>
+<p><span class="math display">\[\begin{equation*}
+    \phi(x,z,t) = (C_1e^{kz} + C_2e^{-kz})\sin(kx-\omega t)
+\end{equation*}\]</span></p>
+<p>Since the vertical velocity <span class="math inline">\(v_z\)</span> at the seabed is zero, i.e.:</p>
+<p><span class="math display">\[\begin{equation*}
+    \frac{\partial \phi}{\partial z} = 0 \quad \text{at} \quad z = -h
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\frac{\partial \phi}{\partial z} = (kC_1e^{kh} + kC_2e^{-kh})\sin(kx-\omega t) = 0
+\end{equation*}\]</span></p>
+<p>We conclude that:</p>
+<p><span class="math display">\[\begin{equation*}
+C_1e^{kh} = C_2e^{-kh}
+\end{equation*}\]</span></p>
+<p>Setting:</p>
+<p><span class="math display">\[\begin{equation*}
+\frac{C}{2} = C_1e^{kh} = C_2e^{-kh}
+\end{equation*}\]</span></p>
+<p>We have:</p>
+<p><span class="math display">\[\begin{equation*}
+C_1 = \frac{C}{2}e^{-kh}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+C_2 = \frac{C}{2}e^{kh}
+\end{equation*}\]</span></p>
+<p>Thus:</p>
+<p><span class="math display">\[\begin{equation*}
+P(z) = \frac{C}{2}(e^{-k(h+z)} + e^{-k(h+z)})
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+P(z) = C \cosh k(h+z)
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\phi (x,z,t) = C \cosh k (h+z) \cdot \sin(kx - \omega t)
+\end{equation*}\]</span></p>
+<p>To determine the constant <span class="math inline">\(C\)</span>, we must apply the boundary conditions obtained from the dynamic conditions of the flow. For pressures and forces, we start from the Navier–Stokes equation (<a href="Chapters/chapter_5.html#eq-5.13">Equation 5.13</a>). Assuming inviscid flow (<span class="math inline">\(\mu = 0\)</span>, meaning no friction) and irrotationality, the integration of the Navier–Stokes equation results in Bernoulli’s equation:</p>
+<p><span class="math display">\[\begin{equation*}
+    \rho \frac{\partial \phi }{\partial t} + p + \rho g z + \frac{1}{2} \rho \left(v_{x}^{2} + v_{z}^{2} \right) = C(t)
+\end{equation*}\]</span></p>
+<p>since for sea waves we assume no variations in the <span class="math inline">\(y\)</span>-direction.</p>
+<p>Free surface boundary condition at <span class="math inline">\(z = \zeta\)</span>, the pressure is zero (<span class="math inline">\(p = 0\)</span>, assuming atmospheric pressure is zero). Also, as waves have low velocities, we can assume <span class="math inline">\(v_{x}^{2} \approx 0 \quad \text{and} \quad v_{z}^{2} \approx 0\)</span>. We can incorporate the term <span class="math inline">\(C(t)\)</span> into <span class="math inline">\(\frac{\partial \phi }{\partial t}\)</span> without affecting the velocities obtained from the potential function. Thus, Bernoulli’s equation translates into the boundary condition:</p>
+<p><span class="math display">\[\begin{equation*}
+    \frac{\partial \phi }{\partial t} + g \zeta = 0 \quad \text{at} \quad z = \zeta
+\end{equation*}\]</span></p>
+<p>Expanding the potential function Taylor series around <span class="math inline">\(z = 0\)</span>, its value at the free surface <span class="math inline">\(z = \zeta\)</span> is:</p>
+<p><span class="math display">\[\begin{equation*}
+    \phi(x, z, t) \bigg|_{z=\zeta} = \phi(x, z, t) \bigg|_{z=0} +\frac{\partial \phi (x,z,t)}{\partial z} \bigg|_{z=0} (\zeta-0) + \frac{\partial^2 \phi(x,z,t)}{\partial z^2}\bigg|_{z=0} + (\zeta - 0)^2 + \dots
+\end{equation*}\]</span></p>
+<p>Approximating to the first term:</p>
+<p><span class="math display">\[\begin{equation*}
+    \phi(x, z, t)\bigg|_{z=\zeta} = \phi(x, z, t)\bigg|_{z=0} + \zeta \frac{\partial \phi (x,z,t)}{\partial z} \bigg|_{z=0}
+\end{equation*}\]</span></p>
+<p>Since the vertical displacement <span class="math inline">\(\zeta\)</span> is very small:</p>
+<p><span class="math display">\[\begin{equation*}
+    \phi(x, z, t)\bigg|_{z=\zeta} = \phi(x, z, t)\bigg|_{z=0}
+\end{equation*}\]</span></p>
+<p>Thus, Bernoulli’s equation becomes:</p>
+<p><span class="math display">\[\begin{equation*}
+    \frac{\partial \phi }{\partial t} + g \zeta = 0 \quad \text{at} \quad z=0
+\end{equation*}\]</span></p>
+<p>And:</p>
+<p><span class="math display">\[\begin{equation*}
+    \zeta = \frac{1}{g} \frac{\partial \phi }{\partial t} \quad \text{at} \quad z=0
+\end{equation*}\]</span></p>
+<p>Substituting the wave potential equation into the above expression gives <span class="math inline">\(\zeta\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+    \zeta = C \frac{\omega}{g} \cosh k(h) \cos(kx - \omega t)
+\end{equation*}\]</span></p>
+<p>Thus:</p>
+<p><span id="eq-7.2"></span><span class="math display">\[\begin{equation}\tag{7.2}
+    \zeta = \zeta_{a} \cos(kx - \omega t)
+\end{equation}\]</span></p>
+<p>Where, <span class="math inline">\(\zeta_{a} = C \frac{\omega}{g} \cosh k(h)\)</span>, corresponds to the wave amplitude. Thus,</p>
+<p><span class="math display">\[\begin{equation*}
+    C = \zeta_{a} \frac{g}{\omega \cosh k(h)}
+\end{equation*}\]</span></p>
+<p>Substituting <span class="math inline">\(C\)</span> into the wave potential equation:</p>
+<p><span class="math display">\[\begin{equation*}
+    \phi(x, z, t) = \frac{H g}{2 \omega} \frac{\cosh k(h+z)}{\cosh k(h)} \sin(kx - \omega t)
+\end{equation*}\]</span></p>
+<p>Note that in deep waters, the waves are short and <span class="math inline">\(h \to \infty\)</span>, and since</p>
+<p><span class="math display">\[\begin{equation*}
+    \lim_{h \to \infty} \frac{\cosh k(h+z)}{\cosh k(h)} = e^{kz}
+\end{equation*}\]</span></p>
+<p>So that the equation for <span class="math inline">\(\phi\)</span> becomes</p>
+<p><span id="eq-7.3"></span><span class="math display">\[\begin{equation}\tag{7.3}
+    \phi(x, z, t) = \frac{gH}{2 \omega} e^{kz} \sin(kx - \omega t)
+\end{equation}\]</span></p>
+<p>We also need to establish the relationship between period T and wavelength <span class="math inline">\(\lambda\)</span>, which can be derived from the (kinematic) condition where the vertical velocity of the wave particle at the surface equals the vertical velocity of the surface. In other words, at z = <span class="math inline">\(\zeta\)</span>, we have: <span class="math inline">\(\frac{dz}{dt} = \frac{d\zeta}{\partial t}\)</span>. Since <span class="math inline">\(\zeta = \zeta(x,t)\)</span>, then:</p>
+<p><span class="math display">\[\begin{equation*}
+\frac{dz}{dt} = \frac{\partial \zeta}{\partial t} = \frac{\partial \zeta}{\partial x} \frac{dx}{dt} + \frac{\partial \zeta}{\partial t}
+\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+\frac{dz}{dt} = \frac{d\zeta}{dx} v_{x} + \frac{\partial \zeta}{\partial t}
+\end{equation*}\]</span></p>
+<p>As both <span class="math inline">\(v_{x}\)</span> and <span class="math inline">\(\frac{d\zeta}{dx}\)</span> are small, their product is negligible, reducing the equation to: <span class="math display">\[\begin{equation*}
+\frac{dz}{dt} = \frac{\partial \zeta}{\partial t} = \frac{d\phi}{dz} = v_{z} \quad \text{at} \quad z = \zeta
+\end{equation*}\]</span></p>
+<p>For small vertical displacement of <span class="math inline">\(\zeta\)</span>, the above condition is approximately valid at <span class="math inline">\(z = 0\)</span>: <span class="math display">\[\begin{equation*}
+\frac{\partial \phi}{\partial t} + g \zeta = 0 \quad \text{at} \quad z = 0
+\end{equation*}\]</span></p>
+<p>Differentiating with respect to time: <span class="math display">\[\begin{equation*}
+\frac{\partial^{2} \phi}{\partial t^{2}} + g \frac{\partial \zeta}{\partial t} = 0 \quad \text{at} \quad z =
+\end{equation*}\]</span></p>
+<p>or</p>
+<p><span class="math display">\[\begin{equation*}
+\frac{\partial^{2} \phi}{\partial t^{2}} + g \frac{\partial \phi}{\partial z} = 0 \quad \text{at} \quad z = 0
+\end{equation*}\]</span></p>
+<p>Substituting the potential function, we get the dispersion relation between frequency <span class="math inline">\(\upomega\)</span> and wave number (or <span class="math inline">\(T\)</span> and <span class="math inline">\(\uplambda\)</span>): <span class="math display">\[\begin{equation*}
+\omega^{2} = gk \tanh(kh)
+\end{equation*}\]</span></p>
+<p>or</p>
+<p><span class="math display">\[\begin{equation*}
+gk = \frac{\tanh(kh)}{\omega^{2}}
+\end{equation*}\]</span></p>
+<p>The velocities in <span class="math inline">\(z\)</span> and <span class="math inline">\(x\)</span> directions from the potential function derivatives are: <span class="math display">\[\begin{equation*}
+v_{z} = \frac{\partial \phi (x,z,t)}{\partial z} = \frac{Hkg}{2\omega} \frac{\sinh k(h+z)}{\cosh kh} \sin(kx-\omega t)
+\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+v_{x} = \frac{\partial \phi (x,z,t)}{\partial z} = \frac{Hkg}{2\omega} \frac{\cosh k(h+z)}{\cosh kh} \cos(kx-\omega t)
+\end{equation*}\]</span></p>
+<p>With <span class="math inline">\(gk = \frac{\tanh(kh)}{\omega^{2}}\)</span>: <span class="math display">\[\begin{equation*}
+v_{z} = \frac{H\omega}{2} \frac{\sinh k(h+z)}{\sinh kh} \sin(kx-\omega t)
+\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+v_{x} = \frac{H\omega}{2} \frac{\cosh k(h+z)}{\sinh kh} \cos(kx-\omega t)
+\end{equation*}\]</span></p>
+<p>For deep water: <span class="math display">\[\begin{equation*}
+v_{z} = \frac{H\omega}{2} e^{kz} \sin(kx-\omega t)
+\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+v_{x} = \frac{H\omega}{2} e^{kz} \cos(kx-\omega t)
+\end{equation*}\]</span></p>
+<p>To find the pressure using Bernoulli’s equation: <span class="math display">\[\begin{equation*}
+\rho \frac{\partial \phi}{\partial t} + p + \rho gz = C
+\end{equation*}\]</span></p>
+<p>For finite depth:</p>
+<p><span id="eq-7.4"></span><span class="math display">\[\begin{equation}\tag{7.4}
+p = \rho \frac{Hg}{2} \frac{\cosh k(h+z)}{\cosh kh} \cos(kx-\omega t) - \rho gz
+\end{equation}\]</span></p>
+<p>For deep water:</p>
+<p><span id="eq-7.5"></span><span class="math display">\[\begin{equation}\tag{7.5}
+p = \rho \frac{Hg}{2} e^{kz} \cos(kx-\omega t) - \rho gz
+\end{equation}\]</span></p>
+<p>Although projects today are carried out using complex simulators that solve a set of nonlinear differential equations, linear models like these are useful for verifying the relationships between the equations of motion and sea waves.</p>
+<p><strong>7.7.2 Effect of Waves on Offshore Structures</strong></p>
+<p>The simplest approach for evaluating the effects of waves on an offshore structure, aiming at vessel design, uses individual waves characterized by their period and height. These are employed to determine the extreme conditions under which the structure may be subjected. Another approach considers the wave spectrum. In this case, the goal is to find the spectrum (frequency domain) that adequately represents the wave density distribution at the location intended for unit installation.</p>
+<figure id="fig55" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_55_Orbits_of_Linear_Theory.jpg" style="width:50.0%" />
+<figcaption>Figure 55: Orbits of Linear Theory</figcaption>
+</figure>
+<p>When the structure’s size is comparable to the incident wave length, the structure affects the wave field around it, causing diffraction. Theoretical models are typically divided into those that consider or ignore diffraction and the relationship between friction and inertia forces.</p>
+<p>Buckingham’s Pi theorem helps understand the phenomena governing force relationships. For a structure with characteristic diameter <span class="math inline">\(D\)</span>, the force <span class="math inline">\(F(t)\)</span> is a function of time <span class="math inline">\((t)\)</span>, wave period <span class="math inline">\((T)\)</span>, wave length <span class="math inline">\((\lambda)\)</span>, horizontal wave particle velocity <span class="math inline">\((v_{x})\)</span>, specific mass <span class="math inline">\((\rho)\)</span>, and dynamic viscosity <span class="math inline">\((\mu)\)</span>. In the m-<span class="math inline">\(\ell\)</span>-t system, there are five dimensionless quantities, so the dimensionless force depends on four of them:</p>
+<p><span class="math display">\[\begin{equation*}
+\frac{F(t)}{\rho v_{x}^{2} D} = \text{function}\left(\frac{t}{T},\frac{Tv_{x}(t)}{D},\frac{Dv_{x}\rho}{\mu},\frac{\pi D}{\lambda}\right)
+\end{equation*}\]</span></p>
+<p>The term <span class="math inline">\(\frac{Tv_{x}(t)}{D}\)</span> measures the importance of friction effects, representing the ratio between the particle orbit diameter (<span class="math inline">\(Tv_{x}(t)\)</span>) and the structure diameter (<span class="math inline">\(D\)</span>). The term <span class="math inline">\(\frac{\pi D}{\lambda}\)</span> measures the importance of diffraction effects, representing the ratio between the structure diameter and the wave length. Thus, when diffraction effects are significant, friction effects are small, and vice versa. As a result, theoretical studies have developed models for three situations: predominance of friction forces, predominance of wave diffraction, and an intermediate scenario.</p>
+<p>Evaluating wave effects on the structure is a key activity in offshore structure design. Depending on the type and size of the structure, different formulations can be applied. In industrial practice, computational methods based on finite elements have advanced to incorporate increasingly complex phenomena.</p>
+<p>There are three main methods for performing such calculations: Morrison’s equation, Froude-Krylov theory, and diffraction theory.</p>
+<p>Morrison’s equation<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> applies to situations where friction forces are significant, typically when the structure is small compared to the incident wave length. Originally developed for force balance on a cylinder extending from the seabed to the water surface, it is used in offshore system projects to study riser movements or forces on platform jackets. Morrison et al. proposed that the force is the sum of inertia and friction terms. They considered that, due to momentum, a water particle accelerates and then decelerates when moving around the cylinder. Consequently, the inertia force is proportional to the water particle acceleration at the cylinder center (assuming no cylinder). The friction force is proportional to the square of the particle velocity. As the flow is oscillatory, the absolute value of particle velocity is included to ensure the force direction matches the velocity direction. The resulting force is:</p>
+<p><span class="math display">\[\begin{equation*}
+F(t) = C_{M} A_{\ell} \frac{\partial v_{x}}{\partial t} + C_{D} A_{D} \left|v_{x}\right| v_{x}
+\end{equation*}\]</span></p>
+<p>where <span class="math inline">\(C_{M}\)</span> is the inertia coefficient, <span class="math inline">\(C_{D}\)</span> is the friction coefficient, <span class="math inline">\(v_{x}\)</span> is the horizontal wave velocity, and <span class="math inline">\(A_{\ell}\)</span> and <span class="math inline">\(A_{D}\)</span> are areas related to the cylinder diameter <span class="math inline">\(D\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+A_{\ell} = \frac{\rho \pi}{4} D^{2}, \quad A_{D} = \frac{\rho}{2} D
+\end{equation*}\]</span></p>
+<p>The coefficients must be determined experimentally, a characteristic of Morrison’s equation, which relies heavily on experimental data. Various specific formulations have been developed based on this equation.</p>
+<p>Froude-Krylov theory applies when drag forces are small, inertia forces predominate, and the structure is relatively small. The theory is based on the pressure force exerted by waves on the structure as if the structure were not present.</p>
+<p>Using Froude-Krylov theory, forces on the structure are calculated using the pressure-area method, applying the expression for incident wave pressure on the structure surface. Analytical solutions are limited to specific cases, such as when linear wave theory is applied. In such cases, the wave pressure on a submerged structure surface is:</p>
+<p><span class="math display">\[\begin{equation*}
+p(x,t) = \rho g \frac{H}{2} \frac{\cosh(ks)}{\cosh(kd)} \cos(kx - \omega t)
+\end{equation*}\]</span></p>
+<p>The expression for the vertical component of the force on any surface at a given location is:</p>
+<p><span class="math display">\[\begin{equation*}
+F_{z}(t) = C_{V} \iint_{S} p(t) n_{z} \, dS
+\end{equation*}\]</span></p>
+<p>where <span class="math inline">\(C_{V}\)</span> is the vertical coefficient, <span class="math inline">\(n_{z}\)</span> is the component of the normal vector in the <span class="math inline">\(z\)</span>-direction, and <span class="math inline">\(dS\)</span> is a surface area element of the submerged structure.</p>
+<p>Wave diffraction must be considered when the structure size is comparable to the wave length, as the presence of the structure alters the wave field around it.</p>
+<p><strong>7.7.3 Frequency Response</strong></p>
+<p>In ship motion studies, the frequency-domain approach is a widely used problem-solving technique due to its simplicity and ease of application. However, it is limited to linear differential equations, meaning all nonlinearities in the equations of motion must be replaced by linear approximations.</p>
+<p>Note that for a semisubmersible (SS), contact with water occurs at its legs, where the structure resembles a cylinder. A ship’s hull can be approximated as a horizontal cylinder. Many theoretical problems address the effects of waves on cylinders, naturally adopting cylindrical coordinates.</p>
+<p>As in the seismic studies presented in Chapter 1, vertical oscillations of a structure can be simplified and represented by a mass-spring system with vertical springs under the columns, with stiffness equivalent to the waterline restoring force (<a href="#fig56">Figure 56</a> (a)). For simplification, we will consider the vertical displacement of a cylinder, as shown in <a href="#fig56">Figure 56</a> (b).</p>
+<figure id="fig56" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_56_Hydrodynamic_Model_a_Semisubmersible_b_Cylinder.png" style="width:60.0%" />
+<figcaption>Figure 56: Hydrodynamic Model (a) Semisubmersible, (b) Cylinder</figcaption>
+</figure>
+<p>To solve this problem, we can consider the superposition of hydrodynamic loads and wave forces. The hydrodynamic loads <span class="math inline">\(F_{h}\)</span> are forces and moments induced by oscillations of the submerged body in still water, assuming a constant sea level. Meanwhile, the wave forces <span class="math inline">\(F_{\zeta}\)</span> are produced by waves impacting the stationary body. With this reasoning, we have the following force balance:</p>
+<p><span class="math display">\[\begin{equation*}
+\rho \frac{d(V \dot{z})}{dt} = F_{h} + F_{\zeta}
+\end{equation*}\]</span></p>
+<figure id="fig57" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_57_Charge_on_oceanic_structure.png" style="width:60.0%" />
+<figcaption>Figure 57: Charge on oceanic structure</figcaption>
+</figure>
+<p>Applying Newton’s second law, we obtain an expression for <span class="math inline">\(F_{h}\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+F_{h} = m \frac{d^{2}z}{dt^{2}} = -mg + (T - z)A \rho g - C \frac{dz}{dt} - a \frac{d^{2}z}{dt^{2}}
+\end{equation*}\]</span></p>
+<blockquote>
+<p>Where:</p>
+</blockquote>
+<div class="itemize*">
+<p>- <span class="math inline">\(m\)</span> = mass of the cylinder (kg)</p>
+<p>- <span class="math inline">\(a\)</span> = added mass coefficient (Ns<span class="math inline">\(^2\)</span>/m = kg)</p>
+<p>- <span class="math inline">\(b\)</span> = damping coefficient (Ns/m = kg/s)</p>
+<p>- <span class="math inline">\(C\)</span> = spring damping coefficient (N/m = kg/s<span class="math inline">\(^2\)</span>)</p>
+<p>- <span class="math inline">\(A\)</span> = water plane area (m<span class="math inline">\(^2\)</span>)</p>
+<p>- <span class="math inline">\(D\)</span> = cylinder diameter (m)</p>
+<p>- <span class="math inline">\(T\)</span> = cylinder draft (m)</p>
+</div>
+<p>Vertical motions of the cylinder generate radially propagating waves, dissipating energy and causing damping proportional to the velocity term <span class="math inline">\(C \frac{dz}{dt}\)</span>. The coefficient <span class="math inline">\(C\)</span> is related to the natural frequency of oscillation.</p>
+<figure id="fig58" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_58_Vertical_movements.png" style="width:60.0%" />
+<figcaption>Figure 58: Vertical movements</figcaption>
+</figure>
+<p>The term <span class="math inline">\(a \frac{d^{2}z}{dt^{2}}\)</span> represents the force resulting from water accelerations near the cylinder. This part of the force does not dissipate energy and appears as a standing wave. The coefficient <span class="math inline">\(a\)</span> has mass dimensions and is called added mass, depending on the object’s geometry.</p>
+<p>From the equation:</p>
+<p><span class="math display">\[\begin{equation*}
+m \frac{d^{2}z}{dt^{2}} = -TA \rho g + (T - z)A \rho g - C \frac{dz}{dt} - a \frac{d^{2}z}{dt^{2}}
+\end{equation*}\]</span></p>
+<p>We derive:</p>
+<p><span class="math display">\[\begin{equation*}
+(m + a) \frac{d^{2}z}{dt^{2}} + C \frac{dz}{dt} + Kz = 0
+\end{equation*}\]</span></p>
+<p>Where <span class="math inline">\(K = A \rho g\)</span>. This homogeneous equation is analogous to the mass-spring system discussed in Chapter 2.</p>
+<p>We now need a representation of the disturbance caused by the wave force. Starting from the definition of the potential and wave elevation in deep waters, we have:</p>
+<p><span id="eq-7.6"></span><span class="math display">\[\begin{equation}\tag{7.6}
+\Phi = \frac{-\zeta_{a} g}{\omega} e^{kz} \sin(\omega t - kx)
+\end{equation}\]</span></p>
+<p><span id="eq-7.7"></span><span class="math display">\[\begin{equation}\tag{7.7}
+\zeta = \zeta_{a} \cos(\omega t - kx)
+\end{equation}\]</span></p>
+<blockquote>
+<p>Where <span class="math inline">\(\zeta_{a} = \frac{H}{2}\)</span>.</p>
+</blockquote>
+<p>Using Bernoulli’s linearized equation, the pressure <span class="math inline">\(p\)</span> at the cylinder bottom (at <span class="math inline">\(z = -T\)</span>) is:</p>
+<p><span class="math display">\[\begin{equation*}
+p = \rho g \zeta_{a} e^{-kT} \cos(\omega t - kx) + \rho gT
+\end{equation*}\]</span></p>
+<p>Assuming the cylinder diameter is small relative to the wavelength, the pressure is uniform and independent of <span class="math inline">\(x\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+p = \rho g \zeta_{a} e^{-kT} \cos(\omega t) + \rho gT
+\end{equation*}\]</span></p>
+<p>Relative pressure:</p>
+<p><span class="math display">\[\begin{equation*}
+p - \rho gT = \rho g \zeta_{a} e^{-kT} \cos(\omega t)
+\end{equation*}\]</span></p>
+<p>The wave force <span class="math inline">\(F_{\zeta}(t)\)</span> on the cylinder bottom is pressure times area:</p>
+<p><span class="math display">\[\begin{equation*}
+F_{\zeta}(t) = \left( \rho g \zeta_{a} e^{-kT} \cos(\omega t) \right) \frac{\pi}{4} D^{2}
+\end{equation*}\]</span></p>
+<p>or</p>
+<p><span class="math display">\[\begin{equation*}
+\underbrace{F_{\zeta}(t) = \frac{\pi}{4} D^2 e^{-kT} \rho g\zeta_a\cos(\omega t)}_F
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+F_{\zeta}(t) = F \cos(\omega t)
+\end{equation*}\]</span></p>
+<p>If we now consider that there is any disturbance <span class="math inline">\(F_\zeta (t)\)</span>, then:</p>
+<p><span id="eq-7.8"></span><span class="math display">\[\begin{equation}\tag{7.8}
+    (m+a) \frac{d^2z}{dt^2} + C \frac{dz}{dt} + Kz = F_\zeta (t)
+\end{equation}\]</span></p>
+<p>Applying the Laplace transform to the motion equation gives the transfer function <span class="math inline">\(H(s)\)</span>:</p>
+<p><span id="eq-7.9"></span><span class="math display">\[\begin{equation}\tag{7.9}
+\frac{z(s)}{\zeta(s)} = \frac{1}{(m+a)s^{2} + Cs + K} = H(s)
+\end{equation}\]</span></p>
+<p><span id="eq-7.10"></span><span class="math display">\[\begin{equation}\tag{7.10}
+z(s) H(s)F_\zeta(s)
+\end{equation}\]</span></p>
+<p>The Laplace transform allows a differential equation to be represented as a polynomial in <span class="math inline">\(s\)</span>. The substitution <span class="math inline">\(s = \omega i\)</span> in the transfer function <span class="math inline">\(H(s)\)</span>results in a complex function <span class="math inline">\(H(\omega)\)</span>, which represents the system’s periodic response, commonly known as the steady-state response or frequency response. Its magnitude corresponds to the amplitude ratio between the input and output signals, and the angle corresponds to the phase difference between the signals. In polar form, we have:</p>
+<p><span id="eq-7.11"></span><span class="math display">\[\begin{equation}\tag{7.11}
+H(\omega) = |H(\omega)|e^{i&lt;H(\omega)}
+\end{equation}\]</span></p>
+<p>For our example above:</p>
+<p><span class="math display">\[\begin{equation*}
+H(\omega) = \frac{1}{-(m+a)\omega^{2} + C\omega i + K}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+|H(\omega)| = \frac{1}{\sqrt{(K - (m+a)\omega^{2})^{2} + (C\omega)^{2}}}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\angle H(\omega) = \tan^{-1} \left( \frac{C\omega}{(m+a)(\omega_{0}^{2} - \omega^{2})} \right)
+\end{equation*}\]</span></p>
+<p>Remebering that <span class="math inline">\(K = (m+a)\omega_0^2.\)</span></p>
+<p>The system’s response to a sinusoidal input will be the product</p>
+<p><span id="eq-7.12"></span><span class="math display">\[\begin{equation}\tag{7.12}
+z(\omega) = H(\omega)F_\zeta(\omega)
+\end{equation}\]</span></p>
+<p>This is a very convenient way to predict the behavior of a system subjected to a sinusoidal disturbance. It is sufficient to multiply the complex functions <span class="math inline">\(H(\omega)\)</span> e <span class="math inline">\(F\zeta(\omega)\)</span>, remembering that in their exponential representation of complex numbers, their magnitudes multiply and their angles add.</p>
+<p><span class="math display">\[\begin{equation*}
+z(\omega) = |H(\omega)||F_\zeta(\omega)|e^{i&lt;H(\omega) + F_\zeta(\omega)}
+\end{equation*}\]</span></p>
+<p>Thus, if the disturbance from the example above is:</p>
+<p><span class="math display">\[\begin{equation*}
+F_\zeta (t) = \zeta_a\cos(\omega t)
+\end{equation*}\]</span></p>
+<p>Then the system’s response will be:</p>
+<p><span class="math display">\[\begin{equation*}
+z(t) = \zeta_a|H(\omega)|cos(\omega t + &lt;H(\omega))
+\end{equation*}\]</span></p>
+<p>Note that this is the same response obtained in Chapter 1 for the mass-spring system problem, this time through the Laplace transform. By examining the equation rewritten below, three regions can be highlighted: low frequency, natural frequency, and high frequency.</p>
+<p><span class="math display">\[\begin{equation*}
+|H(\omega)| = \frac{1}{\sqrt{(K - (m+a)\omega^2)^2 + (C \omega)^2}}
+\end{equation*}\]</span></p>
+<p>At low frequency, <span class="math inline">\(\omega^2 &lt;&lt;\frac{K}{m+a}\)</span> the vertical motion is dominated by the spring restoring term <span class="math inline">\(K\)</span>.</p>
+<p>At the natural frequency of the structure, <span class="math inline">\(\omega^2 \approx \frac{K}{m+a}\)</span> the motion is dominated by the damping term <span class="math inline">\(C\)</span>.</p>
+<p>At high frequency, <span class="math inline">\(\omega^2 &gt;&gt;\frac{K}{m+a}\)</span> the mass terms <span class="math inline">\((m + a)\)</span> prevail.</p>
+<p>For defined values of <span class="math inline">\(m\)</span>, <span class="math inline">\(a\)</span>, <span class="math inline">\(C\)</span>, and <span class="math inline">\(K\)</span>, the graph of <span class="math inline">\(\left|H(\omega)\right| = \frac{Z_a}{\zeta_a}\)</span> versus <span class="math inline">\(\omega\)</span> is shown in <a href="#fig59">Figure 59</a>.</p>
+<figure id="fig59" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_59_Amplitude_Ratio_versus_Frequency.png" style="width:60.0%" />
+<figcaption>Figure 59: Amplitude Ratio versus Frequency</figcaption>
+</figure>
+<p>Continuing with the example above, if, in addition to the vertical position <span class="math inline">\(z(t)\)</span> of the structure, we want to determine the wave energy, we must first recall that, at a given instant of time <span class="math inline">\(\rho g\zeta (t)\)</span>, it corresponds to the pressure of the water column and, consequently, its energy per unit area is:</p>
+<p><span class="math display">\[\begin{equation*}
+\text{Energy}(t) = \frac{\rho g \zeta(t)^{2}}{2}
+\end{equation*}\]</span></p>
+<p>Thus, the average energy over the interval <span class="math inline">\(T\)</span> is related to the expected value of <span class="math inline">\(\zeta(t)^{2}\)</span> as shown below:</p>
+<p><span class="math display">\[\begin{equation*}
+\overline{\text{Energy}} = \frac{\rho g}{2} E[\zeta(t)^{2}]
+\end{equation*}\]</span></p>
+<p>Recalling the definition of the expected value of a variable over the time interval <span class="math inline">\(T\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+E[\zeta(t)^{2}] = \int_{0}^{T} \frac{\zeta(t)^{2}}{T} \, dt
+\end{equation*}\]</span></p>
+<p>Then we have:</p>
+<p><span class="math display">\[\begin{equation*}
+\overline{Energy} = \frac{\rho g}{2} \int_{0}^{T} \frac{\zeta(t)^{2}}{T} \, dt
+\end{equation*}\]</span></p>
+<p>Substituting <span class="math inline">\(\zeta(t) = \zeta_{a} \cos(\omega t)\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+\overline{\text{Energy}} = \frac{\rho g}{2} \int_{0}^{T} \frac{[\zeta_{a} \cos(\omega t)]^2}{T} \, dt
+\end{equation*}\]</span></p>
+<p>Solving the integral:</p>
+<p><span class="math display">\[\begin{equation*}
+\overline{\text{Energy}} = \frac{1}{2} \rho g \zeta_{a}^{2}
+\end{equation*}\]</span></p>
+<p>It is important to note that the average energy is proportional to the integral of the square of the signal amplitude.</p>
+<p><strong>7.7.4 Wave Energy Spectral Density</strong></p>
+<p>In the example above, we observed the response of a structure to a sinusoidal disturbance. If, instead of a single sinusoid, the disturbance is a combination of sinusoids, then, by the principle of linearity, the structure’s response will be a combination of the individual responses.</p>
+<p>Since ocean waves are periodic, they can be approximated by a combination of sinusoids using Fourier series:</p>
+<p><span id="eq-7.13"></span><span class="math display">\[\begin{equation}\tag{7.13}
+\zeta (t) = \sum_{n=1}^{T} \left( a_{n} \cos(n\omega t) + b_{n} \sin(n\omega t) \right)
+\end{equation}\]</span></p>
+<p>If we now consider an infinite number of values of <span class="math inline">\(n\)</span>, the equation becomes continuous and can be rewritten in a more general form as:</p>
+<p><span class="math display">\[\begin{equation*}
+\zeta (t) = \frac{1}{\pi} \int_{-\infty}^{\infty} \left[ a(\omega) \cos(\omega t) + b(\omega) \sin(\omega t) \right] d\omega
+\end{equation*}\]</span></p>
+<p>where:</p>
+<p><span class="math display">\[\begin{equation*}
+a(\omega) = \frac{1}{\pi} \int_{-\infty}^{\infty} \zeta (t) \cos(\omega t) \, dt
+\quad , \quad
+b(\omega) = \frac{1}{\pi} \int_{-\infty}^{\infty} \zeta (t) \sin(\omega t) \, dt
+\end{equation*}\]</span></p>
+<p>The Fourier transform can be rewritten in exponential form if we consider Euler’s formula <span class="math inline">\(e^{i\theta} = \cos \theta + i \sin \theta\)</span>. In this case, the function <span class="math inline">\(\zeta(t)\)</span> is represented by the integral:</p>
+<p><span id="eq-7.14"></span><span class="math display">\[\begin{equation}\tag{7.14}
+\zeta (t) = \int_{-\infty}^{\infty} \zeta (\omega) e^{i\omega t} \, d\omega
+\end{equation}\]</span></p>
+<p>The Fourier transform becomes:</p>
+<p><span id="eq-7.15"></span><span class="math display">\[\begin{equation}\tag{7.15}
+\zeta (\omega) = \int_{-\infty}^{\infty} \zeta (t) e^{-i\omega t} \, dt
+\end{equation}\]</span></p>
+<p>The representation of <span class="math inline">\(\zeta(t)\)</span> above is deterministic, but sea waves have a random nature. In such cases, statistical properties must be incorporated into the models. Sea states exhibit statistical properties (over short periods) that can be determined from field data. One such property is autocorrelation, defined as the expected value of the product of the signal with itself shifted by <span class="math inline">\(\tau\)</span> units of time:</p>
+<p><span id="eq-7.16"></span><span class="math display">\[\begin{equation}\tag{7.16}
+R_{\zeta} (\tau) = E \left[ \zeta(t) \zeta(t + \tau) \right]
+\end{equation}\]</span></p>
+<p>The rationale behind this approach is that autocorrelation contains information about the frequencies present in the random signal. In this case, the Fourier transform of the autocorrelation of the sea wave surface provides the wave energy spectral density:</p>
+<p><span id="eq-7.17"></span><span class="math display">\[\begin{equation}\tag{7.17}
+S_{\zeta} (\omega) = \frac{1}{2\pi} \int_{-\infty}^{\infty} R_{\zeta} (\tau) e^{i\omega \tau} \, d\tau
+\end{equation}\]</span></p>
+<p>Its inverse is:</p>
+<p><span id="eq-7.18"></span><span class="math display">\[\begin{equation}\tag{7.18}
+R_{\zeta} (\tau) = \int_{-\infty}^{\infty} S_{\zeta} (\omega) e^{i\omega \tau} \, d\omega
+\end{equation}\]</span></p>
+<p>From the equation above, when <span class="math inline">\(\tau = 0\)</span>, we have:</p>
+<p><span class="math display">\[\begin{equation*}
+R_{\zeta} (\tau = 0) = \int_{-\infty}^{\infty} S_{\zeta} (\omega) \, d\omega = E \left[ \zeta^{2} \right]
+\end{equation*}\]</span></p>
+<p>Thus, the spectrum <span class="math inline">\(S_{\zeta}(\omega)\)</span> relates to the average energy per unit area of the waves through:</p>
+<p><span id="eq-7.19"></span><span class="math display">\[\begin{equation}\tag{7.19}
+\overline{\text{Energy}} = \frac{\rho g}{2} \int_{0}^{T} \frac{\zeta(t)^{2}}{T} \, dt = \frac{\rho g}{2} E \left[ \zeta(t)^{2} \right]
+\end{equation}\]</span></p>
+<p><span id="eq-7.20"></span><span class="math display">\[\begin{equation}\tag{7.20}
+\overline{\text{Energy}} = \frac{1}{2} \rho g \int_{-\infty}^{\infty} S(\omega) \, d\omega
+\end{equation}\]</span></p>
+<p><strong>Example</strong>. Demonstrate the equation above using the sinusoidal representation of the Fourier transform.</p>
+<p><strong>Solution</strong>. The total energy of a wave (per unit area) for infinite time values (including negative times) is:</p>
+<p><span class="math display">\[\begin{equation*}
+\text{Energy} = \frac{1}{2} \rho g \int_{-\infty}^{\infty} [\zeta(t)]^{2} \, dt
+\end{equation*}\]</span></p>
+<p>Substituting the expression for <span class="math inline">\(\zeta(t)\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+\text{Energy} = \frac{1}{2\pi} \rho g \int_{-\infty}^{\infty} \zeta(t) \left[ \int_{-\infty}^{\infty} a(\omega) \cos(\omega t) + b(\omega) \sin(\omega t) \, d\omega \right] dt
+\end{equation*}\]</span></p>
+<p>Which can be rewritten as:</p>
+<p><span class="math display">\[\begin{equation*}
+\text{Energy} = \frac{1}{2\pi} \rho g \int_{-\infty}^{\infty} \left[ a(\omega) \int_{-\infty}^{\infty} \zeta(t) \cos(\omega t) \, dt + b(\omega) \int_{-\infty}^{\infty} \zeta(t) \sin(\omega t) \, dt \right] d\omega
+\end{equation*}\]</span></p>
+<p>Or:</p>
+<p><span class="math display">\[\begin{equation*}
+\text{Energy} = \frac{1}{2\pi} \rho g \int_{-\infty}^{\infty} \left[ a(\omega)^{2} + b(\omega)^{2} \right] d\omega
+\end{equation*}\]</span></p>
+<p>Substituting <span class="math inline">\(A(\omega)^{2} = a(\omega)^{2} + b(\omega)^{2}\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+\text{Energy} = \frac{1}{2\pi} \rho g \int_{-\infty}^{\infty} A(\omega)^{2} \, d\omega
+\end{equation*}\]</span></p>
+<p>Comparing with the original equation, we have:</p>
+<p><span class="math display">\[\begin{equation*}
+\int_{-\infty}^{\infty} [\zeta(t)]^{2} \, dt = \frac{1}{\pi} \int_{-\infty}^{\infty} [A(\omega)]^{2} \, d\omega
+\end{equation*}\]</span></p>
+<p>The equation above is Parseval’s theorem, which demonstrated the equivalence relation below:</p>
+<p><span id="eq-7.21"></span><span class="math display">\[\begin{equation}\tag{7.21}
+\int_{-\infty}^{\infty} |x(t)|^{2} \, dt = \int_{-\infty}^{\infty} |X(\omega)|^{2} \, d\omega
+\end{equation}\]</span></p>
+<p>where:</p>
+<p><span class="math display">\[\begin{equation*}
+\overline{\zeta(t)^{2}} = \frac{1}{T} \int_{0}^{T} [\zeta(t)]^{2} \, dt = \frac{1}{\pi} \int_{-\infty}^{\infty} \frac{[A(\omega)]^{2}}{T} \, d\omega
+\end{equation*}\]</span></p>
+<p>The average energy per unit area is:</p>
+<p><span class="math display">\[\begin{equation*}
+\overline{\text{Energy}} = \frac{1}{2\pi} \rho g \int_{-\infty}^{\infty} \frac{A(\omega)^{2}}{T} \, d\omega
+\end{equation*}\]</span></p>
+<p>Recalling that:</p>
+<p><span class="math display">\[\begin{equation*}
+S_{\zeta}(\omega) = \frac{A(\omega)^{2}}{\pi T}
+\end{equation*}\]</span></p>
+<p>It follows that the average wave energy is obtained from its spectrum as shown below:</p>
+<p><span id="eq-7.22"></span><span class="math display">\[\begin{equation}\tag{7.22}
+\overline{\text{Energy}} = \frac{1}{2} \rho g \int_{-\infty}^{\infty} S(\omega) \, d\omega
+\end{equation}\]</span></p>
+<p>Alternatively, the spectrum can be one-sided. In this case, the integration starts from zero, and the equation must be multiplied by 2:</p>
+<p><span class="math display">\[\begin{equation*}
+\overline{\text{Energy}} = \rho g \int_{0}^{\infty} S(\omega) \, d\omega
+\end{equation*}\]</span></p>
+<p>Now we need to understand how this wave energy affects an ocean structure. For this, we will adopt an alternative form of the differential equation (convolution equation) rewritten below:</p>
+<p><span class="math display">\[\begin{equation*}
+(m + a) \frac{d^{2}z}{dt^{2}} + C \frac{dz}{dt} + Kz = \zeta(t)
+\end{equation*}\]</span></p>
+<p>This is the convolution equation.</p>
+<p><span id="eq-7.23"></span><span class="math display">\[\begin{equation}\tag{7.23}
+z(t) = \int_{0}^{\infty} h(t - \tau) \zeta(\tau) \, d\tau
+\end{equation}\]</span></p>
+<p>where <span class="math inline">\(h(t)\)</span> is the impulse response of the ocean structure, and <span class="math inline">\(\tau\)</span> is an integration variable. We will derive an expression for the autocorrelation of <span class="math inline">\(z(t)\)</span> based on the equation above.</p>
+<p>In the convolution equation, we must differentiate the variable <span class="math inline">\(\tau\)</span> from the <span class="math inline">\(\tau\)</span> in the autocorrelation equation. For this reason, before proceeding with the demonstration, we will perform a variable change to avoid confusion. Let <span class="math inline">\(\theta = (t - \tau)\)</span>. The convolution equation is rewritten as:</p>
+<p><span id="eq-7.24"></span><span class="math display">\[\begin{equation}\tag{7.24}
+z(t) = \int_{-\infty}^{\infty} h(\theta) \zeta(t - \theta) \, d\theta
+\end{equation}\]</span></p>
+<p>This change of variable allows the lower integration limit to be altered without affecting the derivation since <span class="math inline">\(h(\theta) = 0\)</span> for <span class="math inline">\(\theta &lt; 0\)</span>. Since we need two expressions for <span class="math inline">\(z(t)\)</span>, we adopt <span class="math inline">\(\theta_{1}\)</span> and <span class="math inline">\(\theta_{2}\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+z(t) = \int_{-\infty}^{\infty} h(\theta_{1}) \zeta(t - \theta_{1}) \, d\theta_{1}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+z(t - \tau) = \int_{-\infty}^{\infty} h(\theta_{2}) \zeta(t - \theta_{2} + \tau) \, d\theta_{2}
+\end{equation*}\]</span></p>
+<p>Substituting into the autocorrelation equation of <span class="math inline">\(z(t)\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+R_{z} = E[z(t)z(t+\tau)] = E \left[ \int_{-\infty}^{\infty} h(\theta_{1}) \zeta(t - \theta_{1}) \, d\theta_{1} \int_{-\infty}^{\infty} h(\theta_{2}) \zeta(t + \tau - \theta_{2}) \, d\theta_{2} \right]
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+R_{z} = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} h(\theta_{1}) h(\theta_{2}) E[\zeta(t - \theta_{1}) \zeta(t + \tau - \theta_{2})] \, d\theta_{1} d\theta_{2}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+R_{z} = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} h(\theta_{1}) h(\theta_{2}) R_{\zeta}(\tau - \theta_{2} + \theta_{1}) \, d\theta_{1} d\theta_{2}
+\end{equation*}\]</span></p>
+<p>Applying the Fourier transform:</p>
+<p><span class="math display">\[\begin{equation*}
+\frac{1}{2\pi} \int_{-\infty}^{\infty} R_{z} e^{i\omega \tau} \, d\tau = \frac{1}{2\pi} \int_{-\infty}^{\infty} \left[ \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} h(\theta_{1}) h(\theta_{2}) R_{\zeta}(\tau - \theta_{2} + \theta_{1}) \, d\theta_{1} d\theta_{2} \right] e^{i\omega \tau} \, d\tau
+\end{equation*}\]</span></p>
+<p>This can be rewritten as:</p>
+<p><span class="math display">\[\begin{equation*}
+\frac{1}{2\pi} \int_{-\infty}^{\infty} R_{z} e^{i\omega \tau} \, d\tau = \int_{-\infty}^{\infty} h(\theta_{1}) \, d\theta_{1} \int_{-\infty}^{\infty} h(\theta_{2}) \, d\theta_{2} \int_{-\infty}^{\infty} e^{i\omega \tau} R_{\zeta}(\tau - \theta_{2} + \theta_{1}) \, d\tau
+\end{equation*}\]</span></p>
+<p>The last integral can be rewritten as:</p>
+<p><span class="math display">\[\begin{equation*}
+\int_{-\infty}^{\infty} e^{i\omega \tau} R_{\zeta}(\tau - \theta_{2} + \theta_{1}) \, d\tau = e^{i\omega (\theta_{1} - \theta_{2})} \int_{-\infty}^{\infty} e^{-i\omega(\tau - \theta_{2} + \theta_{1})} R_{\zeta}(\tau - \theta_{2} + \theta_{1}) \, d(\tau - \theta_{2} + \theta_{1})
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\int_{-\infty}^{\infty} e^{i\omega \tau} R_{\zeta}(\tau - \theta_{2} + \theta_{1}) \, d\tau = e^{i\omega(-\theta_{2} + \theta_{1})} 2\pi S_{\zeta}(\omega)
+\end{equation*}\]</span></p>
+<p>Substituting into the equation above:</p>
+<p><span class="math display">\[\begin{equation*}
+\frac{1}{2\pi} \int_{-\infty}^{\infty} R_{z} e^{i\omega \tau} \, d\tau = \int_{-\infty}^{\infty} h(\theta_{1}) e^{i\omega \theta_{1}} \, d\theta_{1} \int_{-\infty}^{\infty} h(\theta_{2}) e^{-i\omega \theta_{2}} \, d\theta_{2} S_{\zeta}
+\end{equation*}\]</span></p>
+<p>Recognizing that:</p>
+<p><span class="math display">\[\begin{equation*}
+S_{z}(\omega) = \frac{1}{2\pi} \int_{-\infty}^{\infty} R_{z} e^{i\omega \tau} \, d\tau
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+H(\omega) = \int_{-\infty}^{\infty} h(\theta_{1}) e^{i\omega \theta_{1}} \, d\theta_{1}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+H^{*}(\omega) = \int_{-\infty}^{\infty} h(\theta_{2}) e^{-i\omega \theta_{2}} \, d\theta_{2}
+\end{equation*}\]</span></p>
+<p>We conclude:</p>
+<p><span id="eq-7.25"></span><span class="math display">\[\begin{equation}\tag{7.25}
+S_{z}(\omega) = H(\omega) H^{*}(\omega) S_{\zeta}(\omega)
+\end{equation}\]</span></p>
+<p>In the definitions of H(<span class="math inline">\(\omega\)</span>) and H*(<span class="math inline">\(\omega\)</span>) above, we notice the absence of the factor <span class="math inline">\(\frac{1}{2\pi}\)</span>. By definition of the Fourier transform, this factor is optional, as long as consistency is maintained regarding its use in the inverse calculation.</p>
+<p>Since the product of a complex number by its conjugate is the square of its magnitude, we obtain the relationship between the spectral density of the disturbance and the spectral density of the response according to the following expression:</p>
+<p><span id="eq-7.26"></span><span class="math display">\[\begin{equation}\tag{7.26}
+S_{z}(\omega) = |H(\omega)|^{2} S_{\zeta}(\omega)
+\end{equation}\]</span></p>
+<p>In naval engineering terminology, the transfer function <span class="math inline">\(H(\omega)\)</span> is called <span class="math inline">\(RAO(\omega)\)</span> (Response Amplitude Operator).</p>
+<p><span id="eq-7.27"></span><span class="math display">\[\begin{equation}\tag{7.27}
+S_{z}(\omega) = |RAO(\omega)|^{2} S_{\zeta}(\omega)
+\end{equation}\]</span></p>
+<p>Recalling that, in this case, <span class="math inline">\(S_{z}(\omega)\)</span> is the heave spectrum and <span class="math inline">\(S_{\zeta}(\omega)\)</span> is the sea spectrum. In <a href="#fig60">Figure 60</a>, we see a representation of the response spectrum obtained based on <a href="#eq-7.27">Equation 7.27</a>.</p>
+<figure id="fig60" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_60_Response_Spectrum.jpg" style="width:100.0%" />
+<figcaption>Figure 60: Response Spectrum</figcaption>
+</figure>
+<p><strong>Example.</strong> Using the linear sinusoidal wave model, determine the relationship between the spectra of wave height <span class="math inline">\(\zeta(t)\)</span> and pressure <span class="math inline">\(p\)</span>.</p>
+<p><strong>Solution.</strong> Starting from the pressure equation:</p>
+<p><span class="math display">\[\begin{equation*}
+p = \rho \frac{Hg}{2} \frac{\cosh k(h+z)}{\cosh kh} \cos(kx - \omega t)
+\end{equation*}\]</span></p>
+<p>We can rewrite it as:</p>
+<p><span class="math display">\[\begin{equation*}
+p = \rho g \frac{\cosh k(h+z)}{\cosh kh} \zeta(t)
+\end{equation*}\]</span></p>
+<p>For a defined period <span class="math inline">\(T\)</span>, the autocorrelation function of the sea wave profile is:</p>
+<p><span class="math display">\[\begin{equation*}
+R_{\zeta}(\tau) = \frac{1}{T - \tau} \int_{0}^{T - \tau} \zeta(t) \zeta(t + \tau) \, dt
+\end{equation*}\]</span></p>
+<p>The same relationship applies to pressure. Multiplying the pressure equation by the same expression shifted by time <span class="math inline">\(\tau\)</span>, we get:</p>
+<p><span class="math display">\[\begin{equation*}
+p(t) p(t + \tau) = \left[ \rho g \frac{\cosh k(h+z)}{\cosh kh} \right]^{2} \zeta(t) \zeta(t + \tau)
+\end{equation*}\]</span></p>
+<p>Integrating:</p>
+<p><span class="math display">\[\begin{equation*}
+\int p(t) p(t + \tau) \, dt = \int \left[ \rho g \frac{\cosh k(h+z)}{\cosh kh} \right]^{2} \zeta(t) \zeta(t + \tau) \, dt
+\end{equation*}\]</span></p>
+<p>leads us to the autocorrelation functions:</p>
+<p><span class="math display">\[\begin{equation*}
+R_{p}(\tau) = \left[ \rho g \frac{\cosh k(h+z)}{\cosh kh} \right]^{2} R_{\zeta}(\tau)
+\end{equation*}\]</span></p>
+<p>Spectral densities are obtained by applying the Fourier transform to the equation above:</p>
+<p><span class="math display">\[\begin{equation*}
+S_{p}(\omega) = \left[ \rho g \frac{\cosh k(h+z)}{\cosh kh} \right]^{2} S_{\zeta}(\omega)
+\end{equation*}\]</span></p>
+<p>An alternative and numerically efficient method for obtaining the energy density spectrum is through the Fast Fourier Transform (FFT). This approach avoids the intermediate step of calculating the autocorrelation function by applying the FFT directly to the wave representation. The FFT transforms the signal from the time domain to the frequency domain. The spectral density is obtained by squaring the result as shown below:</p>
+<p><span class="math display">\[\begin{equation*}
+S_{\zeta}(\omega) = \frac{1}{T_{S}} \sum_{n=1}^{N} \left[ \zeta(n\Delta t) e^{i2\pi f(n\Delta t)} \Delta t \right]^{2}
+\end{equation*}\]</span></p>
+<p><strong>7.7.5 Stochastic Analysis of Sea Waves</strong></p>
+<p>Stochastic processes can be classified as stationary (in a broad sense) if their statistical properties—such as mean, variance, skewness, and kurtosis—are time-independent. This implies that these properties remain constant throughout the process duration.</p>
+<p>Sea waves are characterized as stochastic processes. A stochastic process is defined by its realizations. These realizations, such as the one shown in <a href="#fig61">Figure 61</a>, can be transformed into a time series <span class="math inline">\(x(t)\)</span> with discrete values <span class="math inline">\(x(t_1), x(t_2), x(t_3), \ldots\)</span>, at constant intervals <span class="math inline">\(\Delta t\)</span>, where <span class="math inline">\(t_{i+1} = t_{i} + \Delta t\)</span>.</p>
+<figure id="fig61" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_61_Time_Series.png" style="width:60.0%" />
+<figcaption>Figure 61: Time Series</figcaption>
+</figure>
+<p>A stationary stochastic process is defined as ergodic if a single, infinite realization fully represents the process’s characteristics. Every ergodic process is also stationary. We can assume that the elevation of the sea surface at a given ocean location is an ergodic Gaussian stationary process with zero mean. This means that the distribution of the sea surface elevation <span class="math inline">\(\zeta(t)\)</span> follows a normal distribution with zero mean, and a single infinite realization is sufficient to define its statistical characteristics.</p>
+<p>The process is considered invariant in its properties, meaning its statistical properties do not change over time. In practice, variations occur for periods longer than a few hours. To address this, the solution adopted was to divide the process into 3-hour periods, during which the behavior can be approximated by a stationary process. These periods are called **sea states** (<a href="#fig62">Figure 62</a>).</p>
+<p>For characterization, measurements of sea surface elevation and wave direction are taken using oceanographic buoys or other methods. The measurements usually last between 20 and 30 minutes every three hours. The sampling rate is preferably 2 Hz, but if this is not feasible, a rate of 1 Hz is used.</p>
+<figure id="fig62" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_62_Sea_State_Measurement.png" style="width:70.0%" />
+<figcaption>Figure 62: Sea State Measurement</figcaption>
+</figure>
+<p>For statistical analysis, some definitions are established. Over a total process time <span class="math inline">\(T\)</span>, the wave heights <span class="math inline">\(h_{i}\)</span> are defined as the distances between the crest and the trough, as shown in the figure below. The periods between crests are <span class="math inline">\(T_{C_{i}}\)</span>. The period <span class="math inline">\(T_{z_{i}}\)</span> is defined as the period between upward zero crossings (global maxima).</p>
+<p>The figure 63 presents the maxima points and their corresponding periods.</p>
+<figure id="fig63" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_63_Wave_Periods_and_Heights.jpg" style="width:70.0%" />
+<figcaption>Figure 63: Wave Periods and Heights</figcaption>
+</figure>
+<p>Among the various statistical parameters used to quantify sea states, the significant wave height (<span class="math inline">\(H_{s}\)</span>) and the characteristic period are the most important. The significant wave height <span class="math inline">\(H_{s}\)</span> is typically defined as the average of the highest one-third of wave heights:</p>
+<p><span id="eq-7.28"></span><span class="math display">\[\begin{equation}\tag{7.28}
+H_{s} = h_{1/3} = \frac{3}{N} \sum_{i=1}^{N/3} h_{i}
+\end{equation}\]</span></p>
+<p>Where <span class="math inline">\(N\)</span> is the total number of individual wave heights <span class="math inline">\(h_{i}\)</span> ranked from highest to lowest. In the series shown in the figure above, we have <span class="math inline">\(H_{s} = \text{mean}(h_{2}, h_{3}, h_{4})\)</span>.</p>
+<p>The characteristic wave period can be defined in two ways. First, as the mean period between maxima (<span class="math inline">\(T_{m}\)</span>):</p>
+<p><span id="eq-7.29"></span><span class="math display">\[\begin{equation}\tag{7.29}
+T_{m} \approx \frac{T}{N_{\max}}
+\end{equation}\]</span></p>
+<p>where <span class="math inline">\(N_{\max}\)</span> is the number of global maxima within the period <span class="math inline">\(T\)</span>. It can also be defined as the mean period between upward zero crossings (<span class="math inline">\(T_{z}\)</span>) as shown below:</p>
+<p><span id="eq-7.30"></span><span class="math display">\[\begin{equation}\tag{7.30}
+T_{z} \approx \frac{T}{N_{\text{glb}}}
+\end{equation}\]</span></p>
+<p>where <span class="math inline">\(N_{\text{glb}}\)</span> is the number of zero-crossings in <span class="math inline">\(T\)</span>.</p>
+<p>Several theoretical formulations for sea spectra have been developed over the years, such as Pierson-Moskowitz, JONSWAP, Ochi, and Torsethaugen. In general, these spectra are functions of significant wave height and mean period. Despite the wide availability of modern metocean data collected from buoys designed for this purpose, these theoretical formulations are still widely used and adjusted to measured data after proper statistical processing.</p>
+<p>The Pierson-Moskowitz spectrum (1984) has been widely used in the design of offshore structures. It is defined as:</p>
+<p><span id="eq-7.31"></span><span class="math display">\[\begin{equation}\tag{7.31}
+S_{\zeta}(\omega) = H_{s}^{2} \frac{T_{z}}{8\pi} \left( \frac{\omega T_{z}}{2\pi} \right)^{-5} \exp \left( \frac{-1}{\pi} \left( \frac{\omega T_{z}}{2\pi} \right)^{-4} \right)
+\end{equation}\]</span></p>
+<p>The peak period <span class="math inline">\(T_{p}\)</span>, corresponding to the peak frequency <span class="math inline">\(\omega_{p} = \frac{2\pi}{T_{p}}\)</span>, can be obtained by:</p>
+<p><span class="math display">\[\begin{equation*}
+T_{p} = \left( \frac{5\pi}{4} \right)^{-1/4} T_{z} \approx 1,408 \, T_{z}
+\end{equation*}\]</span></p>
+<p>Alternatively, the Pierson-Moskowitz spectrum can also be defined as a function of <span class="math inline">\(H_{s}\)</span> and <span class="math inline">\(T_{p}\)</span> using the formula:</p>
+<p><span id="eq-7.32"></span><span class="math display">\[\begin{equation}\tag{7.32}
+S_{\zeta}(\omega) = H_{s}^{2} \frac{5T_{p}}{16\omega_{p}} \left( \frac{\omega_{p}}{\omega} \right)^{5} \exp \left( \frac{-5}{4} \left( \frac{\omega_{p}}{\omega} \right)^{4} \right)
+\end{equation}\]</span></p>
+<p>The JONSWAP spectrum (Joint North Sea Wave Project) is based on parameters <span class="math inline">\(H_{s}, \alpha, \gamma,\)</span> and <span class="math inline">\(\omega_{p}\)</span>:</p>
+<p><span id="eq-7.33"></span><span class="math display">\[\begin{equation}\tag{7.33}
+S_{\zeta}(\omega) = H_{s}^{2} \frac{5T_{p}}{32\pi} \left( 1 - 0,287 \ln \gamma \right) \left( \frac{\omega_{p}}{\omega} \right)^{5} \exp \left( \frac{-5}{4} \left( \frac{\omega_{p}}{\omega} \right)^{4} \right) \gamma^{\alpha}
+\end{equation}\]</span></p>
+<p>Where:</p>
+<p><span class="math display">\[\begin{equation*}
+a = \exp \left[ -\frac{\left(\frac{\omega}{\omega_{p}} - 1\right)^{2}}{2\sigma^{2}} \right]
+\end{equation*}\]</span></p>
+<p>Where <span class="math inline">\(\gamma\)</span> is the peak shape parameter. For the parameter <span class="math inline">\(\sigma\)</span>, related to the spectral peak width, the following values are typically adopted: <span class="math inline">\(\sigma = 0,08\)</span> or <span class="math inline">\(\sigma = 0,07\)</span> for <span class="math inline">\(\omega \le \omega_{p}\)</span> - <span class="math inline">\(\sigma = 0,09\)</span> for <span class="math inline">\(\omega &gt; \omega_{p}\)</span>.</p>
+<p>The Pierson-Moskowitz spectrum is a special case of the JONSWAP spectrum with <span class="math inline">\(\gamma = 1\)</span>. The equation below provides an approximate relationship between <span class="math inline">\(T_{z}\)</span> and <span class="math inline">\(T_{p}\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+T_{p} = (1,17 + 0,327 \exp[-0,315]) \, T_{z}
+\end{equation*}\]</span></p>
+<p>The following <a href="#fig64">Figure 64</a> shows (a) the Pierson-Moskowitz spectrum for <span class="math inline">\(T_{z} = 8\)</span> and different values of <span class="math inline">\(H_{s}\)</span> and in the <a href="#fig64">Figure 64</a>(b) the JONSWAP spectrum with constant <span class="math inline">\(H_{s}\)</span> and <span class="math inline">\(T_{p}\)</span>, varying the peak shape parameter <span class="math inline">\(\gamma\)</span>.</p>
+<p>—</p>
+<figure id="fig64" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_64_Spectra_a_Pierson_Moskowitz_b_JONSWAP.png" style="width:80.0%" />
+<figcaption>Figure 64: Spectra: (a) Pierson-Moskowitz, (b) JONSWAP</figcaption>
+</figure>
+<p>Various statistical parameters can be obtained from spectral moments, defined as:</p>
+<p><span id="eq-7.34"></span><span class="math display">\[\begin{equation}\tag{7.34}
+m_{r} = E[X^{r}] = \int_{0}^{\infty} \omega^{r} S_{X}(\omega) \, d\omega
+\end{equation}\]</span></p>
+<p>The variance of the stochastic process is the zero-order moment:</p>
+<p><span class="math display">\[\begin{equation*}
+m_{0} = \sigma^{2}[X(t)] = \int_{-\infty}^{\infty} S_{X}(\omega) \, d\omega
+\end{equation*}\]</span></p>
+<p>A narrow-band process has its spectral density concentrated in a narrow frequency range, while a broad-band process spreads over a wider range of frequencies.</p>
+<p>The bandwidth parameter <span class="math inline">\(\varepsilon\)</span> is determined from the spectral density as:</p>
+<p><span class="math display">\[\begin{equation*}
+\varepsilon = \sqrt{1 - \frac{m_{2}^{2}}{m_{0} m_{4}}}
+\end{equation*}\]</span></p>
+<p>where <span class="math inline">\(0 &lt; \varepsilon &lt; 1\)</span>.</p>
+<p>The significant wave height <span class="math inline">\(H_{S}\)</span> and the peak period <span class="math inline">\(\omega_{p}\)</span> are obtained by:</p>
+<p><span class="math display">\[\begin{equation*}
+H_{S} = 4 \sqrt{m_{0}}, \quad \quad \omega_{p} = \frac{m_{1}}{m_{0}}
+\end{equation*}\]</span></p>
+<p>The mean period between maxima (<span class="math inline">\(T_{m}\)</span>) and the mean period between upward zero crossings (<span class="math inline">\(T_{z}\)</span>) are defined as:</p>
+<p><span class="math display">\[\begin{equation*}
+T_{m} = 2\pi \sqrt{\frac{m_{2}}{m_{4}}}, \quad \quad T_{z} = 2\pi \sqrt{\frac{m_{0}}{m_{4}}}
+\end{equation*}\]</span></p>
+<p>Thus, <span class="math inline">\(\varepsilon\)</span> can be obtained from <span class="math inline">\(T_{m}\)</span> and <span class="math inline">\(T_{z}\)</span> using:</p>
+<p><span id="eq-7.35"></span><span class="math display">\[\begin{equation}\tag{7.35}
+\varepsilon \approx \sqrt{1 - \frac{T_{m}^{2}}{T_{z}^{2}}}
+\end{equation}\]</span></p>
+<p><strong>Example.</strong> Determine the motion spectrum of a barge in surge, where it is considered a block with a length of 250 ft, width of 20 ft, and draft of 10 ft in water with a depth of 200 ft. The mass-spring system in surge has a natural period of 10 seconds. Assume a linear damping factor of 10%, <span class="math inline">\(C_{m} = 1\)</span>. Use the Pierson-Moskowitz (P-M) spectrum with <span class="math inline">\(H_{s} = 53,7 \, \text{ft}\)</span> for the energy spectral density.</p>
+<p><strong>Solution.</strong> The equation of motion for the barge in heave is the second-order differential equation presented earlier:</p>
+<p><span class="math display">\[\begin{equation*}
+m\frac{d^{2}z}{dt^{2}} + C\frac{dz}{dt} + Kz = \zeta_{a} \cos(\omega t + \theta)
+\end{equation*}\]</span></p>
+<p>The steady-state response is:</p>
+<p><span class="math display">\[\begin{equation*}
+z(t) = c \cos(\omega t + \theta)
+\end{equation*}\]</span></p>
+<p>Where:</p>
+<p><span class="math display">\[\begin{equation*}
+c = \frac{\zeta_{a}}{\sqrt{m^{2}(\omega_{0}^{2} - \omega^{2})^{2} + \omega^{2}C^{2}}}
+\quad \text{and} \quad
+\tan \theta = \frac{\omega C}{m(\omega_{0}^{2} - \omega^{2})}
+\end{equation*}\]</span></p>
+<p>Thus, the response is given by:</p>
+<p><span id="eq-7.36"></span><span class="math display">\[\begin{equation}\tag{7.36}
+z(t) = \frac{\zeta_{a}}{\sqrt{m^{2}(\omega_{0}^{2} - \omega^{2})^{2} + \omega^{2}C^{2}}}
+\cos(\omega t + \theta)
+\end{equation}\]</span></p>
+<p>The inertia force <span class="math inline">\(F\)</span> on the barge due to small-amplitude incident waves is:</p>
+<p><span class="math display">\[\begin{equation*}
+F = m \bar{\dot{u}}
+\end{equation*}\]</span></p>
+<p>Where <span class="math inline">\(\bar{\dot{u}}\)</span> is the mean vertical acceleration:</p>
+<p><span class="math display">\[\begin{equation*}
+\bar{\dot{u}} = \frac{H g}{2D} \frac{\sinh(kd) - \sinh(ks)}{\cosh(kd)} \frac{\sin(kl)}{kl}
+\end{equation*}\]</span></p>
+<p>Where: <span class="math inline">\(s = d - D\)</span> and <span class="math inline">\(l =\)</span> the barge length. The RAO is:</p>
+<p><span class="math display">\[\begin{equation*}
+RAO = \frac{\bar{\dot{u}} / (H/2)}{\sqrt{m^{2}(\omega_{0}^{2} - \omega^{2})^{2} + \omega^{2}C^{2}}}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+S_{z}(\omega) = RAO^{2} S_{\zeta}(\omega)
+\end{equation*}\]</span></p>
+<p><strong>7.7.6 Extreme Conditions Analysis</strong></p>
+<p>This section is based on material kindly provided by engineer Paulo Mauricio Videiro.</p>
+<p>In engineering practice, it is common to design systems for extreme conditions. Such conditions can be estimated from metocean data (or from spectra adjusted to these data) if proper statistical analysis is performed.</p>
+<p>The spectra discussed so far represent a specific sea state, typically lasting a few hours, and are therefore short-term events. For example, if we want to estimate the most probable extreme bending tension in a Steel Catenary Riser (SCR) during a Pierson-Moskowitz sea state, we are conducting a short-term analysis.</p>
+<p>However, to estimate this tension over 1 year, we must understand how the spectrum parameters <span class="math inline">\(H_{s}\)</span> and <span class="math inline">\(T_{p}\)</span> vary throughout the year. Events related to sea-state variations over time are referred to as long-term events, and we need statistical analysis to determine extreme values over these longer periods.</p>
+<p>Some time series, such as sea surface elevation, behave as Gaussian processes, where values follow a Gaussian probability distribution (<a href="#fig65">Figure 65</a>).</p>
+<figure id="fig65" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_65_Maxima_of_a_Gaussian_Process.png" style="width:40.0%" />
+<figcaption>Figure 65: Maxima of a Gaussian Process</figcaption>
+</figure>
+<p>The figure above shows maxima from a broadband process time series. A narrow-band process has only one maximum between zero up-crossings. A broad-band process can have multiple maxima, as shown in the figure. The highest maximum between up-crossings is called the global maximum.</p>
+<figure id="fig66" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_66_Broadband_Process.png" style="width:50.0%" />
+<figcaption>Figure 66: Broadband Process</figcaption>
+</figure>
+<p>It is known that the maxima of a Gaussian process with zero mean follow the Rice distribution, defined as:</p>
+<p><span id="eq-7.37"></span><span class="math display">\[\begin{equation}\tag{7.37}
+f_{Xmax}(x_{max}) = \frac{\epsilon}{\sigma_x \sqrt{2\pi}}exp\bigg[-\frac{1}{2}\bigg(\frac{x_{max}}{\sigma_x \epsilon}\bigg)^2\bigg] + \frac{x_{max}}{\sigma_x^2} \sqrt{1-\epsilon^2} exp \bigg[-\frac{1}{2}\bigg(\frac{x_{max}}{\sigma_x}\bigg)^2\bigg] \Phi \Bigg[\frac{x_{max}}{\sigma_x \epsilon} \sqrt{1-\epsilon^2}\bigg]
+\end{equation}\]</span></p>
+<p>Note that we can always set a process to have zero mean by simply taking its mean value as a reference. The Gaussian and Rayleigh distributions are special cases of the Rice distribution. For fully broadband processes, i.e., with <span class="math inline">\(\varepsilon = 1\)</span>, the distribution is Gaussian. Conversely, for fully narrowband processes (<span class="math inline">\(\varepsilon = 0\)</span>), Longuet-Higgins (1952) demonstrated that the maxima follow the Rayleigh distribution. Processes of interest in the analysis of offshore structures typically have bandwidth parameters within the range: <span class="math inline">\(0,7 &gt; \varepsilon &gt; 0,4.\)</span> In some practical design cases, the Rayleigh distribution is adopted for simplicity, as it yields slightly conservative results. In <a href="#fig67">Figure 67</a>, we observe the Rice distribution for different bandwidth values.</p>
+<figure id="fig67" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_67_Rice_Distribution_for_Different_Bandwidth_Values.png" style="width:60.0%" />
+<figcaption>Figure 67: Rice Distribution for Different Bandwidth Values</figcaption>
+</figure>
+<p>The largest maximum within a given time period is called the extreme value. For example, consider the heave motion of a buoy during a 3-hour storm. The heave motion with the greatest statistical amplitude during this period is the 3-hour extreme value. Formally, the extreme value is defined as the largest value among <span class="math inline">\(m\)</span> independent maxima:</p>
+<p><span class="math display">\[\begin{equation*}
+X_{\text{ext}} = \max \left[ X_{\max}^{1}, X_{\max}^{2}, \dots, X_{\max}^{m} \right]
+\end{equation*}\]</span></p>
+<p>Its distribution is defined as:</p>
+<p><span class="math display">\[\begin{equation*}
+F_{Xext} (X) = [F_{Xmax}(X)]^m
+\end{equation*}\]</span></p>
+<p>When the independent maxima follow a Rayleigh distribution, it can be shown that the expected value, the most probable value, and the standard deviation of the extreme value are defined, respectively, by the following expressions:</p>
+<p><span class="math display">\[\begin{equation*}
+\mu_{X_{\text{ext}}} = u + \alpha \left( \sqrt{2 \ln m} + \frac{0,577722}{\sqrt{2 \ln m}} \right)
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+VMP_{X_{\text{ext}}} = u + \alpha \sqrt{2 \ln m}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\sigma_{X_{\text{ext}}} = \frac{\pi}{\sqrt{6}} \frac{\alpha}{\sqrt{2 \ln m}}
+\end{equation*}\]</span></p>
+<p>Where: <span class="math inline">\(m\)</span> is the expected number of maxima during the time period of interest.</p>
+<p>When the process is assumed narrow-band, the Rayleigh model is used for the distribution of maxima: <span id="eq-7.38"></span><span class="math display">\[\begin{equation}\tag{7.38}
+F(x) = 1-exp\bigg[-\frac{1}{2} \bigg(\frac{x-u}{\alpha}\bigg)^2\bigg]
+\end{equation}\]</span></p>
+<div class="itemize*">
+<p><span>u = location parameter (position parameter)</span></p>
+<p><span><span class="math inline">\(\alpha\)</span> = scale parameter </span></p>
+</div>
+<p>The parameters <span class="math inline">\(u\)</span> and <span class="math inline">\(\alpha\)</span> can be defined in either the time or frequency domain. In the time domain, they correspond to:</p>
+<p><span class="math display">\[\begin{equation*}
+u = m_x
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\alpha = s_x
+\end{equation*}\]</span></p>
+<p>In the frequency domain, when the process is represented by its spectral density, they become:</p>
+<p><span class="math display">\[\begin{equation*}
+u = 0
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\alpha = \sqrt{m_0}
+\end{equation*}\]</span></p>
+<p>Below are the expressions for the significant single amplitude response (mean of the upper 1/3) and the most probable value (mode) of the single amplitude:</p>
+<p>Significant Amplitude:</p>
+<p><span class="math display">\[\begin{equation*}
+R_s \approx u + 2\alpha
+\end{equation*}\]</span></p>
+<p>Most Probable Value (Mode):</p>
+<p><span class="math display">\[\begin{equation*}
+R_{EXT} = u + \alpha \sqrt{2\ln m}
+\end{equation*}\]</span></p>
+<p>When <span class="math inline">\(u = 0\)</span>, we have:</p>
+<p><span class="math display">\[\begin{equation*}
+R_{EXT} = R_S \sqrt{\frac{1}{2}\ln m}
+\end{equation*}\]</span></p>
+<p><strong>Example</strong>. Consider the response spectrum of the force acting on a platform shown in <a href="#fig68">Figure 68</a>.</p>
+<figure id="fig68" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_68_Spectrum.png" style="width:50.0%" />
+<figcaption>Figure 68: Spectrum</figcaption>
+</figure>
+<p>Its integral is: <span class="math display">\[m_{0} = \int_{0}^{\infty} S_{R}(\omega) \, d\omega = 1,64 \times 10^{8} \, kN^{2}\]</span></p>
+<p>Determine the significant response and extreme response. Assume a sea state duration of 3 hours, a mean period of 10 seconds, and <span class="math inline">\(u = 0\)</span>:</p>
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(m \approx 1000\)</span> and <span class="math inline">\(R_{EXT} \approx 1,85 R_S\)</span></p>
+<p>The significant and extreme responses are:</p>
+<p>Significant Response <span class="math inline">\(R_{s} = 2\sqrt{m_{0}} = 25600 \, kN\)</span></p>
+<p>Extreme Response <span class="math inline">\(R_{ext} = 1,85R_{s} = 47300 \, kN\)</span></p>
+<p>What is the probability of waves higher than 2 m in a sea state with <span class="math inline">\(H_{s} = 5\,m\)</span>? We know that wave heights follow the Rayleigh distribution:</p>
+<p><span class="math display">\[\begin{equation*}
+F(x) = 1 - \exp\left[-\frac{1}{2} \left(\frac{x - u}{\alpha}\right)^{2}\right]
+\end{equation*}\]</span></p>
+<p>Given that:</p>
+<p><span class="math display">\[u = 0\]</span> <span class="math display">\[\alpha = \sqrt{m_{0}}\]</span> <span class="math display">\[H_{s} = 4\sqrt{m_{0}}\]</span></p>
+<p>We can express the wave height distribution for a sea state <span class="math inline">\(H_{s}\)</span> as:</p>
+<p><span class="math display">\[\begin{equation*}
+F(x) = 1 - \exp\left[-\frac{1}{2} \left(\frac{\frac{h}{2}}{\frac{H_{s}}{4}}\right)^{2}\right]
+\end{equation*}\]</span></p>
+<p>or:</p>
+<p><span class="math display">\[\begin{equation*}
+F(x) = 1 - \exp\left[-\left(\frac{2h}{H_{s}}\right)^{2}\right]
+\end{equation*}\]</span></p>
+<p>The probability is:</p>
+<p><span class="math display">\[\begin{equation*}
+P(H &gt; h) = 1 - F(h) = \exp\left[-\left(\frac{2h}{H_{s}}\right)^{2}\right]
+\end{equation*}\]</span></p>
+<p><span class="math display">\[P(H &gt; 2\,m \mid H_{s} = 5\,m) = \exp\left[-\left(\frac{2(2)}{5}\right)^{2}\right] = 73\%\]</span></p>
+<p>For long-term responses, a practical approach for design projects is to use extreme sea state contours. Using meteo-oceanographic data, the extreme <span class="math inline">\(H_{s}\)</span> for return periods of 1 year, 10 years, 30 years, etc., is determined. Since each <span class="math inline">\(H_{s}\)</span> is associated with a period, we obtain the graph shown in <a href="#fig69">Figure 69</a>.</p>
+<figure id="fig69" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_69_Extreme_Sea_State_Contours.jpg" style="width:50.0%" />
+<figcaption>Figure 69: Extreme Sea State Contours</figcaption>
+</figure>
+<p>In the long term, sea states are represented by a joint distribution <span class="math inline">\((Hs,Tp)\)</span>. For simplicity, we can consider:</p>
+<p><span class="math display">\[\begin{equation*}
+    f(h_{s}, t_{p}) = f(h_{s}) \cdot f(t_{p} \mid h_{s})
+\end{equation*}\]</span></p>
+<p>Where:</p>
+<p><span class="math inline">\(f(h_{s})\)</span> is the distribution of <span class="math inline">\(Hs\)</span>. <span class="math inline">\(f(tplhs \mid h_{s})\)</span> is the distribution of <span class="math inline">\(Tp\)</span> given <span class="math inline">\(Hs\)</span>, which may be, for example:</p>
+<p><span class="math display">\[\begin{equation*}
+    f(t_{p} \mid h_{s}) = \frac{1}{\sigma_{LN}(t_{p} \mid h_{s}) \cdot t_{p} \cdot \sqrt{2\pi}} \exp\left[ -\frac{(\ln(t_{p}) - \eta_{LN}(t_{p} \mid h_{s}))^{2}}{2\sigma_{LN}(t_{p} \mid h_{s})^{2}} \right]
+\end{equation*}\]</span> with: <span class="math display">\[\begin{equation*}
+    \eta_{LN}(t_{p} \mid h_{s}) = a + b \ln(h_{s} + c)
+\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+    \sigma_{LN}(t_{p} \mid h_{s}) = \sqrt{d + e \cdot \exp(-f h_{s}^{g})}
+\end{equation*}\]</span> where <span class="math inline">\(a, b, c, d, e\)</span> are constants to be determined.</p>
+<p><span class="math display">\[\begin{equation*}
+f(h_S) = f(t_p) = \phi (u)
+\end{equation*}\]</span></p>
+<p>With m=0 and s =1. We have:</p>
+<p><span class="math display">\[\begin{equation*}
+f(h_s, t_p) = \phi (u_1 , u_2) = \phi (u_1) \cdot \phi (u_2)
+\end{equation*}\]</span></p>
+<p>and the (Hs, Tp) contour with a return period of n years would be a circle, centered at the origin and with a radius defined by:</p>
+<p><span class="math display">\[\begin{equation*}
+    r = \phi^{-1}\left[1 - \frac{1}{n \cdot 365 \cdot \frac{24}{3}}\right]
+\end{equation*}\]</span></p>
+<p>Where:</p>
+<div class="itemize*">
+<p><span class="math inline">\(\phi\)</span> (.) = Standard Normal Probability Density Function</p>
+<p><span class="math inline">\(\phi^{-1}\)</span> (.) = Inverse of the Standard Normal Cumulative Distribution Function</p>
+</div>
+<p>Considering that: <span class="math inline">\(f(h_{s}, t_{p}) = \phi(u_{1}, u_{2}) = \phi(u_{1}) \cdot \phi(u_{2})\)</span> the contour <span class="math inline">\((h_{s}, t_{p})\)</span> or <span class="math inline">\(\phi(u_{1}, u_{2})\)</span> with an n-year return period is defined by:</p>
+<p><span id="eq-7.39"></span><span class="math display">\[\begin{equation}\tag{7.39}
+    r = \phi^{-1}\left[1 - \frac{1}{n \cdot 365 \cdot \frac{24}{3}}\right]
+\end{equation}\]</span></p>
+<figure data-latex-placement="h">
+<p><em>[Image unavailable: imageextra1.png is not included in the provided archive.]</em></p>
+</figure>
+<p><span class="math display">\[\begin{equation*}
+    u_{1n} = r \cos(a)
+\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+    u_{2n} = r \sin(a)
+\end{equation*}\]</span></p>
+<p>In this way, it would be possible to define all extreme pairs <span class="math inline">\((u_1, u_2)_n\)</span> for <span class="math inline">\(n\)</span> years of return. However, in reality, we have: <span class="math inline">\(f(h_s, t_p) = f(h_s) \cdot f(t_p \mid h_s)\)</span>. Nevertheless, I can map the pair <span class="math inline">\((h_s, t_p)_n\)</span> into the space of normal variables <span class="math inline">\((u_1, u_2)_n\)</span> by solving the equations:</p>
+<p><span class="math display">\[\begin{equation*}
+    f(h_{s_{n}}) = \phi(u_{1_{n}})
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+    f(t_{p} \mid h_{s_{n}}) = \phi(u_{2_{n}})
+\end{equation*}\]</span></p>
+<figure data-latex-placement="h">
+<p><em>[Image unavailable: imageextra2.png is not included in the provided archive.]</em></p>
+</figure>
+<p>For example, consider that:</p>
+<p><span class="math display">\[\begin{equation*}
+F(h_s) = 1-exp \bigg[-\bigg(\frac{h_s - H_0}{H_c - H_0}\bigg)^\gamma\bigg]
+\end{equation*}\]</span></p>
+<p>Solving <span class="math inline">\(h_{s_{n}}\)</span> for <span class="math inline">\(u_{1_{n}}\)</span>: <span class="math display">\[\begin{equation*}
+    h_{s_{n}} = H_{0} - (H_{c} - H_{0}) \exp\left[\frac{\ln(-\ln(1 - \phi(u_{1_{n}})))}{\gamma}\right]
+\end{equation*}\]</span></p>
+<p>Also consider that:</p>
+<p><span class="math display">\[\begin{equation*}
+f(t_p|h_s) = \frac{1}{\sigma_{LN} (t_p|h_s) \cdot t_p \cdot \sqrt{2\pi}} exp \bigg[-\bigg(\frac{\ln(t_p) - \eta_{LN}(t_p|h_s)^2}{2\sigma_{LN}(t_p|h_s)^2}\bigg)\bigg]
+\end{equation*}\]</span></p>
+<p>Solving <span class="math inline">\(t_{p_{n}}\)</span> for <span class="math inline">\(h_{s_{n}}\)</span> and <span class="math inline">\(u_{2_{n}}\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+    t_{p_{n}} = \exp\left[\eta_{LN}(t_{p} \mid h_{s})\right] + u_{2_{n}} \sigma_{LN}(t_{p} \mid h_{s})
+\end{equation*}\]</span></p>
+<p>Using the normal-to-log-normal variable transformation. Thus, knowing <span class="math inline">\(f(h_s)\)</span> and <span class="math inline">\(f(t_p \mid h_s)\)</span>, we can define the equivalent point <span class="math inline">\((h_s, t_p)_n\)</span> of the contour for <span class="math inline">\(n\)</span> years, based on each point <span class="math inline">\((u_1, u_2)_n\)</span> from the equivalent standard normal contour circle.</p>
+<p>From any given transfer function (RAO), it is now possible to calculate the extreme response for each point on the contour.</p>
+<figure id="fig70" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_70_Response_spectrum.png" style="width:60.0%" />
+<figcaption>Figure 70: Response spectrum</figcaption>
+</figure>
+<p>Integrating the area of the response spectrum (<a href="#fig70">Figure 70</a>) for each pair <span class="math inline">\((Hs, Tz)\)</span> of the contour, we obtain the significant response curves <span class="math inline">\(R_s\)</span> and the extreme response curves <span class="math inline">\(R_{ext}\)</span> as a function of <span class="math inline">\(Tz\)</span> (<a href="#fig71">Figure 71</a>).</p>
+<figure id="fig71" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_71_Response_curves.png" style="width:70.0%" />
+<figcaption>Figure 71: Response curves</figcaption>
+</figure>
+<p>The <span class="math inline">\(R_s\)</span> and <span class="math inline">\(R_{ext}\)</span> curves allow us to understand the loads to which the structure is subjected.</p>
+<p><strong>Global RAO</strong>. Based on offshore installations (shape and weight) carried out by the oil industry over the past decades, it is possible to estimate the spectra of different types of maritime units as shown in <a href="#fig72">Figure 72</a>.</p>
+<figure id="fig72" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_72_RAO_of_Maritime_Units.png" style="width:70.0%" />
+<figcaption>Figure 72: RAO of Maritime Units</figcaption>
+</figure>
+<p><strong>Long-Term Response</strong>. The Rs and Rext curves are called short-term responses for each sea state. An estimate of the long-term response is the maximum short-term response (<a href="#fig73">Figure 73</a>).</p>
+<figure id="fig73" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_73_Long_Term_Response.png" style="width:60.0%" />
+<figcaption>Figure 73: Long-Term Response</figcaption>
+</figure>
+<p>Design waves are regular (sinusoidal) waves defined to represent the extreme long-term stochastic effects due to wave actions.</p>
+<p>Long-term or short-term extremes can be estimated from distributions fitted to a data sample. This sample can be obtained from measurements, such as sea state intensity scatter diagrams, or analysis results, such as a tension simulation in a TLP tendon for a given sea state.</p>
+<p>Consider that two oceanographic buoys were installed to measure wave heights in the same ocean region. The first remained in perfect operation for 10 years. The second, of lower quality, only operated for one week per year during the same 10 years. It is natural to expect that the first buoy recorded higher wave heights than the second. Now consider an ocean transport lasting one week, such as a platform built in the East being transported to Brazil via the Cape of Good Hope in southern Africa. Suppose a Marine Surveyor requires verification of this transport for decadal conditions.</p>
+<p>As seen in our buoy example, it is not reasonable to consider the decadal wave as if the platform were continuously exposed in the Cape of Good Hope region for an entire year. The response of a decadal event is given by the solution of the equation:</p>
+<p><span class="math display">\[\begin{equation*}
+F_{R\max }^{LT} \left(r_{10} \right)=1-\frac{1}{\frac{10\cdot 365\cdot 24\cdot 3600}{T_{med} } }
+\end{equation*}\]</span></p>
+<p>where:</p>
+<p>- <span class="math inline">\(r_{10}\)</span> = Response with a 10-year return period, considering continuous exposure to environmental conditions. - <span class="math inline">\(F_{R\max }^{LT} (\bullet)\)</span> = Long-term distribution of individual maxima. - <span class="math inline">\(T_{med}\)</span> = Long-term average period between events.</p>
+<p>If the system is exposed only one week per year, we can calculate our response by solving:</p>
+<p><span class="math display">\[\begin{equation*}
+F_{R\max }^{LT} \left(\hat{r}_{10} \right)=1-\frac{1}{\frac{10\cdot 365\cdot 24\cdot 3600}{T_{med} } }
+\end{equation*}\]</span></p>
+<p>Where:</p>
+<p>- <span class="math inline">\(\hat{r}_{10}\)</span> = Response with a 10-year return period, considering exposure of only 7 days per year.</p>
+<p>Similar calculations were performed to define the sea conditions for verification of the passage through southern Africa during the transport of P-40 and the PRA-1 jacket.</p>
+<p><strong>Solving Nonlinear Systems</strong>. For nonlinear events, where frequency domain analysis is not possible, sea state realizations are obtained through simulations, and the problem is solved in the time domain. Some highly nonlinear problems require multiple simulations to estimate extreme responses.</p>
+<p>To incorporate the nonlinearities of the equations of motion, it is necessary to solve these equations in the time domain. In this case, several simulations are performed for different sea surface elevation amplitudes. From this series of simulations, the necessary statistics are obtained to estimate extreme responses.</p>
+<p>By solving the nonlinear system for each discrete value of sea surface elevation amplitude, <span class="math inline">\(\zeta (t)\)</span>, the time series of the system response, <span class="math inline">\(y_{R} (t)\)</span>, is obtained. From this series, we can perform statistical analysis, fit a distribution model, and estimate extreme responses. The Weibull distribution is commonly used for this purpose.</p>
+<p><strong>7.8 DESIGN OF STATIONARY PRODUCTION UNIT</strong></p>
+<p>The conceptual design of an SPU begins with defining the hull shape and vessel proportions, followed by hydrostatic analysis and freeboard definition.</p>
+<p>In maritime unit design, these units are evaluated regarding their structure, movements, loading conditions, stability, and anchoring. The production system consists of the vessel with the process plant, mooring lines, and risers. In the structural design of the hull, the goal is to minimize steel weight and movements at riser connection points while meeting the constraints imposed by fatigue analysis. A common practice is to consider the vessel’s free movements, without risers or mooring system, for riser design.</p>
+<p>Initially, a mass model of the structure is created, representing the spatial distribution of mass on the platform and defining the inertial load vector. The main inputs for defining the mass model are the estimated weight of the unit and the loading conditions<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>.</p>
+<p>Based on the process plant, number of risers, and platform type (SS, FPSO, Jacket, etc.), a preliminary vessel arrangement is developed (<a href="#fig74">Figure 74</a>).</p>
+<figure id="fig74" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_74_Arrangement_of_SS_and_FPSO.png" style="width:100.0%" />
+<figcaption>Figure 74: Arrangement of SS and FPSO</figcaption>
+</figure>
+<p>The static loads, due to light weight, variable loads, and pre-tensions in risers and mooring lines, are balanced by the static pressure acting on the submerged part of the hull at the equilibrium position, at the draft of the condition under analysis. The applied model loads, when correctly generated, should be in equilibrium.</p>
+<p>The sum of dynamic loads, resulting from hydrodynamic pressures acting on submerged parts and inertial loads due to platform movements, is also zero. Thus, the boundary conditions applied to the structural model should only constrain the rigid body movements of the structural system.</p>
+<p>Fatigue assessment should, in principle, be performed for all points where fatigue fracture is suspected, particularly at weld joints, in areas of stress concentration, and for all relevant loads. Although wave effects are the most significant, it may also be necessary to evaluate loads from loading, winds, sloshing, as well as those caused by risers and mooring systems.</p>
+<p>From the mass model, structural analysis is performed. It is carried out both locally, for stresses at specific points on the vessel, and globally for stresses acting on the entire platform structure. Simplifications and adaptations are then made for generating the finite element structural model. The global analysis mainly uses mass and hydrodynamic models.</p>
+<figure id="fig75" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_75_Balance_of_Forces.png" style="width:40.0%" />
+<figcaption>Figure 75: Balance of Forces</figcaption>
+</figure>
+<p>For the global stress analysis, all situations or design conditions that may occur throughout the unit’s service life, as well as during construction, assembly, and installation phases, must be considered. These include operational conditions (operational draft), survival conditions (survival draft), transit or transportation, end-of-construction alongside the quay, and, in the case of SSs, deck mating.</p>
+<p>The loads considered in global analyses can be classified into permanent, variable functional, accidental, and environmental loads. Permanent loads arise from the self-weight of the hull, modules, and equipment in the considered condition (for example, in the operational condition, the weight of equipment in operation must be considered), hydrostatic pressure resulting from buoyancy at the considered draft, and static tension (or pre-tension) in mooring lines, risers, etc. Variable functional loads are loads that can change in magnitude, position, and direction during the considered design condition. Examples include ballast, consumables (potable water, diesel oil, chemicals for well injection, etc.), dynamic stresses from risers and mooring lines, and weight due to marine fouling. Accidental loads depict situations such as platform inclination due to damage or compartment flooding, collision of vessels with the platform, or other anticipated specific accidents. Environmental loads include wave loads, with the appropriate return period for each design condition, acting on the platform hull. For the operational condition, wave loads with a 100-year return period are adopted.</p>
+<p>It may be necessary to consider deformations imposed by methodologies employed during construction, assembly, transportation, and installation phases in the global analysis. For example, in the case of an SS, static deformations caused by the deck mating operation, deformations imposed on the hull due to unevenness during load-out operations, and deformations imposed for dry transport of the hull (<a href="#fig76">Figure 76</a>).</p>
+<figure id="fig76" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_76_Modes_of_Motion_Evaluation_of_an_SS.png" style="width:50.0%" />
+<figcaption>Figure 76: Modes of Motion Evaluation of an SS</figcaption>
+</figure>
+<p>The evaluation of the global response of the unit’s structure is performed to determine the deformations that may occur in the hull due to adverse sea conditions. Typically, the parameters considered are longitudinal acceleration (aL), longitudinal shear (FL), vertical acceleration (aV), and transverse acceleration (aT). For SSs, it is also necessary to evaluate the torsional moment (Mt) and split force (FS) as shown in the figure above. For FPSOs, the bending moment and ship shear must be assessed.</p>
+<p>In addition to the global analysis, sectional force analysis of the vessel is also performed. A sectional force is the sum of all wave effects acting on one half of the platform, cut by a sectional plane. These effects include hydrodynamic pressure acting on the submerged part of the hull and inertial loads due to platform movements.</p>
+<p>Initially, RAOs of sectional forces are determined through specific hydrodynamic analysis applied to certain sectional planes. Subsequently, the short-term response of each sectional force is estimated for all sea states within the 100-year contour, in the range of 5 to 15 seconds. The long-term response corresponds to the maximum short-term response considering all sea states within the 100-year contour. Finally, the design wave curve of each sectional force is defined as the ratio between the long-term response <span class="math inline">\(y_{R}\)</span> and the RAO (<a href="#fig77">Figure 77</a>).</p>
+<figure id="fig77" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_77_Design_Wave_Paulo_Mauricio.png" style="width:70.0%" />
+<figcaption>Figure 77: Design Wave (Paulo Mauricio)</figcaption>
+</figure>
+<p>Analyses can be performed for both new and converted hulls. In conversion cases, it is necessary to know the vessel’s previous operational life. For FPSOs, specific commercial software is available with databases that allow determining factors to relate environmental conditions the platform has been exposed to during its operational life in the North Atlantic, where most vessels have operated. Environmental severity and fatigue life amplification factors are defined for both the platform’s operational life and the environmental conditions of the regions through which the hull will be transported to its final destination.</p>
+<p>The goal is to ensure the structural integrity of the vessel throughout its service life, typically between 20 and 30 years.</p>
+<figure id="fig78" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_78_Naval_Design_Flow.png" style="width:60.0%" />
+<figcaption>Figure 78: Naval Design Flow</figcaption>
+</figure>
+<p>The estimated vessel movements are used to define riser qualification. The extreme significant wave height (Hs) and vertical acceleration are particularly important for this assessment.</p>
+<p><strong>7.8.1 Environmental and Meteo-Oceanographic Data</strong></p>
+<p>The environmental data required for the design of oceanic structures are usually collected for the location where the structure will be installed. It may also include data for other locations of interest, such as regions where the oceanic transport of the structure will take place.</p>
+<p>The Weather Forecast and Climate Studies Center consolidates monitoring data and simulations for Brazil. <a href="#fig79">Figure 79</a> presents a map used for all oceans.</p>
+<figure id="fig79" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_79_Significant_Wave_Height_and_Mean_Wave_Direction_source_www_cptec_inpe_br.png" style="width:70.0%" />
+<figcaption>Figure 79: Significant Wave Height and Mean Wave Direction (source: www.cptec.inpe.br)</figcaption>
+</figure>
+<p>When the design is based on maximum design wave values, centennial wave surveys such as those presented in the table below are widely used. Below is a summary of surveys conducted for three different locations: Campos Basin, North Sea, and Gulf of Mexico. Since disturbances exhibit oscillatory behavior and their amplitudes vary over time, it is common to adopt the recorded peaks for 1 year and 100 years (centennial wave) of each variable as a design parameter for vessels. Note that in the Campos Basin, wind and wave intensities are lower compared to the North Sea and the Gulf of Mexico (Table 3).</p>
+<table>
+<caption>Wind and Wave Data</caption>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Campos Basin</th>
+<th style="text-align: center;">North Sea</th>
+<th style="text-align: center;">Gulf of Mexico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Wave, 1 year (m)</td>
+<td style="text-align: center;">10,6</td>
+<td style="text-align: center;">18,6</td>
+<td style="text-align: center;">16,2</td>
+</tr>
+<tr>
+<td style="text-align: center;">Wave, 100 years (m)</td>
+<td style="text-align: center;">14,6</td>
+<td style="text-align: center;">29,3</td>
+<td style="text-align: center;">24,2</td>
+</tr>
+<tr>
+<td style="text-align: center;">Current, 1 year (m/s)</td>
+<td style="text-align: center;">1,6</td>
+<td style="text-align: center;">1,2</td>
+<td style="text-align: center;">1,1</td>
+</tr>
+<tr>
+<td style="text-align: center;">Current, 100 years (m/s)</td>
+<td style="text-align: center;">2,1</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: center;">1,8</td>
+</tr>
+<tr>
+<td style="text-align: center;">Wind, 1 year (m/s)</td>
+<td style="text-align: center;">19,6</td>
+<td style="text-align: center;">27,0</td>
+<td style="text-align: center;">20,0</td>
+</tr>
+<tr>
+<td style="text-align: center;">Wind, 100 years (m/s)</td>
+<td style="text-align: center;">30,8</td>
+<td style="text-align: center;">41,0</td>
+<td style="text-align: center;">42,7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>7.8.2 Legal Design Requirements</strong></p>
+<p>The design of oceanic structures must comply with requirements established by international standards, developed and supervised by certification entities such as MODU (Mobile Offshore Drilling Unit).</p>
+<p>Vessels used for oil exploration and production can be built from new hulls or converted from existing vessels. In the latter case, it is required that the vessel has always remained in class with the same Classification Society. Despite the large number of jumboized vessels capable of transporting both oil and iron ore (ore/oil), these are rarely used for FPSOs. The "as new" philosophy is adopted for the conversion of naval systems. In the case of designing a new oceanic structure, its shape and working conditions are not predefined, requiring specific analysis.</p>
+<p>Meteo-oceanographic data is used for vessel design and stability evaluation through Technical Specifications (ET), which are applied throughout various offshore project phases (design, installation, operation, etc.). These ETs are developed based on Engineering Standards (API, ABNT, etc.) and Classification Societies (DNV, ABS, Bureau Veritas, etc.).</p>
+<p><strong>7.8.3 Fatigue</strong></p>
+<p>The branch of engineering known as strength of materials studies how materials behave under extreme conditions of stress, temperature, etc. There is extensive literature, procedures, and established standards for design.</p>
+<p>Floating units are subject to accumulated damage due to the impact of ocean waves. Cyclic stresses can cause crack growth in the structure and eventually failure, even if the maximum load is below the elastic limit of the steel. It is a process of localized strength reduction that can occur in materials such as metallic alloys, polymers and composites, concrete, and FRP (fiber reinforced plastic), among others.</p>
+<p>In the design of oceanic structures, fatigue assessment should, in principle, be carried out for all points where fatigue fracture may occur, especially at welded joints, in stress concentration areas, and for all relevant loads. Although wave effects are the most impactful, it may be necessary to evaluate loads from loading, wind, sloshing, as well as loads induced by risers and anchoring systems.</p>
+<p>The steel used in the plates of these units is specified according to international standards. For floating structures (naval steel), standards such as ASTM 131-M, ABS, BV, and DNV can be used. For fixed structures, steels specified in API RP-2A are generally used.</p>
+<p>The yield strength (Fy) of the steel used is an important parameter in the mechanical design of oceanic structures. Steels of grades AH, DH, EH, or FH 36 with Fy = 355 MPa are commonly adopted, depending on the area of application and the temperature defined for the project. For fixed structures, steels with Fy = 355 MPa (50 ksi) are also used.</p>
+<p>Temperature is one of the parameters for defining the grade of steel to be used in each project area. A design temperature of 0 (zero) degrees is usually adopted.</p>
+<p>During the manufacturing process of metallic structures, residual stresses occur due to welding cooling. In <a href="#fig80">Figure 80</a>, a photograph of a crack in a ship and a finite element study for this phenomenon are shown.</p>
+<figure id="fig80" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_80_Crack_Photo_and_Finite_Element_Study.png" style="width:70.0%" />
+<figcaption>Figure 80: Crack Photo and Finite Element Study</figcaption>
+</figure>
+<p>In summary, the design follows the sequence presented in <a href="#fig81">Figure 81</a>.</p>
+<figure id="fig81" data-latex-placement="h">
+<img src="Figures/Chap_7/Figure_81_Design_Sequence.png" style="width:90.0%" />
+<figcaption>Figure 81: Design Sequence</figcaption>
+</figure>
+<p><strong>Interaction of Oceanic Structure with Risers.</strong> Risers can be rigid or flexible. The loads imposed on risers include direct wave and current action, vessel movements imposed at the riser top, and functional loads (self-weight, buoyancy, internal and external pressures).</p>
+<p>Among these loads, the high-frequency movements of the UEP caused by waves have a significant impact on riser viability. These imposed top movements propagate along the riser length until they encounter the seabed restriction. To accommodate this demand, the riser tends to buckle laterally, generating high stresses at the touchdown point (TDP) and cyclic stress variations that cause fatigue in the material. Besides the TDP, the top region is also critical for riser design under high levels of UEP movement.</p>
+<p>The FPSO is a type of UEP that imposes the highest level of movements on riser tops compared to semi-submersibles, TLPs, Spars, Monocolumns, or Jackets. The environmental conditions of the Santos Basin are more severe than those of the Campos Basin, which in turn are more severe than those of the Gulf of Mexico or the East African coast, creating a challenging scenario for applying SCRs in FPSOs.</p>
+<p>Studies conducted by Petrobras (Stael, Allan) over recent years demonstrate that with the level of FPSO movements currently operating in the Pre-Salt, it is not possible to guarantee the criteria for applying conventional SCRs. Even when entirely eliminating the ship’s roll movement (fictitiously connecting the riser to the UEP’s CG), two basic requirements for riser viability are still unmet. These are the DNV Utilization Factor and the traction at the riser top (which aims to prevent compression to maintain the integrity of the top connection "flex joint" and avoid requiring upper locking of the riser in its support).</p>
+<p>To decouple the high movement levels of FPSOs, Petrobras adopted the SLWR for the Sapinhoá-N field and the BSR (see Chapter 5) for the Sapinhoá and Lula-NE fields.</p>
+<p>For deep-draft semi-submersibles (such as the P-55), conventional SCRs using X-65 steel with fatigue curves D on the riser’s outer wall and E on the inner wall have been shown to be viable.</p>
+<p>Studies are ongoing to attempt to enable SCR applications in FPSOs using special materials and/or welds, light and heavy coatings, thicker pipe walls near welds (upset pipe), and relaxation of the safety factor based on reliability analysis, as allowed by the standard.</p>
+<p><strong>EXERCISE LIST</strong></p>
+<ol>
+<li><p><strong></strong> FPSOs can be anchored by:</p>
+<ol>
+<li><p>Spread mooring</p></li>
+<li><p>Turret</p></li>
+<li><p>Monobuoy</p></li>
+<li><p>Steel tendons</p></li>
+<li><p>All of the above</p></li>
+</ol></li>
+<li><p>Dry completion in deep waters is performed by Spars, TLPs, and SSs. ( )</p></li>
+<li><p>In systems with wet completion in deep waters, it is not possible to use rigid (steel) risers. ( )</p></li>
+<li><p>What is the increasing order of stability obtained with different anchoring systems for marine vessels?</p>
+<ol>
+<li><p>Tendons, spread mooring, taut leg.</p></li>
+<li><p>Tendons, taut leg, spread mooring.</p></li>
+<li><p>Spread mooring, taut leg, tendons.</p></li>
+<li><p>Spread mooring, tendons, taut leg.</p></li>
+<li><p>Taut leg, tendons, spread mooring.</p></li>
+</ol></li>
+<li><p>In tandem transfer, a monobuoy is used to anchor the relief vessel. (F)</p></li>
+<li><p>Monobuoys are used to anchor and store oil. (F)</p></li>
+<li><p>The reduced vertical movements of Spar and TLP platforms allow the adoption of dry completion. (V)</p></li>
+<li><p>For the same depth, the positioning of flexible pipelines in a lazy wave configuration results in lower stresses on the platform compared to a free catenary. (V)</p></li>
+<li><p>Regarding the use of metoceanographic data, identify which statement below is incorrect:</p>
+<ol>
+<li><p>Conducting stability studies of maritime units</p></li>
+<li><p>Quantifying the impact on the FPSO offloading system</p></li>
+<li><p>Determining the impact on the anchoring system</p></li>
+<li><p>Sizing the oil treatment system</p></li>
+</ol></li>
+<li><p>One advantage of the turret is the minimization of forces on the anchoring system by aligning the ship in the direction of the resultant environmental forces. (V)</p></li>
+<li><p>Taut leg anchoring provides greater system stiffness, resulting in less vessel drift. (V)</p></li>
+<li><p>In deep waters, the drilling rig usually has a DP anchoring system. (V)</p></li>
+</ol>
+<p><strong>REFERENCES</strong></p>
+<p>Chakrabarti, S. K., <em>Hydrodynamics of Offshore Structures</em>, WIT Press, 1987</p>
+<p>Videiro, P. M. <em>Reliability Based Design of Marine Structures</em>, Doctoral Thesis, NTNU, Trondheim, Norway, 1998.</p>
+<p>Newland, D. E., <em>An Introduction to Random Vibrations, Spectral and Wavelet Analysis</em>, Dover Publications, 2005.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Chakrabarti, 1987<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>We often encounter the need to resolve the effects of waves on a cylindrical-shaped structure. Therefore, it is convenient to rewrite Laplace’s equation in cylindrical coordinates <span class="math inline">\((r, \theta, z)\)</span>: <span class="math inline">\(\frac{\partial^2 \phi}{\partial r^2} + \frac{1}{r}\frac{\partial\phi}{\partial r} + \frac{1}{r^2}\frac{\partial^2\phi}{\partial\theta^2} + \frac{\partial^2\phi}{\partial z^2} = 0\)</span>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Developed by Morrison, O’Brien, Johnson, and Shaaf in 1950<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Consideration should also be given to the storage of chemical products, items stored in the warehouse, the mass of paint layers and anodes, marine fouling, and corrosion allowance.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</div>
+</body>
+</html>
