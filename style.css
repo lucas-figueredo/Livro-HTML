@@ -204,6 +204,8 @@ caption {
 
 /* Links de referência (figuras/tabelas) */
 a[data-reference-type="ref"],
+a[data-reference-type="eqref"],
+a.footnote-ref,
 /* Links de equações (MathJax) */
 mjx-container a {
   color: inherit;

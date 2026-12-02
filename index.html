@@ -34,6 +34,7 @@
       "Chapters/chapter_2.html",
       "Chapters/chapter_3.html",
       "Chapters/chapter_4.html",
+      "Chapters/chapter_5.html",
       "Chapters/chapter_9.html",
       "Chapters/chapter_10.html",
       "Chapters/chapter_14.html"
@@ -104,6 +105,23 @@
           const section = document.createElement("section");
           section.className = "chapter";
           section.innerHTML = doc.body ? doc.body.innerHTML : html;
+          const chapterPath = new URL(chapters[index], window.location.href).pathname;
+          const chapterIdPrefix = chapters[index].split("/").pop().replace(/\.html$/i, "");
+          const chapterIds = new Map();
+          section.querySelectorAll("[id]").forEach(element => {
+            const originalId = element.id;
+            const chapterId = `${chapterIdPrefix}-${originalId}`;
+            chapterIds.set(originalId, chapterId);
+            element.id = chapterId;
+          });
+          section.querySelectorAll('a[href]').forEach(link => {
+            const href = link.getAttribute("href");
+            const target = new URL(href, window.location.href);
+            const targetId = decodeURIComponent(target.hash.slice(1));
+            if ((target.pathname === chapterPath || href.startsWith("#")) && chapterIds.has(targetId)) {
+              link.setAttribute("href", `#${chapterIds.get(targetId)}`);
+            }
+          });
           book.appendChild(section);
 
           const divider = document.createElement("div");
