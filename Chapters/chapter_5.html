@@ -1,0 +1,2924 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <base href="../">
+  <meta charset="UTF-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Chapter 5 - Fluid Flow</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- MathJax para renderizar as equações -->
+  <script>
+      window.MathJax = {
+          tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]']],
+            tags: 'ams',
+            useLabelIds: true
+          }
+      };
+  </script>
+
+  <script async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+
+<script>
+window.MathJax = {
+  loader: { load: ["[tex]/upgreek"] },
+  tex: {
+    packages: {"[+]": ["upgreek"]},
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    tags: "ams"
+  }
+};
+</script>
+</head>
+<body>
+<h1 class="unnumbered" id="chapter-5-fluid-flow">CHAPTER 5 FLUID
+FLOW</h1>
+<p>In production systems, oil, gas and water flow from wells and
+production lines to the production unit where gas and oil are specified
+for export to land in gas pipelines and oil pipelines, as represented in
+a simplified form in <a href="Chapters/chapter_5.html#fig1" data-reference-type="ref" data-reference="fig1">Figure 1</a>. Flow studies can be divided into three
+classes of flow: incompressible single-phase (in the case of flow in oil
+pipelines), compressible single-phase (in the case of flow in gas
+pipelines) and multiphase when there is more than one phase (as in the
+case of flow in wells and production lines). Due to its importance in
+oil production, there are groups specialized in fluid flow
+engineering.</p>
+<figure id="fig1" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_1_Flow_in_an_Offshore_Production_System.jpg" alt="Flow in an Offshore Production System" style="width:80.0%" />
+<figcaption>Figure 1: Flow in an Offshore Production System</figcaption>
+</figure>
+<h3>NOMENCLATURE</h3>
+<div class="columns">
+<ul>
+<li><p><span class="math inline">\(M\)</span> – molecular
+weight</p></li>
+<li><p><span class="math inline">\(R\)</span> – universal gas
+constant</p></li>
+<li><p><span class="math inline">\(T\)</span> – temperature</p></li>
+<li><p><span class="math inline">\(p\)</span> – pressure</p></li>
+<li><p><span class="math inline">\(z\)</span> – height</p></li>
+<li><p><span class="math inline">\(x\)</span> – length</p></li>
+<li><p><span class="math inline">\(g\)</span> – acceleration of
+gravity</p></li>
+<li><p><span class="math inline">\(\mu\)</span> – viscosity</p></li>
+<li><p><span class="math inline">\(\gamma\)</span> – density</p></li>
+<li><p><span class="math inline">\(\rho\)</span> – specific
+mass</p></li>
+<li><p><span class="math inline">\(\sigma_{L}\)</span> – surface tension
+of the liquid</p></li>
+<li><p><span class="math inline">\(v\)</span> – velocity</p></li>
+<li><p><span class="math inline">\(v_{L}\)</span> – liquid
+velocity</p></li>
+<li><p><span class="math inline">\(v_{G}\)</span> – gas
+velocity</p></li>
+<li><p><span class="math inline">\(v_{S}\)</span> – slip
+velocity</p></li>
+<li><p><span class="math inline">\(v_{SL}\)</span> – superficial
+velocity of the liquid</p></li>
+<li><p><span class="math inline">\(v_{SG}\)</span> – superficial
+velocity of the gas</p></li>
+<li><p><span class="math inline">\(q_{L}\)</span> – volumetric flow of
+liquid</p></li>
+<li><p><span class="math inline">\(q_{G}\)</span> – volumetric flow of
+gas</p></li>
+<li><p><span class="math inline">\(\lambda_{L}\)</span> – no-slip liquid
+holdup</p></li>
+<li><p><span class="math inline">\(\lambda_{G}\)</span> – no-slip gas
+holdup</p></li>
+<li><p><span class="math inline">\(h_{L}\)</span> – liquid
+holdup</p></li>
+<li><p><span class="math inline">\(h_{G}\)</span> – gas holdup</p></li>
+<li><p><span class="math inline">\(h_{L} (\theta)\)</span> – liquid
+holdup for a given slope</p></li>
+<li><p><span class="math inline">\(h_{L} (0)\)</span> – liquid holdup on
+a horizontal pipe, ie zero slope</p></li>
+<li><p><span class="math inline">\(V_{L}\)</span> – volume of the liquid
+phase in the pipe section</p></li>
+<li><p><span class="math inline">\(V_{G}\)</span> – volume of the gas
+phase in the pipe section</p></li>
+<li><p><span class="math inline">\(V\)</span> – volume</p></li>
+<li><p><span class="math inline">\(D\)</span> – diameter</p></li>
+<li><p><span class="math inline">\(A\)</span> – cross-sectional area of
+the tube</p></li>
+<li><p><span class="math inline">\(Re\)</span> – Reynolds
+number</p></li>
+<li><p><span class="math inline">\(Pr\)</span> – Prandtl number</p></li>
+<li><p><span class="math inline">\(Fr\)</span> – Froude number</p></li>
+<li><p><span class="math inline">\(Nu\)</span> – Nusselt number</p></li>
+<li><p><span class="math inline">\(N_{LV}\)</span> – liquid velocity
+number</p></li>
+<li><p><span class="math inline">\(We\)</span> – pump work donated to
+the fluid</p></li>
+<li><p><span class="math inline">\(Wf\)</span> – friction work done by
+the fluid</p></li>
+<li><p><span class="math inline">\(h_{e}\)</span> – pump head</p></li>
+<li><p><span class="math inline">\(hf\)</span> – frictional
+head</p></li>
+<li><p><span class="math inline">\(f_{F}\)</span> – Fanning’s friction
+factor</p></li>
+<li><p><span class="math inline">\(f_{M}\)</span> – Moody’s friction
+factor</p></li>
+<li><p><span class="math inline">\(f_{D}\)</span> – Darcy’s friction
+factor</p></li>
+<li><p><span class="math inline">\(\varepsilon\)</span> – relative
+roughness</p></li>
+<li><p><span class="math inline">\(\delta\)</span> – absolute
+roughness</p></li>
+<li><p><span class="math inline">\(\psi\)</span> – slope correlation
+factor</p></li>
+<li><p><span class="math inline">\(C\)</span> – liquid holdup
+parameter</p></li>
+<li><p><span class="math inline">\(f_{tp}\)</span> – two-phase friction
+factor</p></li>
+<li><p><span class="math inline">\(f_{n}\)</span> – normalized friction
+factor</p></li>
+<li><p><span class="math inline">\(Cv\)</span> – relationship between
+flow and pressure drop</p></li>
+<li><p><span class="math inline">\(PI\)</span> – productivity
+index</p></li>
+<li><p><span class="math inline">\(w\)</span> – mass percentage of
+inhibitor in the aqueous phase</p></li>
+<li><p><span class="math inline">\(M\)</span> – molar mass of the
+inhibitor (kg/kmol)</p></li>
+<li><p><span class="math inline">\(K_{H}\)</span> – Hammerschmidt
+constant</p></li>
+<li><p><span class="math inline">\(\Delta T\)</span> – depression of the
+hydrate point</p></li>
+<li><p><span class="math inline">\(xI\)</span> – mass concentration of
+rich inhibitor</p></li>
+<li><p><span class="math inline">\(dm_{inib}/dt\)</span> – mass flow
+rate of inhibitor solution</p></li>
+<li><p><span class="math inline">\(dm_w/dt\)</span> – mass flow of
+liquid water</p></li>
+<li><p><span class="math inline">\(X_{R}\)</span> – mass concentration
+of rich inhibitor</p></li>
+<li><p><span class="math inline">\(X_{L}\)</span> – lean inhibitor mass
+concentration</p></li>
+<li><p><span class="math inline">\(y_i\)</span> – molar fraction of the
+inhibitor in the vapor phase</p></li>
+<li><p><span class="math inline">\(x_i\)</span> – molar fraction of the
+inhibitor in the liquid phase</p></li>
+<li><p><span class="math inline">\(\rho_i^{sat}\)</span> – vapor
+pressure of the inhibitor</p></li>
+<li><p>A, B e C – are the constants of the Antoine equation for pure
+species</p></li>
+<li><p><span class="math inline">\(Cp\)</span> – specific heat</p></li>
+<li><p><span class="math inline">\(k\)</span> – thermal
+conductivity</p></li>
+<li><p><span class="math inline">\(h\)</span> – convection heat transfer
+coefficient</p></li>
+<li><p><span class="math inline">\(Q\)</span> – amount of heat</p></li>
+<li><p><span class="math inline">\(R\)</span> – thermal
+resistance</p></li>
+<li><p><span class="math inline">\(U\)</span> – overall heat transfer
+coefficient</p></li>
+<li><p><span class="math inline">\(T_{q1}\)</span> – initial
+temperature</p></li>
+<li><p><span class="math inline">\(T_{q2}\)</span> – outlet
+temperature</p></li>
+<li><p><span class="math inline">\(TEC\)</span> – heat exchange
+coefficient</p></li>
+</ul>
+</div>
+<h2>5.1 MATHEMATICAL NOTATION</h2>
+<p>More broadly, the fundamentals of fluid flow are included in studies
+of transport phenomena, with extensive use of vectors and tensors. As a
+rule, the deductions are complex, beyond the purpose of this text, which
+is to present the relevant aspects in the industrial application of the
+equations. In this sense, the representation of vectors and tensors will
+be carried out in a simplified way.</p>
+<p><strong>Temporal Derivatives.</strong> Let <span
+class="math inline">\(\Phi\)</span> be a potential function,
+representing a flow property such as velocity, temperature, or density.
+Then</p>
+<p><span class="math display">\[\begin{equation}
+\frac{d\Phi}{dt} = \frac{\partial \Phi}{\partial t} +
+\frac{dx}{dt}\frac{\partial \Phi}{\partial x} +
+\frac{dy}{dt}\frac{\partial \Phi}{\partial y} +
+\frac{dz}{dt}\frac{\partial \Phi}{\partial z}
+\end{equation}\]</span></p>
+<p>When <span class="math inline">\(\frac{dx}{dt}, \frac{dy}{dt},
+\frac{dz}{dt}\)</span> correspond to the observer’s velocities, the
+above equation informs us of the total rate of change of <span
+class="math inline">\(\Phi\)</span> measured by the observer. In the
+special case where the velocity components are those of the fluid, the
+total rate of change is called the substantive derivative <span
+class="math inline">\(\frac{D\Phi}{Dt}\)</span>.</p>
+<p><span class="math display">\[\begin{equation}
+\frac{D\Phi}{Dt} = \frac{\partial \Phi}{\partial t} +
+v_{x}\frac{\partial \Phi}{\partial x} + v_{y}\frac{\partial
+\Phi}{\partial y} + v_{z}\frac{\partial \Phi}{\partial z}
+\end{equation}\]</span></p>
+<p>In cylindrical coordinates the equation becomes</p>
+<p><span class="math display">\[\begin{equation}
+\frac{D\Phi}{Dt} = \frac{\partial \Phi}{\partial t} +
+v_{r}\frac{\partial \Phi}{\partial r} + \frac{v_\theta}{r}\frac{\partial
+\Phi}{\partial \theta} + v_{z}\frac{\partial \Phi}{\partial z}
+\end{equation}\]</span></p>
+<p><em><strong>Example.</strong> An initially closed gas producing well
+is opened for a test. The opening of the choke valve located on the
+platform is done gradually, causing a transient in the pressure profile
+of the well. At a certain moment of this transient, the flow velocity in
+the well reaches 2 m/s. Consider that the pressure is a function of the
+weight of the column according to the equation below: <span
+class="math display">\[p = e^{-\frac{M}{RT}gz}\]</span></em></p>
+<p><em>To measure the pressure, a gauge PDG (Pressure Differential
+Gauge) was installed by cable allowing it to move vertically. Initially
+located 10 meters from the bottom, the PDG measures a pressure loss rate
+of 0,1 bar/s. Calculate the rate of pressure drop measured by the PDG
+for the following situations:</em></p>
+<ol class="alpha">
+<li><p>PDG is stationary at 10 meters from the bottom.</p></li>
+<li><p>PDG moves and passes the point 10 meters from the bottom at a
+speed of 1 m/s.</p></li>
+<li><p>PDG moves with the velocity of the fluid.</p></li>
+</ol>
+<p><em>Consider the following data:<br />
+<span class="math inline">\(M = 40\)</span> kg/kmol, <span
+class="math inline">\(R = 8,14\)</span> J/mol.K, <span
+class="math inline">\(T = 313\)</span> K (20º C), <span
+class="math inline">\(g = 9,81\)</span> m/s.</em></p>
+<p><strong>Resolution</strong></p>
+<ol class="alpha">
+<li><p>10 meters from the bottom: <span
+class="math inline">\(\frac{dp}{dt} = -0,1\)</span> <span
+class="math inline">\(\frac{bar}{s}\)</span>.</p></li>
+</ol>
+<ol class="alpha" start="2">
+<li><p><span class="math inline">\(\frac{dp}{dt}=\frac{\partial
+p}{\partial z}\underbrace{\frac{dz}{dt}}_{ \begin{array}{c}
+PDG\  \\
+Velocity \end{array}
+}+\ \ \frac{\partial p}{\partial t}\)</span></p></li>
+</ol>
+<p><span class="math inline">\(\frac{\partial p}{\partial
+z}=-\frac{gM}{RT}e^{-\frac{gM}{RT}z}\ \)</span>and<span
+class="math inline">\(\ \ {\left.\frac{\partial p}{\partial
+z}\right|}_{z=10m}=-\frac{9,81\cdot 40}{8,14\cdot
+303}e^{-\frac{9,81\cdot 40}{8,14\cdot
+303}10}=-0,03241\frac{bar}{m}\)</span></p>
+<p><span class="math display">\[\frac{dp}{dt}=-0,03241\cdot
+1-0,1=-0,1324\frac{bar}{s}\]</span></p>
+<ol class="alpha" start="3">
+<li><p><span class="math inline">\(\frac{dp}{dt}=\frac{\partial
+p}{\partial z}\underbrace{\frac{dz}{dt}}_{ \begin{array}{c}
+Fluid \\
+Velocity \end{array}
+}+\ \ \ \ \frac{\partial p}{\partial t}\)</span> <span
+class="math display">\[\frac{dp}{dt}=-0,03241\cdot
+2-0,1=-0,1648\frac{bar}{s}\]</span></p></li>
+</ol>
+<p><strong>Vector Notation.</strong> Operations involving vectors and
+tensors have specific rules that can be generalized to any coordinate
+system. Here we present the main operations, those most used. We will
+restrict ourselves to Cartesian coordinates which are simpler to
+explain, to perform equation deductions. Later, the equations in
+cylindrical coordinates will be shown in their final format.</p>
+<p>The dot product of <strong>v</strong> and<span
+class="math inline">\(\mathrm{\nabla }\)</span> <strong></strong> is
+defined as below <span
+class="math display">\[\mathrm{v}\cdot\mathrm{\nabla
+}\mathrm{=}{\mathrm{v}}_{\mathrm{x}}\frac{\mathrm{\partial
+}}{\mathrm{\partial }\mathrm{x}}\mathrm{\ \
+}{\mathrm{v}}_{\mathrm{y}}\frac{\mathrm{\partial }}{\mathrm{\partial
+}\mathrm{y}}\mathrm{\ \ }{\mathrm{v}}_{\mathrm{z}}\frac{\mathrm{\partial
+}}{\mathrm{\partial }\mathrm{z}}\]</span></p>
+<p>Where the independent variables of this equation (x, y and z) are the
+Cartesian variables, positioned orthogonally to each other. Thus, the
+substantive derivative of a scalar quantity can be written as</p>
+<p><span class="math display">\[\begin{equation}
+\frac{D\Phi}{Dt} = \frac{\partial \Phi}{\partial t} + v \cdot \nabla\Phi
+\end{equation}\]</span></p>
+<p>Similarly, <span class="math inline">\({\nabla }^2\)</span><span
+class="math inline">\({}_{\ }\)</span>is defined as <span
+class="math display">\[{\nabla }^2=\frac{{\partial }^2}{\partial
+x^2}+\frac{{\partial }^2}{\partial y^2}+\frac{{\partial }^2}{\partial
+z^2}\]</span></p>
+<p>The expression <span class="math inline">\({\nabla
+}^2\boldsymbol{v}\)</span><strong><span class="math inline">\({}_{\
+}\)</span></strong>is a vector with three components <span
+class="math display">\[\frac{{\partial }^2v_x}{\partial
+x^2}+\frac{{\partial }^2v_x}{\partial y^2}+\frac{{\partial
+}^2v_x}{\partial z^2}\]</span> <span
+class="math display">\[\frac{{\partial }^2v_y}{\partial
+x^2}+\frac{{\partial }^2v_y}{\partial y^2}+\frac{{\partial
+}^2v_y}{\partial z^2}\]</span> <span
+class="math display">\[\frac{{\partial }^2v_z}{\partial
+x^2}+\frac{{\partial }^2v_z}{\partial y^2}+\frac{{\partial
+}^2v_z}{\partial z^2}\]</span></p>
+<p>The divergence of velocity v is represented by <span
+class="math inline">\(\nabla\)</span>×v which results in vector
+quantities in the orthogonal direction of the plane formed by the
+derivatives. This is an interesting way to represent rotational flow as
+we will see later.</p>
+<h2>5.2 VISCOSITY</h2>
+<p>We saw earlier that solids, when subjected to a shear stress, deform
+until they generate a counter stress of equal magnitude, entering into
+equilibrium. Therefore, the stress <span
+class="math inline">\(\tau_{yx}\)</span> is proportional to the
+deformation <span class="math inline">\(\frac{dx}{dy}\)</span> as</p>
+<p><span class="math display">\[\begin{equation}
+    \tau_{yx}=G\frac{dx}{dy} \quad
+\end{equation}\]</span></p>
+<p>In the case of fluids, their deformation is continuous, or rather,
+they flow. Rheology is the science of deformation and flow that includes
+the study of the mechanical properties of materials such as liquids,
+plastics, asphalt, gases, and crystalline materials.</p>
+<p>In the study of fluids, their behavior under shear forces is of
+special interest. This is the case of flow in pipes where the wall
+exerts a force (shear stress) against the movement of the fluid.</p>
+<p>Let us begin our discussion by considering the displacement of a
+plate positioned above a layer of a single-phase and incompressible
+fluid as shown in Figure xxx. The plate, of area <span
+class="math inline">\(A\)</span>, is being displaced to the right as a
+result of the force <span class="math inline">\(F\)</span>. The applied
+stress is <span class="math inline">\(\tau_{yx} =
+\frac{F}{A}\)</span>.</p>
+<figure id="fig2" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_2_Comparison_between_Solid_and_Fluid_Deformations.png" alt="Comparison between Solid and Fluid Deformations" style="width:80.0%" />
+<figcaption>Figure 2: Comparison between Solid and Fluid Deformations</figcaption>
+</figure>
+<p>The liquid in contact with the plate adheres to it; that is, there is
+no slipping between the liquid and the solid surface. This liquid layer
+transfers part of its momentum to the adjacent layer, causing its
+displacement. This process takes place along the adjacent layers of the
+fluid. Therefore, unlike solids, in normal liquids, stress does not
+depend on shear but on the rate of change of shear (<a href="Chapters/chapter_5.html#fig2" data-reference-type="ref" data-reference="fig2">Figure 2</a>).</p>
+<p><span id="eq-5.6"></span><span class="math display">\[\begin{equation}
+\tau_{yx} = \mu \frac{d}{dt}\left(\frac{dx}{dy}\right) = \mu
+\frac{d}{dy}\left(\frac{dx}{dt}\right) = \mu \frac{dv_x(y)}{dy} \quad
+\label{eq:5.6}
+\end{equation}\]</span></p>
+<p>The indices of the stress term should be understood as the
+transmission of momentum in the <span class="math inline">\(y\)</span>
+direction by an applied force in the <span
+class="math inline">\(x\)</span> direction. When a fluid behaves in this
+way, with different layers sliding against each other, we have a
+so-called laminar flow. The relationship between stress and strain rate
+is called viscosity <span class="math inline">\(\mu\)</span>. <a href="Chapters/chapter_5.html#eq-5.6" data-reference-type="ref" data-reference="eq-5.6">Equation 5.6</a> is known as <strong>Newton’s law of
+viscosity</strong>, and fluids whose relationship between stress and
+strain rate is constant (independent of shear rate) are called Newtonian
+fluids.</p>
+<p>Non-Newtonian fluids are those that do not behave according to
+<a href="Chapters/chapter_5.html#eq-5.6" data-reference-type="ref" data-reference="eq-5.6">equation 5.6</a>. A fluid whose strain rate
+decreases with increasing shear rate is called pseudoplastic. A fluid
+whose viscosity increases with decreasing shear rate is called dilatant
+(<a href="Chapters/chapter_5.html#fig3" data-reference-type="ref" data-reference="fig3">Figure 3</a>).</p>
+<figure id="fig3" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_3_Types_of_Fluids.png" alt="Types of Fluids" style="width:90.0%" />
+<figcaption>Figure 3: Types of Fluids</figcaption>
+</figure>
+<p>The term "viscosity" has no meaning for non-Newtonian fluids unless
+related to a specific shear rate. In these cases, an apparent viscosity
+is defined <span class="math inline">\(\mu_a\)</span>. Based on <a href="Chapters/chapter_5.html#eq-5.6" data-reference-type="ref" data-reference="eq-5.6">equation 5.6</a>, we can obtain an apparent viscosity curve as a function of shear
+rate for each type of fluid.</p>
+<p>Fluids that, when subjected to low shear stresses, behave like a
+solid and for higher values of shear stress behave like Newtonian fluids
+are especially important in the gravel removal process during well
+drilling. This is the case of Bingham’s fluid.</p>
+<p><span class="math display">\[\frac{dv_x(y)}{dy} = 0 \quad
+\left|\tau_{yx}\right| = \tau_0\]</span></p>
+<p><span class="math display">\[\tau_{yx} = -\mu_0 \frac{dv_x(y)}{dy}
+\pm \tau_0 \quad \text{if} \quad \left|\tau_{yx}\right| &gt;
+\tau_0\]</span></p>
+<p>Ostwald de Waele proposed a comprehensive equation for the
+representation of non-Newtonian fluids called power law.</p>
+<p><span class="math display">\[\tau_{yx} = -m
+\left|\frac{dv_x(y)}{dy}\right|^{n-1} \frac{dv_x(y)}{dy}\]</span></p>
+<p>where <span class="math inline">\(n\)</span> can take on multiple
+values. Note that when <span class="math inline">\(n = 1\)</span>, the
+equation reduces to the Newtonian fluid equation. Alternatively, the
+above equation could be</p>
+<p><span class="math display">\[\tau_{yx} = -m
+\left(\frac{dv_x(y)}{dy}\right)^n\]</span></p>
+<p>The use of the modulus is done to avoid imaginary values when <span
+class="math inline">\(\frac{dv_x(y)}{dy}\)</span> assumes negative
+values.</p>
+<p>Rheological analyses (viscosity <span
+class="math inline">\(\times\)</span> temperature) are performed on
+crude oil to determine at what temperature this viscosity range is
+reached. <a href="Chapters/chapter_5.html#fig4" data-reference-type="ref" data-reference="fig4">Figure 4</a> presents a survey made for different
+oils.</p>
+<figure id="fig4" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_4_Variation_of_Viscosity_with_Temperature_for_Oils_with_Different_APIs.png" alt="Variation of Viscosity with Temperature for oils with different APIs" />
+<figcaption>Figure 4: Variation of Viscosity with Temperature for oils with
+different APIs</figcaption>
+</figure>
+<h2>5.3 DISPOSAL SCHEMES</h2>
+<p>In the flow in pipes, it is verified that at low speeds the layers of
+fluid move among themselves, without any exchange of matter between
+them. The velocity profile has the parabolic shape shown in <a href="Chapters/chapter_5.html#fig5" data-reference-type="ref" data-reference="fig5">Figure 5</a>. As
+the velocity increases, the flow becomes more diffuse, and the layers
+begin to exchange mass with each other. The average velocity profile
+becomes flatter.</p>
+<figure id="fig5" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_5_Laminar_Transition_and_Turbulent_Flow.png" alt="Laminar, Transition, and Turbulent Flow" style="width:90.0%" />
+<figcaption>Figure 5: Laminar, Transition, and Turbulent Flow</figcaption>
+</figure>
+<p>In practice, there is laminar, transition, and turbulent flow.
+However, in most practical situations, the flow is turbulent. In this
+case, there are no deterministic models that can accurately describe the
+complexity of this flow. To this end, a wide variety of correlations
+were developed based on the dimensionless numbers that characterize the
+relationship between the different forces acting on fluids.</p>
+<p>Based on Buckingham’s theorem, it is verified that there are several
+dimensionless numbers characteristic of the flow.</p>
+<p>Based on the relationship between viscous and gravitational forces,
+Reynolds established a dimensionless number widely used to characterize
+changes between laminar and turbulent flow.</p>
+<p><span class="math display">\[\begin{equation}
+Re = \frac{Dv\rho}{\mu} \quad
+\end{equation}\]</span></p>
+<p>For steel tubes, we have:</p>
+<ul>
+<li><p>Laminar Flow: <span class="math inline">\(0 &lt; Re &lt;
+2000\)</span></p></li>
+<li><p>Transient Flow: <span class="math inline">\(2000 &lt; Re &lt;
+4000\)</span></p></li>
+<li><p>Turbulent Flow: <span class="math inline">\(4000 &lt;
+Re\)</span></p></li>
+</ul>
+<p>Prandtl related the velocity field to the temperature field to
+obtain</p>
+<p><span class="math display">\[\begin{equation}
+    Pr = \frac{C_p \mu}{k} \quad
+\end{equation}\]</span></p>
+<p>Based on the thickness of the thermal boundary layer, Nusselt
+proposed the following dimensionless number</p>
+<p><span class="math display">\[\begin{equation}
+Nu = \frac{hx}{k} \quad
+\end{equation}\]</span></p>
+<p>In pipes, the Nusselt number corresponds to</p>
+<p><span class="math display">\[\begin{equation}
+Nu = \frac{hD}{k} \quad
+\end{equation}\]</span></p>
+<p>Where <span class="math inline">\(h\)</span> corresponds to the heat
+exchange convection coefficient.</p>
+<h2>5.4 MOMENTUM BALANCE</h2>
+<p>Let’s look at the momentum balance in vertical flow in a cylindrical
+pipe. Consider the flow of a thin layer of fluid as shown in <a href="Chapters/chapter_5.html#fig6" data-reference-type="ref" data-reference="fig6">Figure 6</a>.</p>
+<figure id="fig6">
+<img src="Figures/Chap_5/Figure_6_Flow_in_Cylindrical_Tube_Bird.png" alt="Flow in Cylindrical Tube (Bird)" style="width:50.0%" />
+<figcaption>Figure 6: Flow in Cylindrical Tube (Bird)</figcaption>
+</figure>
+<p>Considering a Newtonian fluid, constant density and viscosity, the
+equation of motion (momentum balance) for the laminar flow of
+incompressible fluid in a cylindrical pipe results in:</p>
+<p><span class="math display">\[\begin{equation*}
+\underbrace{\left(2\pi L r \tau_{rz}|_r - 2\pi L r \tau_{rz}|_{r+\Delta
+r}\right) \quad}_{ \begin{array}{c}
+Balanço \hspace{0.1cm} de \hspace{0.1cm} taxa \hspace{0.1cm} de
+\hspace{0.1cm} momentum \hspace{0.1cm}\\
+na \hspace{0.1cm} direção \hspace{0.1cm} radial \hspace{0.1cm}
+\end{array}
+}
++ \hspace{0.4cm}
+\underbrace{\left(2\pi r \Delta r v_z)(\rho v_z)|_{z=0} - (2\pi r \Delta
+r v_z) (\rho v_z)|_{z=L}\right) \quad}_{ \begin{array}{c}
+Balanço \hspace{0.1cm} de \hspace{0.1cm} taxa \hspace{0.1cm} de
+\hspace{0.1cm} momentum \hspace{0.1cm}\\
+na \hspace{0.1cm} direção \hspace{0.1cm} axial \hspace{0.1cm}
+\end{array}
+}
++ \hspace{0.4cm}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\underbrace{2\pi r \Delta r (p_0 - p_L) \quad}_{
+\begin{array}{c}
+Balanço \hspace{0.1cm} de \hspace{0.1cm} Forças\\ \hspace{0.1cm} de
+\hspace{0.1cm} Pressão\hspace{0.1cm}
+\end{array}
+}
++ \hspace{0.4cm}
+\underbrace{2\pi r \Delta r L \rho g \quad}_{ \begin{array}{c}
+Força \hspace{0.1cm} da\\ \hspace{0.1cm} Gravidade
+\end{array}
+}
+= 0
+\end{equation*}\]</span></p>
+<p>Assuming incompressible fluid, then, the velocity <span
+class="math inline">\(v_z\)</span> is equal at <span
+class="math inline">\(z=0\)</span> and <span
+class="math inline">\(z=L\)</span>. Thus, the terms in the axial
+direction of the momentum rate balance cancel out. Dividing by <span
+class="math inline">\(2\pi r\Delta rL\)</span>, and taking the limit as
+<span class="math inline">\(\Delta r\)</span> tends to zero results in:
+<span class="math display">\[\lim_{{\Delta r \to 0}} \left(\frac{\left.
+\left. r\tau _{rz} \right|_{r+\Delta r} -r\tau _{rz} \right|_{r}
+}{\Delta r} \right)=\left(\frac{p_{0} -p_{L} }{L} +\rho
+g\right)r\]</span> <span
+class="math display">\[\frac{d(r\tau_{rz})}{dr}=\left(\frac{p_0-p_L}{L}+\rho
+g\right)r\]</span></p>
+<p>Integrating the equation for <span
+class="math inline">\(\tau_{rz}\)</span>, we get: <span
+class="math display">\[\tau_{rz}=\left(\frac{p_0-p_L}{L}+\rho
+g\right)\frac{r}{2}\]</span></p>
+<p>Note that the stress at the center of the tube (<span
+class="math inline">\(r = 0\)</span>) is zero since there is no velocity
+difference between the layers of fluid. Using Newton’s law of viscosity,
+<span class="math inline">\(\tau_{rz}=-\mu\frac{dv_z}{dr}\)</span>, we
+have: <span
+class="math display">\[-\mu\frac{1}{r}\frac{d}{dr}\left(r\frac{dv_z}{dr}\right)=\left(\frac{p_0-p_L}{L}+\rho
+g\right)\]</span></p>
+<p>And considering that <span class="math inline">\(v_z = 0\)</span> on
+the tube wall (at <span class="math inline">\(r = R\)</span>):</p>
+<p><span class="math display">\[\begin{equation*}
+r = Rv_z(R)=0
+\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+r = 0v_z(0)=\text{finite}
+\end{equation*}\]</span></p>
+<p>Then <span class="math display">\[\begin{equation}
+v_z(r)=\frac{1}{4\mu}\left(\frac{p_0-p_L}{L}+\rho
+g\right)\left(R^2-r^2\right)
+\end{equation}\]</span></p>
+<p>This allows us to determine the velocity profile along the radius of
+the pipe.</p>
+<p>Now consider the flow as shown in <a href="Chapters/chapter_5.html#fig7" data-reference-type="ref" data-reference="fig7">Figure 7</a>.</p>
+<figure id="fig7" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_7_Momentum_Balance.png" alt="Momentum Balance" style="width:3.5in;height:2.5in" />
+<figcaption>Figure 7: Momentum Balance</figcaption>
+</figure>
+<p>Consider the flow in the <span class="math inline">\(x\)</span>
+direction. From the conservation of momentum, we obtain the equation
+(also known as the equation of motion) below: <span
+class="math display">\[\frac{D}{Dt}\left(\rho v_x \Delta x \Delta y
+\Delta z\right)=\underbrace{\rho g_x \Delta x \Delta y \Delta
+z}_{\text{Body Forces}}-\underbrace{\left({\left.{\tau
+}_{xx}\right|}_x-{\left.{\tau }_{xx}\right|}_{x+\Delta x}\right)\Delta y
+\Delta z+\left({\left.{\tau }_{yx}\right|}_y-{\left.{\tau
+}_{yx}\right|}_{y+\Delta y}\right)\Delta z \Delta x+\left({\left.{\tau
+}_{zx}\right|}_z-{\left.{\tau }_{zx}\right|}_{z+\Delta z}\right)\Delta x
+\Delta y}_{\text{Surface Forces}}\]</span></p>
+<p><span id="eq-5.12"></span>Dividing by <span class="math inline">\(\Delta x \Delta y \Delta
+z\)</span> and taking it to the limit we have: <span
+class="math display">\[\begin{equation}
+\rho\frac{Dv_x}{Dt}=\rho g_x-\frac{\partial {\tau }_{xx}}{\partial
+x}-\frac{\partial {\tau }_{yx}}{\partial y}-\frac{\partial {\tau
+}_{zx}}{\partial z}
+\label{eq:5.12}
+\end{equation}\]</span></p>
+<h3>5.4.1 Navier Stokes Equation</h3>
+<p>For a Newtonian and incompressible fluid, Newton’s law for viscosity
+can be written as follows: <span
+class="math display">\[\tau_{xx}=p-2\mu\frac{\partial v_x}{\partial x},
+\quad \tau_{yx}=-\mu\left(\frac{\partial v_x}{\partial y}+\frac{\partial
+v_y}{\partial x}\right), \quad \tau_{zx}=-\mu\left(\frac{\partial
+v_x}{\partial z}+\frac{\partial v_z}{\partial x}\right)\]</span></p>
+<p>Substituting into <a href="Chapters/chapter_5.html#eq-5.12" data-reference-type="ref" data-reference="eq-5.12">equation 5.12</a> we get:
+<span class="math display">\[\rho\frac{Dv_x}{Dt}=\rho g_x-\frac{\partial
+p}{\partial x}+\mu\left(\frac{{\partial }^2v_x}{\partial
+x^2}+\frac{{\partial }^2v_x}{\partial y^2}+\frac{{\partial
+}^2v_x}{\partial z^2}\right)+\mu\frac{\partial }{\partial
+x}\left(\frac{\partial v_x}{\partial x}+\frac{\partial v_y}{\partial
+y}+\frac{\partial v_z}{\partial z}\right)\]</span></p>
+<p>From the continuity equation, we see that the last term on the right
+hand side is zero if we consider the flow to be incompressible: <span
+class="math display">\[\rho\left(\frac{\partial v_x}{\partial
+t}+v_x\frac{\partial v_x}{\partial x}+v_y\frac{\partial v_x}{\partial
+y}+v_z\frac{\partial v_x}{\partial z}\right)=\rho g_x-\frac{\partial
+p}{\partial x}+\mu\left(\frac{{\partial }^2v_x}{\partial
+x^2}+\frac{{\partial }^2v_x}{\partial y^2}+\frac{{\partial
+}^2v_x}{\partial z^2}\right)\]</span></p>
+<p>The above equation is the Navier–Stokes equation for the <span
+class="math inline">\(x\)</span> component in Cartesian coordinates. The
+components in the <span class="math inline">\(y\)</span> and <span
+class="math inline">\(z\)</span> directions are easily deduced from the
+above equation.</p>
+<p><span id="eq-5.13"></span>The broader representation of the Navier–Stokes equation (considering
+transient and compressible fluid), in any coordinate, requires the use
+of vector representation as below: <span
+class="math display">\[\begin{equation}
+\rho\frac{D\boldsymbol{v}}{Dt}=\rho\boldsymbol{g}-\nabla p+\mu{\nabla
+}^2\boldsymbol{v}
+\label{eq:5.13}
+\end{equation}\]</span></p>
+<p>The representation in cylindrical coordinates is especially important
+for studies of flow in pipes, the reason why these equations, in the
+<span class="math inline">\(r\)</span>, <span
+class="math inline">\(\theta\)</span>, and <span
+class="math inline">\(z\)</span> directions, are presented below:</p>
+<p><span class="math display">\[\begin{equation*}
+\begin{split}
+\rho\left(\frac{\partial v_r}{\partial t}+v_r\frac{\partial
+v_r}{\partial r}+\frac{v_{\theta}}{r}\frac{\partial v_r}{\partial
+\theta}-\frac{v_{\theta}^2}{r}+v_z\frac{\partial v_r}{\partial z}\right)
+=
+\end{split}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\begin{split}
+\rho g_r-\frac{\partial p}{\partial r}+ \mu\left[\frac{\partial
+}{\partial r}\left(\frac{1}{r}\frac{\partial }{\partial
+r}\left(rv_r\right)\right)+\frac{1}{r^2}\frac{{\partial }^2v_r}{\partial
+{\theta }^2}-\frac{2}{r^2}\frac{\partial v_{\theta}}{\partial
+\theta}+\frac{{\partial }^2v_r}{\partial z^2}\right]
+\end{split}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\begin{split}
+\rho\left(\frac{\partial v_{\theta}}{\partial t}+v_r\frac{\partial
+v_{\theta}}{\partial r}+\frac{v_{\theta}}{r}\frac{\partial
+v_{\theta}}{\partial \theta}+ \frac{v_r v_{\theta}}{r}+v_z\frac{\partial
+v_{\theta}}{\partial z}\right) =
+\end{split}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\begin{split}
+\rho g_{\theta}-\frac{1}{r}\frac{\partial p}{\partial
+\theta}+\mu\left[\frac{\partial }{\partial
+r}\left(\frac{1}{r}\frac{\partial }{\partial
+r}\left(rv_{\theta}\right)\right)+\frac{1}{r^2}\frac{{\partial
+}^2v_{\theta}}{\partial {\theta }^2}+\frac{2}{r^2}\frac{\partial
+v_r}{\partial \theta}+\frac{{\partial }^2v_{\theta}}{\partial
+z^2}\right]
+\end{split}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\begin{split}
+\rho\left(\frac{\partial v_z}{\partial t}+v_r\frac{\partial
+v_z}{\partial r}+\frac{v_{\theta}}{r}\frac{\partial v_z}{\partial
+\theta}+v_z\frac{\partial v_z}{\partial z}\right) =
+\end{split}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\begin{split}
+\rho g_z-\frac{\partial p}{\partial
+z}+\mu\left[\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial
+v_z}{\partial r}\right)+\frac{1}{r^2}\frac{{\partial }^2v_z}{\partial
+{\theta }^2}+\frac{{\partial }^2v_z}{\partial z^2}\right]
+\end{split}
+\end{equation*}\]</span></p>
+<p>Several specific solutions are presented in the literature. In this
+text, aspects of momentum balance of greater practical interest will be
+presented. For interested readers I recommend the legendary book
+Transport Phenomena, by Bird, Stewart and Lightfoot.</p>
+<h3>5.4.2 Irrotational Flow and Bernoulli’s Equation</h3>
+<p>Several simplifications are made in order to enable the analytical
+solution of the Navier–Stokes equation. Of great importance is the one
+that defines the irrotational flow which will be discussed in the
+sequel. Consider a two-dimensional flow (in the <span
+class="math inline">\(x\)</span> and <span
+class="math inline">\(y\)</span> directions) as shown in <a href="Chapters/chapter_5.html#fig8" data-reference-type="ref" data-reference="fig8">Figure 8</a>.</p>
+<figure id="fig8" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_8_Irrotational_Flow.png" alt="Irrotational Flow" style="width:3.9in;height:2.34in" />
+<figcaption>Figure 8: Irrotational Flow</figcaption>
+</figure>
+<p>When the velocity gradient <span class="math inline">\(\frac{\partial
+v_x}{\partial y}\)</span> is positive, there will be a clockwise
+rotational motion. Similarly, if <span
+class="math inline">\(\frac{\partial v_y}{\partial x}\)</span> is
+positive, then there will be a counterclockwise movement. The final
+rotation will result from the difference between these gradients. In the
+<span class="math inline">\(z\)</span> direction, we get <span
+class="math display">\[\omega_z = \frac{\partial v_y}{\partial x} -
+\frac{\partial v_x}{\partial y}\]</span> Here the right-hand rule is
+adopted, that is, when rotation is counterclockwise, <span
+class="math inline">\(\omega_z\)</span> is positive and conversely, when
+rotation is clockwise, <span class="math inline">\(\omega_z\)</span> is
+negative.</p>
+<p>For the other directions (<span class="math inline">\(x\)</span> and
+<span class="math inline">\(y\)</span>), we have <span
+class="math display">\[\omega_x = \frac{\partial v_z}{\partial y} -
+\frac{\partial v_y}{\partial z}, \quad \omega_y = \frac{\partial
+v_x}{\partial z} - \frac{\partial v_z}{\partial x}\]</span></p>
+<p>The flow is said to be irrotational when the above terms are zero so
+that <span class="math display">\[\frac{\partial v_x}{\partial y} =
+\frac{\partial v_y}{\partial x} \quad \text{and} \quad \frac{\partial
+v_x}{\partial z} = \frac{\partial v_z}{\partial x}\]</span></p>
+<p><span id="eq-5.14"></span>These same arguments can also be presented vectorially as <span
+class="math display">\[\begin{equation}
+\label{eq5.14}
+\nabla \times \boldsymbol{v} = 0 \quad
+\end{equation}\]</span></p>
+<p>Since the flow is irrotational, the relations below become valid
+<span class="math display">\[\frac{{\partial }^2v_x}{\partial y^2} =
+\frac{\partial }{\partial y}\left(\frac{\partial v_x}{\partial y}\right)
+= \frac{\partial }{\partial y}\left(\frac{\partial v_y}{\partial
+x}\right) = \frac{\partial }{\partial x}\left(\frac{\partial
+v_y}{\partial y}\right)\]</span> <span
+class="math display">\[\frac{{\partial }^2v_x}{\partial z^2} =
+\frac{\partial }{\partial z}\left(\frac{\partial v_x}{\partial z}\right)
+= \frac{\partial }{\partial z}\left(\frac{\partial v_z}{\partial
+x}\right) = \frac{\partial }{\partial x}\left(\frac{\partial
+v_z}{\partial z}\right)\]</span></p>
+<p>Thus, the terms on the right-hand side of the Navier–Stokes <a href="Chapters/chapter_5.html#eq-5.13" data-reference-type="eqref" data-reference="eq-5.13">equation (5.13)</a> can be rewritten as follows <span
+class="math display">\[\left(\frac{{\partial }^2v_x}{\partial x^2} +
+\frac{{\partial }^2v_x}{\partial y^2} + \frac{{\partial }^2v_x}{\partial
+z^2}\right) = \frac{\partial }{\partial x}\left(\frac{\partial
+v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial
+v_z}{\partial z}\right)\]</span></p>
+<p>The inertia terms on the left-hand side of the Navier–Stokes equation
+can be rewritten as follows <span
+class="math display">\[v_x\frac{\partial v_x}{\partial x} +
+v_y\frac{\partial v_y}{\partial x} + v_z\frac{\partial v_z}{\partial x}
+= \frac{1}{2}\frac{\partial }{\partial x}\left(v^2_x + v^2_y +
+v^2_z\right)\]</span></p>
+<p>Finally <span class="math display">\[\frac{\partial v_x}{\partial t}
++ \frac{\partial }{\partial x}\left(\frac{v^2_x + v^2_y +
+v^2_z}{2}\right) = g_x - \frac{1}{\rho}\frac{\partial p}{\partial x} +
+\frac{\mu}{\rho}\frac{\partial }{\partial x}\left(\frac{\partial
+v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial
+v_z}{\partial z}\right)\]</span></p>
+<p>Note that <span class="math inline">\(v^2 = v^2_x + v^2_y +
+v^2_z\)</span>.</p>
+<p>For incompressible fluid, the continuity equation tells us that the
+last term on the right-hand side of the above equation is zero. Whereas
+<span class="math display">\[g_x = -g\frac{\partial z}{\partial
+x}\]</span></p>
+<p>The equation becomes <span class="math display">\[\frac{\partial
+v_x}{\partial t} + \frac{\partial }{\partial x}\left(\frac{v^2}{2} +
+\frac{p}{\rho} + gz\right) = 0\]</span></p>
+<p>For the case of steady-state flow, integration of the above equation
+results in <span class="math display">\[\left(\frac{v^2}{2} +
+\frac{p}{\rho} + gz\right) = c\]</span></p>
+<p>Where <span class="math inline">\(c\)</span> = constant. This
+equation tells us that the sum of the terms is constant throughout the
+flow. The equation can be rewritten as <span
+class="math display">\[\begin{equation}
+\frac{\Delta v^2}{2} + \frac{\Delta p}{\rho} + g\Delta z = 0 \quad
+\end{equation}\]</span> The above equation is one of the versions of the
+Bernoulli equation. Note that in this deduction it was considered that
+there is no friction, no thermal exchanges, incompressible fluid, and
+irrotational flow. In other versions, friction is considered, and the
+equation becomes <span class="math display">\[\begin{equation}
+g\Delta z + \frac{\Delta p}{\rho} + \frac{\Delta v^2}{2} = -W_f \quad
+\end{equation}\]</span></p>
+<p>Where <span class="math inline">\(W_f\)</span> = frictional work done
+by the fluid.</p>
+<p><span id="eq-5.17"></span>If we wanted to consider a pump to aid in the flow, then we would
+have <span class="math display">\[\begin{equation}
+\label{eq5.17}
+g\Delta z + \frac{\Delta p}{\rho} + \frac{\Delta v^2}{2} = W_e - W_f
+\quad
+\end{equation}\]</span></p>
+<p>Where <span class="math inline">\(W_e\)</span> = pump work donated to
+the fluid.</p>
+<p>All the above equations are called "Bernoulli equation". We tried to
+demonstrate it through the application of momentum and continuity
+equations. There are, however, other ways to arrive at this same
+equation. We will now see how the Bernoulli equation can be deduced from
+the thermodynamic energy balance.</p>
+<p><strong>Flow Energy Balance.</strong> Energy losses in the flow of
+oil in pipes are due to:</p>
+<ul>
+<li><p>Fluid acceleration. This term is relevant only when in the
+presence of gas because the gas expands with the pressure drop.</p></li>
+<li><p>Gravitational effects, that is, the hydrostatic gradient (weight)
+of the fluid due to its density and vertical distance to the production
+unit.</p></li>
+<li><p>Friction caused by friction between the fluid and the pipe wall
+and between the different fluid layers.</p></li>
+</ul>
+<p>For the vast majority of flow problems, the mechanical energy balance
+is of interest, which will be deduced next from the energy balance for
+open systems. For reversible processes in closed systems, we have the
+following differential representation</p>
+<p><span class="math display">\[dU = dQ +
+dW_{\text{reversible}}\]</span> <span class="math display">\[dU = TdS -
+pdV\]</span> <span class="math display">\[dU + pdV = TdS\]</span></p>
+<p>The energy balance is <span class="math display">\[dU + pdV + Vdp +
+gdz + d\left(\frac{v^2}{2}\right) = dQ + dW_e\]</span></p>
+<p>In pipeline flow, the friction work <span
+class="math inline">\(dW_f\)</span> and heat generation <span
+class="math inline">\(dQ\)</span> increase the entropy of the system.
+The entropy balance is <span class="math display">\[TdS = dQ +
+dW_f\]</span> and <span class="math display">\[dQ = TdS -
+dW_f\]</span></p>
+<p>Substituting in the energy balance, we have <span
+class="math display">\[dU + pdV + Vdp + gdz +
+d\left(\frac{v^2}{2}\right) = TdS - dW_f + dW_e\]</span></p>
+<p>When pumping an incompressible and isothermal fluid, the terms of
+internal energy, <span class="math inline">\(pdV\)</span>, and <span
+class="math inline">\(TdS\)</span> are negligible. The resulting
+equation is <span class="math display">\[Vdp + gdz +
+d\left(\frac{v^2}{2}\right) + dW_f = dW_e\]</span></p>
+<p>The discrete representation leads us to the same Bernoulli equation
+shown before <span class="math display">\[g\Delta z + V\Delta p +
+\frac{\Delta v^2}{2} = W_e - W_f\]</span></p>
+<blockquote>
+<p>Where <span class="math inline">\(W_e\)</span> = pump work given to
+the fluid and <span class="math inline">\(W_f\)</span> = friction work
+done by the fluid.</p>
+</blockquote>
+<p>For practical cases of flow in oil production, the work on the <span
+class="math inline">\(W\)</span> axis corresponds to the work performed
+by pumps, such as in the export of oil to pipelines for example.</p>
+<p>In the case of oil fields with little presence of gas, it is verified
+that, as a rule, the acceleration terms are insignificant and the flow
+can be treated as incompressible single-phase flow. For gas fields, this
+term becomes important and it is necessary to incorporate thermodynamic
+models to describe the behavior of the gaseous phase.</p>
+<h2>5.5 SINGLE-PHASE FLOW</h2>
+<h3>5.5.1 Single-phase Flow of Incompressible Fluid</h3>
+<p>As the specific mass is constant, then, the balance is represented by
+<a href="Chapters/chapter_5.html#eq-5.17" data-reference-type="eqref" data-reference="eq-5.17">equation (5.17)</a>.</p>
+<p>Dividing by <span class="math inline">\(g\)</span> and remembering
+that <span class="math inline">\(V\)</span> corresponds to the specific
+volume (per unit mass), that is <span class="math inline">\(\rho =
+\frac{1}{V}\)</span>, then</p>
+<p><span class="math display">\[\begin{equation*}
+    \Delta z + \frac{\Delta p}{\rho g} + \frac{\Delta v^2}{2g} = h_e -
+h_f
+\end{equation*}\]</span></p>
+<p>By dividing the work terms by <span class="math inline">\(g\)</span>,
+they now have a length dimension, representing the load (head), or
+meters of liquid column according to mechanical engineering jargon. The
+pump head and friction head terms are represented by <span
+class="math inline">\(h_e\)</span> and <span
+class="math inline">\(h_f\)</span>.</p>
+<p>The friction term is determined by: <span
+class="math display">\[\begin{equation*}
+    \frac{\Delta p}{\rho g} = h_f = \frac{2f_F v^2 L}{D g}
+\end{equation*}\]</span></p>
+<p>Note that unlike the gravitational term, where only the elevation
+difference <span class="math inline">\(\Delta z\)</span> is of interest,
+in friction losses, we must consider the entire path traveled L by the
+fluid, both the vertical and horizontal stretches.</p>
+<p>The factor <span class="math inline">\(f_F\)</span> is known as the
+Fanning friction factor. For laminar flow, where <span
+class="math inline">\(Re &lt; 2000\)</span>, the Fanning factor is
+inversely proportional to the Reynolds number: <span
+class="math display">\[\begin{equation}
+    f_F = \frac{16}{Re}
+\end{equation}\]</span></p>
+<p>In this case, the friction term can be determined by the equation
+<span class="math display">\[\frac{\Delta p}{\rho g} = \frac{32 v^2
+L}{\text{Re} \cdot D \cdot g} = \frac{32 L \mu v}{D^2 \rho g}
+\quad\frac{\Delta p}{L} = \frac{32 \mu v}{D^2}\]</span> Laminar flow is
+the case of oil flow in the reservoir rock (in porous media), in the
+flow of drilling mud, in the permeation of CO<span
+class="math inline">\(_2\)</span> in membranes, etc.</p>
+<p>In most cases of flow in production lines or in the export of oil and
+gas from production units, for example, the flow is turbulent. Thus, as
+in the case of flow in porous media, energy losses due to friction are
+determined by correlations based on experiments carried out in
+laboratories. For the determination of friction losses, we will see that
+specific correlations were developed.</p>
+<p>For turbulent flow, where Re <span
+class="math inline">\(\mathrm{&gt;}\)</span> 2,100, the friction factor
+can be estimated using abacuses or empirical correlations. Moody’s
+abacus is one of the most used (<a href="Chapters/chapter_5.html#fig9" data-reference-type="ref" data-reference="fig9">Figure 9</a>). It may
+represent the Darcy-Wiesbach friction factor <span
+class="math inline">\(f_M\)</span><span class="math inline">\({}_{\
+}\)</span>or the Fanning friction factor. They are related as:</p>
+<p><span class="math display">\[\begin{equation}
+    f_F = \frac{f_M}{4}
+\end{equation}\]</span></p>
+<figure id="fig9" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_9_Fanning_Friction_Factor_for_Newtonian_Fluids.png" alt="Fanning Friction Factor for Newtonian Fluids" />
+<figcaption>Figure 9: Fanning Friction Factor for Newtonian Fluids</figcaption>
+</figure>
+<p>Subsequently, a diversity of equations were developed, the
+Colebrook-White equation being one of the most used to generate the
+friction factor in the oil industry. Among various correlations
+developed since then, the Chen correlation (1979) has become very
+popular because it makes explicit the <span
+class="math inline">\(f_F\)</span> and obtains similar accuracy. Chen’s
+correlation has the following form: <span
+class="math display">\[\begin{equation}
+    \frac{1}{\sqrt{f_F}} = -4 \log \left\{ \frac{\epsilon}{3.7065} -
+\frac{5.0452}{Re} \log \left[ \frac{\epsilon^{1.1098}}{2.8257} + \left(
+\frac{7.149}{Re} \right)^{0.8981} \right] \right\}
+\end{equation}\]</span></p>
+<p>Where relative roughness is defined as <span
+class="math inline">\(\varepsilon =\frac{\delta }{D}\)</span>, and <span
+class="math inline">\(\delta\)</span> is the absolute roughness of the
+pipe wall. The Fanning friction factor can also be obtained based on the
+Darcy-Wiesbach friction factor <a href="Chapters/chapter_5.html#fn1" class="footnote-ref"
+id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<p><em><strong>Example.</strong> Consider single-phase flow of liquid in
+a horizontal pipe according to the data below. Determine the friction
+losses.</em></p>
+<blockquote>
+<div class="columns">
+<div class="itemize">
+<p>Length<br />
+Internal Diameter<br />
+Roughness<br />
+Liquid Flow<br />
+Dynamic Viscosity<br />
+Liquid Specific Mass<br />
+L = 2000 m<br />
+D = 6 in = 0.1524 m<br />
+= 0.000045 m<br />
+q = 4000 m^3/d<br />
+= 0.01 Pa s<br />
+= 1000 kg/m^3</p>
+</div>
+</div>
+</blockquote>
+<p><strong>Resolution</strong></p>
+<p>Since the flow is single-phase, incompressible, and the pipe diameter
+is the same throughout the entire section, the velocity can be
+considered constant. As the flow is horizontal, the pressure variation
+is due only to friction losses. In this case, the Bernoulli equation
+becomes:</p>
+<p><span class="math display">\[\begin{equation*}
+    \frac{\Delta p}{\rho g} = -h_f
+\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+    h_f = 4 f_F \frac{L}{D} \frac{v^2 \rho}{2g}
+\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+    \Delta p = -4 f_F \left( \frac{L}{D} \right) \frac{v^2 \rho}{2}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+q=\frac{4000{m^3}/{d}}{(24{h}/{d})({3600s}/{h})}=0,0463\frac{m^3}{s}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+A=\frac{\pi D^2}{4}=\frac{(3,1416)(0,1524m)^2}{4}=0,01824m^2
+\end{equation*}\]</span></p>
+<p>Therefore, <span class="math display">\[\begin{equation*}
+v=\frac{q}{A}=\frac{0,0463{m^3}/{s}}{0,01824m^2}=2,53{m}/{s}
+\end{equation*}\]</span></p>
+<p>To determine the friction factor, we first need to determine the
+Reynolds number and the relative roughness: <span
+class="math display">\[\begin{equation*}
+    Re = \frac{D_i v \rho}{\mu} = \frac{(0,0526 m) \cdot (2,53 m/s)
+\cdot (1000 m/s)}{0,01 Pas} = 46414
+\end{equation*}\]</span> <span class="math display">\[\begin{equation*}
+    \frac{\delta}{D_i} = \frac{0,000045m}{0,1524m} = 0,000295
+\end{equation*}\]</span></p>
+<p>On the abacus, we have <span class="math inline">\(f =
+0,0055\)</span>. Therefore, the friction loss is given by: <span
+class="math display">\[\begin{equation*}
+    \Delta P_f = -h_f \rho g = 4 f_F \left( \frac{L}{D_i} \right)
+\frac{v^2 \rho}{2} = 4 \cdot 0,0055 \left( \frac{2000m}{0,1524m} \right)
+\frac{(2,53 m/s)^2 \cdot (1000 kg/m^3)}{2}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+    \Delta P_f = 924014 \frac{kg}{m/s^2} = 924,014 kPa = 9,24 bar
+\end{equation*}\]</span></p>
+<p>In horizontal flow, there are no gravitational effects, only
+frictional losses. In vertical flow, we have both terms, but in the case
+of offshore fields in deep waters, gravitational terms tend to prevail
+over frictional ones. In practice, the pipelines pass through rough
+terrain with different slopes and there is a mixture of all these
+effects. In a simplified way, the predominant effects on the flow are
+defined by the relationship between the vertical and horizontal sections
+of the pipelines. For example, when there are very long horizontal
+stretches and short vertical stretches, it is said that the flow is
+dominated by the friction terms.</p>
+<p><em><strong>Example.</strong> Consider vertical flow towards the
+platform where the arrival pressure is the gravitational separator
+pressure p<span class="math inline">\(_{Sep.}\)</span> Write an
+expression for the downhole pressure p<span class="math inline">\(_{W\
+}\)</span>as a function of the separator pressure p<span
+class="math inline">\(_{Sep.\ }\)</span>and the volume flow q. Assume
+oil flow only, incompressible single phase.</em></p>
+<p><strong>Resolution.</strong> Starting from the Bernouilli equation
+<span class="math display">\[\Delta z+\frac{\mathit{\Delta}p}{\rho
+g}+\frac{\mathit{\Delta}v^2}{2g}=h_e-h_f\]</span></p>
+<p>As there is no velocity change in the fluid and there is no pump
+exerting external work, then we obtain <span
+class="math display">\[\Delta z+\frac{\mathit{\Delta}p}{\rho
+g}=-h_f\]</span> <span class="math display">\[\Delta p=- \rho gh_f-\rho
+g \Delta z\]</span> <span class="math display">\[p_{Sep}-p_w=- \rho
+gh_f- \rho g \Delta z\]</span></p>
+<p>as <span class="math display">\[h_f=\frac{2f_Fv^2L}{Dg}\]</span></p>
+<p>and <span class="math display">\[v=\frac{q}{A}=\frac{q}{{\pi
+D^2}/{4}}\]</span></p>
+<p>Then <span
+class="math display">\[h_f=\frac{32f_Fq^2L}{\pi^2D^5g}\]</span> <span
+class="math display">\[p_w=p_{Sep}+\frac{32\rho f_FL}{{\pi }^2D^5}q^2+
+\rho g \Delta z\]</span></p>
+<p>In oil production systems, liquid single-phase flow exists when the
+pressure in the flow is above the bubble pressure of the oil. In the
+flow to a production unit, the pressure drop generates gas along the
+flowline.</p>
+<h3>5.5.2 Single-phase Flow of Compressible Fluids</h3>
+<p>Let us now look at the constitutive equations for gas flow in pipes.
+In gas flow, it is necessary to consider the expansion of the gas as the
+pressure drop occurs. Considering adiabatic flow (<span
+class="math inline">\(Q = 0\)</span>), the differential form of the
+energy balance equation per unit mass leads us to: <span
+class="math display">\[\begin{equation}
+    g \, dz + \frac{dp}{\rho} + \frac{dv^2}{2} = -W_f
+\end{equation}\]</span></p>
+<p>In gas flow, there is a variation in velocity due to its expansion,
+so it is interesting to work with mass flow <span
+class="math inline">\(w\)</span> instead of volumetric flow. If we adopt
+the specific volume instead of the specific mass and assuming that the
+mass flow rate is constant, then: <span
+class="math display">\[\begin{equation*}
+    \rho = \frac{1}{V} \hspace{1cm} \quad w = \rho v = \frac{v}{V}
+\hspace{1cm} wV = v
+\end{equation*}\]</span></p>
+<p>From the above relationship, it can be deduced that: <span
+class="math display">\[\begin{equation*}
+    dv^2 = d(wV)^2 = 2wV (wdV + Vdw) = 2w^2 V dV
+\end{equation*}\]</span></p>
+<p>Where <span class="math inline">\(V dw = 0\)</span> since the mass
+flow is constant: <span class="math display">\[\begin{equation*}
+    g \, dz + V \, dp + w^2 V \, dV = -dW_f
+\end{equation*}\]</span></p>
+<p><span class="math display">\[dW_f=2f\left(\frac{d\ell
+}{D}\right)v^2=2f\left(\frac{d\ell }{D}\right)w^2V^2\]</span> <span
+class="math display">\[gdz+Vdp+w^2VdV=-2f\left(\frac{d\ell
+}{D}\right)w^2V^2\]</span></p>
+<p>Dividing by <em>V</em><span class="math inline">\({}^{2\
+}\)</span>and integrating, we get</p>
+<p><span id="eq-5.22"></span><span class="math display">\[\begin{equation}
+\int_{1}^{2} \frac{gdz}{V^2} + \int_{1}^{2} \frac{dp}{V} + w^2 \left[
+\ln \left( \frac{V_2}{V_1} \right) + 2f\left(\frac{L}{D}\right) \right]
+= 0 \label{eq:5.22}
+\end{equation}\]</span></p>
+<p>In the above integration, it was assumed that the friction factor
+<span class="math inline">\(f\)</span> is constant, which is a
+reasonable approximation considering turbulent flow. From <a href="Chapters/chapter_5.html#eq-5.22" data-reference-type="eqref" data-reference="eq-5.22">equation (5.22)</a>, we can determine the flow for
+certain conditions like adiabatic and isothermal flow. Assuming an ideal
+gas, we can use: <span class="math display">\[\begin{equation*}
+\ln \left( \frac{V_2}{V_1} \right) = \ln \left( \frac{p_1}{p_2} \right)
+\label{eq:lnV}
+\end{equation*}\]</span></p>
+<p><span id="eq-5.23"></span>Replacing the specific volume by the inverse of the specific mass
+<span class="math inline">\(V = \frac{1}{\rho}\)</span>, the above
+equation can be rewritten as: <span
+class="math display">\[\begin{equation}
+\int_{1}^{2} \rho^2 gdz + \int_{1}^{2} \rho dp + w^2 \left[ \ln \left(
+\frac{p_1}{p_2} \right) + 2f\left(\frac{L}{D}\right) \right] = 0
+\label{eq:5.23}
+\end{equation}\]</span></p>
+<p>From the ideal gas equation, we have <span class="math inline">\(\rho
+= \frac{pM}{RT}\)</span> and from the relationship between pressure and
+height <span class="math inline">\(p = \rho gz\)</span>, we have:</p>
+<p><span class="math display">\[\begin{align*}
+dp = \rho gdz \hspace{0,5cm}\Rightarrow \hspace{0,5cm} dp =
+\frac{pM}{RT} gdz \hspace{0,5cm}
+\Rightarrow \hspace{0,5cm}
+\int \frac{dp}{p} = \int \frac{M}{RT} gdz \hspace{0,5cm}
+\Rightarrow \hspace{0,5cm} \ln p = -\frac{M}{RT} gz
+\end{align*}\]</span></p>
+<p>Where the negative sign is because the pressure drops with the
+increase of <span class="math inline">\(z\)</span>. <span
+class="math display">\[\begin{equation*}
+p = e^{-\frac{M}{RT} gz} \quad \text{and} \quad \rho = \frac{M}{RT}
+e^{-\frac{M}{RT} gz} \label{eq:rho}
+\end{equation*}\]</span></p>
+<p><span id="eq-5.24"></span>The above relationship associates the specific mass with the <span
+class="math inline">\(z\)</span> dimension. We can now substitute this
+expression into the first term of the energy balance equation: <span
+class="math display">\[\begin{equation}
+\int_{1}^{2} \frac{M}{RT} e^{-\frac{2Mg}{RT} z} gdz + \int_{1}^{2}
+\frac{pM}{RT} dp + w^2 \left[ \ln \left( \frac{p_1}{p_2} \right) +
+2f\left(\frac{L}{D}\right) \right] = 0 \label{eq:5.24}
+\end{equation}\]</span></p>
+<p><span id="eq-5.25"></span><span class="math display">\[\begin{equation}
+\frac{1}{2g} e^{-\frac{2Mg}{RT} (z_1 - z_2)} + \frac{M(p_2^2 -
+p_1^2)}{2RT} + w^2 \left[ \ln \left( \frac{p_1}{p_2} \right) +
+2f\left(\frac{L}{D}\right) \right] = 0 \label{eq:5.25}
+\end{equation}\]</span></p>
+<p>The above equation is implicit in <span
+class="math inline">\(w\)</span> since <span
+class="math inline">\(f\)</span> depends on the flow rate. The phenomena
+involved in compressible single-phase flow in offshore pipelines are
+greatly affected by heat exchange with seawater and by the Joule Thomson
+effects of gas expansion. Therefore, there are no analytical models that
+solve these equations. As a rule, it is necessary to make use of
+numerical methods.</p>
+<h2>5.6 MULTIPHASE FLOW</h2>
+<p>In multiphase flow, there is a change in the distribution of fluids,
+which can separate into different phases and flow at different speeds
+along the pipe. It is affected by several variables such as gas-liquid
+ratio, pipe slope, densities, etc.</p>
+<p>A widely used classification defines horizontal and vertical
+two-phase flow, as shown in <a href="Chapters/chapter_5.html#fig10" data-reference-type="ref" data-reference="fig10">Figure 10</a>.</p>
+<figure id="fig10" data-latex-placement="ht">
+<img src="Figures/Chap_5/Figure_10_Vertical_and_Horizontal_Flow_Regimes.png" alt="Vertical and Horizontal Flow Regimes" style="width:80.0%" />
+<figcaption>Figure 10: Vertical and Horizontal Flow Regimes</figcaption>
+</figure>
+<p>In both cases, the classification of regimes is empirical, based
+entirely on experimental observations.</p>
+<p>When flow regimes are classified according to the progressive
+increase of the gas flow in relation to the liquid flow, it is verified
+that there are four types in the two-phase vertical flow: bubble, slug,
+transition, and annular.</p>
+<p><strong>Bubble Flow:</strong> Gas phase as uniformly dispersed
+bubbles in flow section, dominated by continuous liquid phase;</p>
+<p><strong>Slug Flow</strong> or Intermittent: Large gas bubbles in the
+form of "bullets" (known as Taylor bubbles) flow in a "queue" isolating
+stretches practically only with liquid (which may contain small
+dispersed bubbles). Bubbles occupy almost the entire flow section,
+allowing a thin layer of liquid around. The flow is intermittent, as
+stretches are alternated with almost only liquid and others with almost
+only gas;</p>
+<p><strong>Transition Flow:</strong> Agitated and oscillatory flow, with
+a tendency for both phases to dominate short stretches of flow with
+distinct irregular shapes.</p>
+<p><strong>Annular Flow:</strong> Gas has velocity and flowrate large
+enough to continuously occupy a central cylindrical channel, with the
+liquid, with lower velocity, but also intact, confined to flow as a
+hollow cylinder next to the pipe wall. The gaseous core may contain
+dispersed liquid.</p>
+<p>In two-phase horizontal flow, in addition to the bubble, slug, and
+annular flow regimes, there are plug flow, stratified, and wave flow
+regimes.</p>
+<p><strong>Plug Flow</strong>: Portions or Plugs of gas originate from
+the coalescence of bubbles and move axially inside the continuous liquid
+phase, defining a picture of soft intermittent flow;</p>
+<p><strong>Stratified Flow</strong>: Liquid and gas flow separately; the
+continuous liquid flows at the bottom of the pipe with the gas above it;
+waves are not observed;</p>
+<p><strong>Wave Flow</strong>: Stratified flow, but with waves at the
+gas-liquid interface and some liquid dispersion in the gas; waves do not
+touch the upper wall of the pipe;</p>
+<p>Several studies have been carried out with the objective of
+predicting the flow regime based on measurable variables. In the initial
+development of correlations for multiphase flow, laboratory tests were
+carried out under different flow conditions, with emphasis on the work
+of Hagendorn and Brown. Mandhane et al. presented a flow regime map as a
+function of gas and liquid (surface) velocities.</p>
+<p>Velocities are defined as: <span
+class="math display">\[u_L=\frac{q_L}{A}\]</span> <span
+class="math display">\[u_G=\frac{q_G}{A}\]</span></p>
+<blockquote>
+<p>Where:</p>
+<p><em>A</em> = The cross-sectional area of the tube</p>
+<p><em>u<span class="math inline">\({}_{L}\)</span></em><span
+class="math inline">\({}_{\ }\)</span>= velocity of the liquid</p>
+<p><em>u<span class="math inline">\({}_{G}\)</span></em><span
+class="math inline">\({}_{\ }\)</span>= velocity of the gas</p>
+<p><em>q<span class="math inline">\({}_{L}\)</span></em><span
+class="math inline">\({}_{\ }\)</span>= volumetric flow of the
+liquid</p>
+<p><em>q<span class="math inline">\({}_{G}\)</span></em><span
+class="math inline">\({}_{\ }\)</span>= volumetric gas flow</p>
+</blockquote>
+<p>The <a href="Chapters/chapter_5.html#fig11" data-reference-type="ref" data-reference="fig11">Figure 11</a> presents a Two-Phase Flow Pattern Map for cylindrical
+pipes with air and water at 15.5 <span class="math inline">\({}^{o\
+}\)</span>C having superficial velocities as coordinates (CHISHOLM,
+1983). <a href="Chapters/chapter_5.html#fig11" data-reference-type="ref" data-reference="fig11">Figure 11A</a> depicts the domains of the six horizontal flow
+patterns, while <a href="Chapters/chapter_5.html#fig11" data-reference-type="ref" data-reference="fig11">Figure 11B</a> does the same for the four vertical flow
+patterns. These maps are only qualitative representations of the air and
+water system.</p>
+<figure id="fig11" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_11_Two_Phase_Flow_Pattern_Maps_a_Horizontal_B_Vertical.png" alt="Two-phase Flow Pattern Maps (a) Horizontal (b) Vertical" style="width:90.0%" />
+<figcaption>Figure 11: Two-phase Flow Pattern Maps (a) Horizontal (b)
+Vertical</figcaption>
+</figure>
+<p>In most mathematical developments for multiphase flow, only two
+phases are represented; gas and liquid. In petroleum production systems,
+it is considered that the liquid phase consists of oil and water.</p>
+<p>In 1973, Beggs and Brill published “Study of Two-Phase Flow in
+Inclined Pipes”, in which they presented their experiments with water
+and air and developed a correlation to predict the behavior of
+multiphase fluid flow. They worked with water flows of up to 1,000
+barrels per day and gas flows of up to 300,000 cubic feet per day. The
+tests were carried out on an acrylic tube with a diameter of 1 and 1.5
+inches and a length of 90 feet, supported by a winch to change the
+inclination between -90 and 90 degrees, with downward and upward flow,
+respectively. They developed a method for determining the boundaries of
+flow pattern maps and correlations for determining head loss.</p>
+<p>To estimate the pressure drop, Beggs and Brill proposed the equation
+below:</p>
+<p><span id="eq-5.26"></span><span id="eq-5.27"></span><span class="math display">\[\begin{align}
+\frac{dp}{d\ell} &amp;= \frac{{\left( \frac{dp}{d\ell}
+\right)}_{\text{friction}} + {\left( \frac{dp}{d\ell}
+\right)}_{\text{elevation}}}{1 - E_k} \label{eq:5.26} \\
+\frac{dp}{d\ell} &amp;= \frac{f \frac{{\rho}_n u_m^2}{2D} + {\rho}_m g
+\sin \theta}{1 - E_k} \label{eq:5.27}
+\end{align}\]</span></p>
+<p>The first component of the numerator is related to the influence of
+friction between the particles themselves and between the particles and
+the pipe wall. The second term in the numerator refers to the
+contribution due to the elevation of the fluid.</p>
+<p><span id="eq-5.28"></span>The term <span class="math inline">\(E_k\)</span> corresponds to the
+contribution of the pressure drop due to acceleration, which is often
+negligible: <span class="math display">\[\begin{equation}
+E_k = \frac{u_{m} u_{G} \rho_m}{p} \label{eq:5.28}
+\end{equation}\]</span></p>
+<p>When working with two phases, it is necessary to estimate
+thermodynamic properties such as density and gas fraction. Thermodynamic
+simulators are used to generate tables with the values of these
+properties for different temperatures and pressures.</p>
+<p>In upward multiphase flow, the difference in density causes the dense
+phase to slip, as the lighter (gas) phase moves faster than the denser
+phase (liquid). Consequently, certain parts of the pipeline are filled
+by a phase in a different proportion to its total volumetric fraction at
+the entrance of the pipe. For this reason, it is common to highlight the
+volume of liquid retained in pipe sections as liquid <span
+class="math inline">\(h_L\)</span>holdup. <span
+class="math display">\[h_L=\frac{V_L}{Vpipe}=\frac{volume\ occupied\ by\
+the\ liquid\ in\ the\ pipe}{volume\ of\ the\ pipe\ }\]</span></p>
+<blockquote>
+<p>where</p>
+<p><span class="math inline">\(h_L\)</span>= retained liquid,</p>
+<p><span class="math inline">\(V_L\)</span>= volume of the liquid phase
+in the pipe</p>
+<p><em>V<span class="math inline">\({}_{pipe}\)</span></em> = volume of
+the pipe</p>
+</blockquote>
+<p>Liquid holdup is the ratio of the volume of a pipe section occupied
+by liquid to the total volume of that pipe section. The liquid holdup
+can vary from zero, when the section has only gas flow, to one, when the
+section has only liquid flow. Consequently, the gas holdup is defined
+as</p>
+<p><span class="math display">\[\begin{equation*}
+h_G=1-h_L
+\end{equation*}\]</span></p>
+<blockquote>
+<p>where:</p>
+<p><em>h<span class="math inline">\({}_{G}\)</span></em><span
+class="math inline">\({}_{\ }\)</span>= gas holdup</p>
+</blockquote>
+<p>The holdup depends on the flow regime, the properties of the fluid,
+and the configuration and size of the pipes. Its calculation can only be
+determined quantitatively through experimental measurements. In this
+sense, multiphase flow models can be classified into two categories:
+homogeneous flow models (without slip between phases) and
+non-homogeneous models (with slip between phases).</p>
+<p>Non-homogeneous models are more accurate than homogeneous flow
+models. They are usually presented in the form of empirical correlation.
+Slip and flow regime effects are considered in different ways.</p>
+<p>Among the non-homogeneous models, there is a group that calculates
+the holdup through correlations common to all flow regimes. In this
+group, the models by Hagedorn &amp; Brown (upward vertical flow, bubble
+or slug regimes), Dukler, Dukler &amp; Eaton &amp; Flanigan, Dukler
+&amp; Minami I and II (horizontal flows, with different options for
+holdup) and Oliemans, stand out. Gray (horizontal gas flows with
+condensate).</p>
+<p>Among the non-homogeneous models, whose correlations vary according
+to the flow regime, Hagedorn &amp; Brown, Duns &amp; Ros (upward
+vertical flow, bubble, slug and annular-fog regimes), Orkiszewski
+(upward vertical flow, bubble, slug regimes) stand out. and annular-fog,
+often used for heavy oils) and Beggs &amp; Brill, Beggs &amp; Brill
+&amp; Palmer, Mukherjee &amp; Brill (valid for any slope, often used
+when no other information is available), Aziz &amp; Govier &amp;
+Fogarasi (upward vertical flow, bubble regimes, slug).</p>
+<p>When there is no slip, liquid holdup is determined by the ratio of
+the volume of liquid in a section of pipe to the volume of the section
+of pipe that would exist if the gas and liquid flowed at the same
+velocity. The calculation of the no-slip liquid holdup, represented by
+the equation below, is done using the in-situ gas flow rates, <em>q<span
+class="math inline">\({}_{G}\)</span></em><span
+class="math inline">\({}_{,}\)</span> and the liquid, <em>q<span
+class="math inline">\({}_{L}\)</span></em><span
+class="math inline">\({}_{.}\)</span> The no-slip gas holdup is defined
+by the equation below</p>
+<p><span class="math display">\[\begin{align}
+\lambda_L &amp;= \frac{q_L}{q_L + q_G} \\
+\lambda_G &amp;= 1 - \lambda_L
+\end{align}\]</span></p>
+<blockquote>
+<p>where:</p>
+<p><span class="math inline">\(\lambda_L\)</span> = no-slip liquid
+holdup, dimensionless<br />
+<span class="math inline">\(\lambda_G\)</span> = gas holdup,
+dimensionless.</p>
+</blockquote>
+<p>The velocity of the fluid is</p>
+<p><span class="math display">\[\begin{align}
+\nu_L &amp;= \frac{q_L}{A \cdot h_L} \\
+\nu_G &amp;= \frac{q_G}{A \cdot h_G}
+\end{align}\]</span></p>
+<p>The superficial velocity of each phase is: <span
+class="math display">\[\begin{align}
+u_{L} &amp;= \frac{q_L}{h_L} \\
+u_{G} &amp;= \frac{q_G}{h_G}
+\end{align}\]</span></p>
+<blockquote>
+<p>where:<br />
+<span class="math inline">\(u_{G}\)</span> = superficial velocity of the
+gas phase<br />
+<span class="math inline">\(u_{L}\)</span> = superficial velocity of the
+liquid phase.</p>
+</blockquote>
+<p>The superficial velocity of the mixture <span
+class="math inline">\(u_m\)</span> is the sum of the surface velocities
+of the liquid and gas phases: <span
+class="math display">\[\begin{equation}
+u_m = u_{G} + u_{L}
+\end{equation}\]</span></p>
+<p>The slip velocity <span class="math inline">\(v_s\)</span> is given
+by the difference between the actual velocities of the gaseous and
+liquid phases shown in the equation below: <span
+class="math display">\[\begin{equation}
+\nu_s = v_G - \nu_L = \frac{u_{G}}{h_G} - \frac{u_{L}}{h_L}
+\end{equation}\]</span></p>
+<blockquote>
+<p>Where:<br />
+<span class="math inline">\(v_L\)</span> = actual liquid velocity,
+m/s<br />
+<span class="math inline">\(v_G\)</span> = actual gas velocity,
+m/s<br />
+<span class="math inline">\(v_S\)</span> = slipping velocity, m/s</p>
+</blockquote>
+<p>Using the previous definitions for velocity, the no-slip holdup can
+also be calculated as: <span class="math display">\[\begin{equation}
+\lambda_L = \frac{u_{L}}{u_m}
+\end{equation}\]</span></p>
+<p>The specific mass of the multiphase mixture is obtained by the
+weighed specific masses of each of the phases, it can be calculated
+using the equations below <span
+class="math display">\[\rho_m=\rho_Lh_{L(\theta )}+\rho_G[1-h_{L(\theta
+)}]\]</span> <span
+class="math display">\[\rho_n=\rho_L\lambda_L+\rho_G[1-\lambda_{L(\theta)}]\]</span></p>
+<blockquote>
+<p>Where:</p>
+</blockquote>
+<p><span class="math display">\[V=\frac{1}{\rho}\]</span></p>
+<blockquote>
+<p><span class="math inline">\(\rho_G\)</span>= Gas density, kg/m <span
+class="math inline">\({}^{3}\)</span></p>
+<p><span class="math inline">\(\rho_L\)</span>= Specific mass of the
+liquid, kg/m<span class="math inline">\({}^{3}\)</span></p>
+<p><span class="math inline">\(\rho_n\)</span>= Specific mass of the
+multiphase mixture weighted by <span
+class="math inline">\(\lambda\)</span><span
+class="math inline">\({}_{L,}\)</span> kg/m<span
+class="math inline">\({}^{3}\)</span></p>
+<p><em>h<span class="math inline">\({}_{L}\)</span></em><span
+class="math inline">\({}_{\ }\)</span>(<em><span
+class="math inline">\(\theta\)</span></em>) = Holdup for a given slope
+with angle <em><span class="math inline">\(\theta\)</span></em></p>
+<p><em>h<span class="math inline">\({}_{L}\)</span></em><span
+class="math inline">\({}_{\ }\)</span>(0) = Holdup on a horizontal pipe,
+ie zero slope</p>
+</blockquote>
+<p>The transition limits of the flow pattern map are determined from the
+Froude number (Fr) of the mixture <span
+class="math display">\[Fr_m=\frac{u^2_m}{gD}\]</span></p>
+<p>and dimensionless numbers L1, L2, L3 and L4 below</p>
+<p><span class="math display">\[\begin{equation}
+L_1 = 316 \lambda_L^{0,302}
+\end{equation}\]</span></p>
+<p><span class="math display">\[\begin{equation}
+L_2 = 0,000925 \lambda_L^{-2,4684}
+\end{equation}\]</span></p>
+<p><span class="math display">\[\begin{equation}
+L_3 = 0,10 \lambda_L^{-1,4516}
+\end{equation}\]</span></p>
+<p><span class="math display">\[\begin{equation}
+L_4 = 0,5 \lambda_L^{-6,738}
+\end{equation}\]</span></p>
+<p>The logical test is performed as follows.</p>
+<blockquote>
+<p>Segregated</p>
+<p><span class="math inline">\({\lambda }_L&lt;0,01\ and\
+Fr_m&lt;L_1\)</span><span class="math inline">\({}_{\ }\)</span>or <span
+class="math inline">\(\lambda_L \geq 0,01\ and\ Fr_m&lt;L_2\)</span></p>
+<p>Transition</p>
+<p><span class="math inline">\({\lambda }_L\ge 0,01\)</span><span
+class="math inline">\({}_{\ }\)</span>and <span
+class="math inline">\(L_2&lt;Fr_m \leq L_3\)</span></p>
+<p>Distributed</p>
+<p><span class="math inline">\({\lambda }_L&lt;0,4\ and\ Fr_m\ge
+L_1\)</span><span class="math inline">\({}_{\ }\)</span>or <span
+class="math inline">\(\lambda _L \geq 0,4\ and\ Fr_m&gt;L_4\)</span></p>
+<p>Intermittent</p>
+<p><span class="math inline">\(0,01\le {\lambda }_L&lt;0,4\ and\
+L_3&lt;Fr_m\le L_1\)</span> or <span class="math inline">\(\lambda_L
+\geq 0,4\ and\ L_3&lt;Fr_m \leq L_4\)</span></p>
+</blockquote>
+<p>The liquid holdup equation for horizontal flow is <span
+class="math display">\[h_{L(0)}=\frac{a{\lambda
+}^b_L}{Fr^c_m}\]</span></p>
+<p>Given that the empirical coefficients are provided in Table 1</p>
+<table id="table1">
+<caption>Empirical coefficients for the calculation of liquid
+holdup</caption>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Flow Regime</strong></th>
+<th style="text-align: center;"><strong>a</strong></th>
+<th style="text-align: center;"><strong>b</strong></th>
+<th style="text-align: center;"><strong>c</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Segregated</td>
+<td style="text-align: center;">0,980</td>
+<td style="text-align: center;">0,4846</td>
+<td style="text-align: center;">0,0868</td>
+</tr>
+<tr>
+<td style="text-align: center;">Intermittent</td>
+<td style="text-align: center;">0,845</td>
+<td style="text-align: center;">0,5351</td>
+<td style="text-align: center;">0,0173</td>
+</tr>
+<tr>
+<td style="text-align: center;">Distributed</td>
+<td style="text-align: center;">1,065</td>
+<td style="text-align: center;">0,5824</td>
+<td style="text-align: center;">0,0609</td>
+</tr>
+</tbody>
+</table>
+<p>The incline liquid holdup is determined by<br />
+<span class="math display">\[\begin{equation*}
+h_{L(\theta )}=\psi \cdot h_{L(0)}
+\end{equation*}\]</span></p>
+<p>Where <span class="math inline">\(\Psi\)</span> is a slope
+correlation factor, defined as</p>
+<p><span class="math display">\[\begin{equation*}
+\psi=1+C[{sin (\ }1,8\theta)-0,333{{sin}^3 (\ }1,8\theta)]
+\end{equation*}\]</span></p>
+<blockquote>
+<p>Where,</p>
+<p><span class="math inline">\(\theta\)</span> = Current angle in the
+pipeline;</p>
+<p>C = Liquid holdup parameter.</p>
+</blockquote>
+<p>The holdup parameter, C, is defined by the equation below <span
+class="math display">\[C=(1-\lambda_L){ln (\
+}e\lambda^f_LN^g_{Lv}Fr^h_m)\]</span></p>
+<p><em>W</em>here <span>N<span
+class="math inline">\({}_{LV}\)</span></span><span
+class="math inline">\({}_{\ }\)</span>is a dimensionless number called
+the liquid velocity number and can be calculated by the equation below
+<span class="math display">\[N_{LV}=1,938u_L{\left(\frac{{\rho
+}_L}{{\sigma }_L}\right)}^{\frac{1}{4}}\]</span></p>
+<blockquote>
+<p>where</p>
+<p><span class="math inline">\(\sigma_L\)</span>= surface tension of the
+liquid phase</p>
+</blockquote>
+<p>Table <a href="Chapters/chapter_5.html#table2" data-reference-type="ref" data-reference="table2">2</a> represents the empirical coefficients for
+C<span class="math inline">\(\mathrm{\ge}\)</span>0 that are determined
+as e, f, g and h for the calculation of the net holdup parameters.</p>
+<table id="table2">
+<caption>Empirical coefficients for the calculation of liquid holdup
+parameters</caption>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Flow Configuration</strong></th>
+<th style="text-align: center;"><strong>e</strong></th>
+<th style="text-align: center;"><strong>f</strong></th>
+<th style="text-align: center;"><strong>g</strong></th>
+<th style="text-align: center;"><strong>h</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Upward Segregated</td>
+<td style="text-align: center;">0,011</td>
+<td style="text-align: center;">-3,7608</td>
+<td style="text-align: center;">3,5390</td>
+<td style="text-align: center;">-1,6140</td>
+</tr>
+<tr>
+<td style="text-align: center;">Upward Intermittent</td>
+<td style="text-align: center;">2,960</td>
+<td style="text-align: center;">0,3050</td>
+<td style="text-align: center;">-0,4473</td>
+<td style="text-align: center;">0,0978</td>
+</tr>
+<tr>
+<td style="text-align: center;">Upward Distributed</td>
+<td colspan="4" style="text-align: center;">C=0 and <span
+class="math inline">\(\psi\)</span>=1</td>
+</tr>
+<tr>
+<td style="text-align: center;">Downward</td>
+<td style="text-align: center;">4,700</td>
+<td style="text-align: center;">-0,3692</td>
+<td style="text-align: center;">0,1244</td>
+<td style="text-align: center;">-0,5056</td>
+</tr>
+</tbody>
+</table>
+<p>When the flow pattern is in the transition region, the liquid holdup
+must be interpolated between the segregated and intermittent flow
+patterns as follows: <span class="math display">\[h_{L(\theta),\mathrm{transition}}=A\cdot h_{L(\theta),\mathrm{segregated}}+(1-A)\cdot h_{L(\theta),\mathrm{intermittent}}\]</span></p>
+<p>Being: <span
+class="math display">\[A=\frac{L_3-Fr_m}{L_3-L_2}\]</span></p>
+<p>Beggs &amp; Brill (1982) proposed the following equation to calculate
+the friction factor for two phases <span
+class="math display">\[f_{tp}=f_n\left(\frac{f_{tp}}{f_n}\right)\]</span></p>
+<p>Where <em>f<span class="math inline">\({}_{tp}\)</span></em><span
+class="math inline">\({}_{\ }\)</span>is the two-phase friction factor
+and <em>f<span class="math inline">\({}_{n}\)</span></em><span
+class="math inline">\({}_{\ }\)</span>is the normalized friction factor
+obtained from the Churchill correlation (1977).</p>
+<p><span class="math display">\[f_n=8\left[\left(\frac{8}{Re}\right)^{12}
++ \frac{1}{{\left(A+B\right)}^{3/2}}\right]^{1/12}\]</span></p>
+<p><span class="math display">\[A=\left\{2{,}457\ln
+\left[\frac{1}{\left(\frac{7}{Re}\right)^{0,9} + 0,27
+\left(\frac{\varepsilon}{d}\right)}\right]\right\}^{16}\]</span></p>
+<p><span
+class="math display">\[B=\left(\frac{37530}{Re}\right)^{16}\]</span></p>
+<p>Being <span class="math inline">\(\epsilon\)</span> = relative
+roughness.</p>
+<p>The Reynolds number is defined in terms of the physical properties of
+the mixture and the equation is given by the equation below: <span
+class="math display">\[{Re =\ }\frac{{\rho }_nu_md}{{\mu
+}_n}\]</span></p>
+<p>The relationship of the biphasic friction factor and the normalized
+friction factor was obtained experimentally and resulted in the equation
+below: <span class="math display">\[\frac{f_{tp}}{f_n}=e^z\]</span></p>
+<p>on what: <span class="math display">\[s=\frac{{ln
+y}}{\left[-0,0523+3,182{ln y}-0,8725({ln y})^2+0,01853({ln
+y})^4\right]}\]</span></p>
+<p>in which <span class="math display">\[y=\frac{{\lambda
+}_L}{{\left(h_{L(\theta )}\right)}^2}\]</span></p>
+<blockquote>
+<p>When 1 <span class="math inline">\(\mathrm{&lt;}\)</span> y <span
+class="math inline">\(\mathrm{&lt;}\)</span> 1,2 then s = ln (2,2y –
+1,2)</p>
+</blockquote>
+<p><em><strong>Example.</strong> Consider the vertical flow of oil and
+gas in a well with the data below. Determine the frictional losses using
+Beggs and Brill:</em></p>
+<ul>
+<li><p><span class="math inline">\(q_L = 2000 bpd\)</span></p></li>
+<li><p><span class="math inline">\(q_G = 0,1 mmscf/d\)</span></p></li>
+<li><p>T = 175º F</p></li>
+<li><p>p = 800 psi</p></li>
+<li><p><span class="math inline">\({\varepsilon} = 4,5 \cdot 10^{-5}
+m\)</span></p></li>
+<li><p><span class="math inline">\({\mu_L} = 2 cp\)</span></p></li>
+<li><p><span class="math inline">\({\mu_G} = 0,0131 cp\)</span></p></li>
+<li><p><span class="math inline">\({\sigma_{GL}} = 28
+dyna/cm\)</span></p></li>
+<li><p>D = 4 in</p></li>
+<li><p>h = 1000m = 3280 ft</p></li>
+<li><p><span class="math inline">\({\rho_L} = 49,9
+lb/ft^3\)</span></p></li>
+<li><p><span class="math inline">\({\rho_G} = 2,6
+lb/ft^3\)</span></p></li>
+</ul>
+<p><strong>Resolution</strong></p>
+<p>From the data provided, one obtains:</p>
+<p><span class="math inline">\(Fr_m=0,299\)</span>, <span
+class="math inline">\(\lambda_L=0,836\)</span>, L <span
+class="math inline">\({}_{1\ }\)</span>=299,4 , L <span
+class="math inline">\({}_{2\ }\)</span>=0,00144 , L <span
+class="math inline">\({}_{3\ }\)</span>=0,13 , L <span
+class="math inline">\({}_{4\ }\)</span>=1,67,</p>
+<p>Therefore,</p>
+<p><span class="math inline">\({\lambda }_L \geq 0,4
+\hspace{0.1cm}\)</span>and<span class="math inline">\(\hspace{0.1cm}
+L_3&lt;Fr_m \leq L_4\)</span></p>
+<p>so the flow is intermittent. Using the table to obtain a, b, and c,
+we have <span class="math display">\[y_{L0}=\frac{a{\lambda
+}^b_L}{Fr^c}=\frac{0,845\cdot
+0,836^{0,5351}}{0,299^{0,0173}}=0,784\]</span></p>
+<p>C is determined and <span class="math inline">\(\psi\)</span><span
+class="math inline">\({}_{\ }\)</span>where d, e, f, g are obtained from
+table 2 <span class="math display">\[C=\left(1-{\lambda }_L\right){ln
+\left(e{\lambda }^f_LN^g_{LV}Fr^h_m\right)\ }=\left(1-0,836\right){ln
+\left(2,960\cdot 0,836^{0,3050}\cdot 3,34^{-0,4473}\cdot
+0,299^{0,0978}\right)\ }=0,061\]</span> <span
+class="math display">\[\psi=1+C\left[{sin (\ }1,8\theta)-0,333{{sin}^3
+(\ }1,8\theta)\right]=1+0,061\left[{sin (\ }1,8 \cdot
+\frac{\pi}{2})-0,333{{sin}^3 (\ }1,8 \cdot
+\frac{\pi}{2})\right]=1,003\]</span></p>
+<p>The yL parameter is <span
+class="math display">\[y_L=y_{L0}\psi=0,784\cdot
+1,003=0,786\]</span></p>
+<p>in-situ density is <span class="math display">\[{\rho
+}_m=y_L\rho_L+y_G\rho_G=0,836\cdot 49,9+\left(1-0,836\right)\cdot
+2,6=42,1lb/ft^3\]</span></p>
+<p>For the pressure gradient, it is first necessary to determine the
+density and viscosity of the mixture. <span
+class="math display">\[\rho=\rho_L\lambda_L+\rho_G\lambda_G=49,9\cdot
+0,836+2,6\cdot 0,164=42,14lb/ft^3\]</span> <span
+class="math display">\[\mu_m=\mu_L\lambda_L+\mu_G\lambda_G=2\cdot
+0,0836+0,0131\cdot 0,164=1,67cp\]</span></p>
+<p>The Reynolds number is</p>
+<p><span class="math display">\[{{Re}_m = 1488\ }\frac{{\rho
+}_mu_mD}{{\mu }_m}=\frac{42,1\cdot 1,78\cdot
+\frac{4}{12}}{1,67}=22257\]</span></p>
+<p>The roughness number is</p>
+<p><span class="math display">\[\dfrac{\epsilon}{D} = \dfrac{\dfrac{4,5
+\cdot 10^{-5}}{0,3048}}{\dfrac{4}{12}} = 4,47 \cdot 10^{-4}\]</span></p>
+<p>The <span class="math inline">\(f_m\)</span> number is</p>
+<p><span class="math display">\[\dfrac{1}{\sqrt{f_m}} = -2\cdot log
+\bigg [\dfrac{4,47 \cdot 10^{-4}}{3,7065} - \dfrac{5,0452}{22257} \cdot
+log \bigg(0,354 (4,47 \cdot 10^{-4)^{1,1098}} +
+\dfrac{5,8506}{22257^{0,8981}} \bigg )\bigg] = 0,0263\]</span></p>
+<p>The s number is <span class="math display">\[x=\frac{{\lambda
+}_L}{y^2_L}=\frac{0,836}{0,618}=1,35\]</span> <span
+class="math display">\[S=\frac{{ln (\ }x)}{\left(-0,0523+3,182{ln (\
+}x)-0,8725{\left[{ln (\ }x)\right]}^2+0,01853{\left[{ln (\
+}x)\right]}^4\right)}\]</span> <span class="math display">\[S=\frac{{ln
+(\ }1,35)}{\left(-0,0523+3,182{ln (\ }1,35)-0,8725{\left[{ln (\
+}1,35)\right]}^2+0,01853{\left[{ln (\
+}1,35)\right]}^4\right)}=0,364\]</span></p>
+<p>Solving for f <span class="math display">\[f = f_m
+e^S=0,0263e^{0,364}=0,0378\]</span></p>
+<p>So the friction gradient is <span
+class="math display">\[{\left(\frac{dp}{d\ell
+}\right)}_{fric\textrm{\c{c}}ao}=\frac{2f_{tp}}{g_c}\frac{\dot{ρ}u^2_m}{D}=\frac{2\cdot
+0,0378\cdot 19,1\cdot 10,94^2}{32,17\cdot
+0,203}=2,42lb/ft=0,017psi/ft\]</span></p>
+<p>There are today several simulators of multiphase flow that make use
+of PVT and flow correlations, and solve the equations of conservation of
+mass, momentum and energy, in order to obtain the pressure and
+temperature curves along the flow process. They can provide transient
+(very useful in well start-up situations) or permanent regime estimates,
+coupled (implicitly or explicitly) to flow simulators in the
+reservoir.</p>
+<figure id="fig12" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_12_Severe_Slug.png" alt="Severe Slug" style="width:30.0%" />
+<figcaption>Figure 12: Severe Slug</figcaption>
+</figure>
+<p>When a production line with a negative slope in the horizontal
+section flows in a stratified regime, long slugs called severe slugs may
+occur (<a href="Chapters/chapter_5.html#fig12" data-reference-type="ref" data-reference="fig12">Figure 12</a>). Taitel-Dukler developed models to determine the
+condition in which the flow becomes stratified allowing to predict the
+conditions for the occurrence of severe slug. Nunes, Medeiros and Araújo
+(2011) didactically present models developed by Taitel for delimitation
+of regions in the plane of superficial velocities in which severe
+slugging can occur, as well as the actions that can be adopted to avoid
+its occurrence.</p>
+<h2>5.7 CHOKES</h2>
+<p>The wells are made up of pipes that decrease in diameter as we
+approach the sea floor. On the platform, chokes are installed, valves
+used to control the flow and pressure of the system. The relationship
+between flow rate and pressure drop (<span
+class="math inline">\(\Delta\)</span>P) is known as Cv. The Cv is
+obtained experimentally for each choke type, size and opening position,
+using water in a standard condition. International standards <a
+href="Chapters/chapter_5.html#fn2" class="footnote-ref" id="fnref2"
+role="doc-noteref"><sup>2</sup></a>provide, respectively, flow equations
+and test procedures for obtaining Cv and other factors for calculation,
+both for incompressible and compressible fluids. In a simplified way,
+using water as fluid, the Cv can be obtained from the equation
+below:</p>
+<p><span class="math display">\[\begin{equation}
+\mathrm{Cv} = Q \sqrt{\frac{\gamma}{\Delta P}}
+\end{equation}\]</span></p>
+<blockquote>
+<p>On what:</p>
+<p>Q = flow rate in gallons per minute</p>
+<p><span class="math inline">\(\gamma\)</span> = density of water @
+60ºF</p>
+<p><span class="math inline">\(\Delta\)</span>P = pressure differential
+in psi</p>
+</blockquote>
+<p>The Cv is numerically equal to the number of gallons (US) of water @
+60<span class="math inline">\(\mathrm{{}^\circ}\)</span>F flowing
+through the choke in a 1 minute period when the differential pressure
+between the inlet and outlet is 1 psi. For each shock type and size, the
+manufacturer provides the Cv curve. The most common types of are Needle
+and Cage. Needle -type chokes are most commonly used. <a href="Chapters/chapter_5.html#fig13" data-reference-type="ref" data-reference="fig13">Figure 13</a>
+illustrates the needle choke concept and its main components.</p>
+<figure id="fig13" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_13_Needle_Type_Choke_Type_Chokes_Are_Most_Often_Used_for_Subsea_Applications.png" alt="Needle type choke type chokes are most often used for subsea applications." style="width:60.0%" />
+<figcaption>Figure 13: Needle type choke type chokes are most often used for subsea
+applications.</figcaption>
+</figure>
+<p>Gate-type chokes are more commonly used for subsea applications.</p>
+<h2>5.8 PRESSURE CURVES – NODAL ANALYSIS</h2>
+<p>In the reservoir, the flow q flowing into a producing well will
+depend on the pressure differential existing between the pressure (at
+the limits) of the reservoir and the pressure at the bottom of the well,
+<span class="math inline">\(p_e\)</span>– <span
+class="math inline">\(p_w\)</span>. The smaller the <span
+class="math inline">\(p_w\)</span> the greater this differential and the
+greater the flow q. The available pressure curve is also known as IPR
+(Inflow Performance Relationship).</p>
+<p>From the well to the platform, the flow depends on the difference
+between <span class="math inline">\(p_w\)</span> – <span
+class="math inline">\(p_{sep}\)</span> where <span
+class="math inline">\(p_{sep}\)</span> is the pressure in the production
+separator in the platform processing plant. In this case, the greater
+the <span class="math inline">\(p_w\)</span> the greater the flow rate
+q. The resulting curve is the required pressure curve also known as TPR
+(Tubing Performance Relationship). The meeting of the IPR and TPR curves
+defines the flow (operational point), as shown in <a href="Chapters/chapter_5.html#fig14" data-reference-type="ref" data-reference="fig14">Figure 14</a>.</p>
+<figure id="fig14" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_14_Required_and_Available_Pressure_Curves.png" alt="Required and Available Pressure Curves" style="width:50.0%" />
+<figcaption>Figure 14: Required and Available Pressure Curves</figcaption>
+</figure>
+<p>The methodology for solving the problem of flow through the meeting
+point (node) of two curves is known as nodal analysis.</p>
+<p>There are several models for the IPR. The Vogel (quadratic) model is
+widely used. Vogel proposed the equation below</p>
+<p><span class="math display">\[\begin{equation}
+\frac{q}{q_{\max}} = 1 - 0,2 \frac{p_w}{p_e} -0,8
+\left(\frac{p_w}{p_e}\right)^2
+\end{equation}\]</span></p>
+<p>From where you can get an expression for pressure <span
+class="math inline">\(p_w\)</span>:</p>
+<p><span class="math display">\[\begin{equation*}
+p_w = 0,125 \, p_e \left[\sqrt{81 - 80
+\left(\frac{q}{q_{\max}}\right)}-1\right]
+\end{equation*}\]</span></p>
+<p><em><strong>Example:</strong> A production test on a well yielded the
+following results: <span class="math inline">\(p_{sat}\)</span> = 470
+bar, <span class="math inline">\(p_e\)</span>= 730 bar, production of
+5000 m^3/day with <span class="math inline">\(p_w\)</span> = 700 bar.
+Determine the IPR of the well using the Vogel model.</em></p>
+<p><strong>Resolution.</strong> By Vogel’s model</p>
+<p><span class="math display">\[\begin{equation*}
+\frac{5000}{q_{max}} = 1-0,2 \frac{700}{730}
+-0,8{\left(\frac{700}{730}\right)}^2
+\end{equation*}\]</span></p>
+<p>it follows that <span class="math inline">\(q_{max}\)</span>= 68850
+m^3/d.<br />
+<span class="math display">\[\begin{equation*}
+\frac{q}{68850}=1-0,2\frac{p_w}{730}-0,8{\left(\frac{p_w}{730}\right)}^2
+\end{equation*}\]</span></p>
+<p><span class="math inline">\(p_W\)</span> explicit. <span
+class="math display">\[p_w=0,125\cdot
+730\left[\sqrt{81-80\left(\frac{q}{68850}\right)}-1\right]\]</span></p>
+<p>Whose curve of <span class="math inline">\(p_w\)</span> as a function
+of flow is shown in <a href="Chapters/chapter_5.html#fig15" data-reference-type="ref" data-reference="fig15">Figure 15</a>.</p>
+<figure id="fig15" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_15_Available_Pressure.png" alt="Available Pressure" style="width:50.0%" />
+<figcaption>Figure 15: Available Pressure</figcaption>
+</figure>
+<p>The IPR curve allows estimating the well flow for different bottom
+pressures and also serves as a reference for well productivity.</p>
+<p>The productivity index (PI) is an alternative form of pressure curve
+representation available. your definition is</p>
+<p><span class="math display">\[\begin{equation}
+\mathrm{IP} = \frac{q}{P_e - P_w}
+\end{equation}\]</span></p>
+<p>For IP and <span class="math inline">\(p_e\)</span> constant, the
+graph of well pressure (<span class="math inline">\(p_w\)</span>) versus
+flow (q) is a straight line with slope -1/IP (<a href="Chapters/chapter_5.html#fig16" data-reference-type="ref" data-reference="fig16">Figure 16</a>). <span
+class="math display">\[p_W=-\frac{1}{IP}q+p_e\]</span></p>
+<figure id="fig16" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_16_Well_Pressure_P_W_Versus_Flow_Q.png" alt="Well pressure ( \(p_w\) ) versus flow (q)" style="width:50.0%" />
+<figcaption>Figure 16: Well pressure (<span class="math inline">\(p_w\)</span>)
+versus flow (q)</figcaption>
+</figure>
+<p>If we compare the IP model with the simplified reservoir flow model
+as presented in Chapter Reservoirs (chapter 3) we see that rearranging
+this last equation <span class="math display">\[q=\frac{k2\pi rh}{\mu
+}\frac{(p_e-p_w)}{{ln \left(\frac{r_e}{r_w}\right)\ }}\]</span></p>
+<p>we get <span class="math display">\[\frac{q}{(p_e-p_w)}=\frac{k2\pi
+rh}{\mu }\frac{1}{{ln \left(\frac{r_e}{r_w}\right)\ }}\]</span></p>
+<p>From which it follows that <span
+class="math display">\[IP=\frac{q}{p_e-p_w}=\frac{k2\pi rh}{\mu {ln
+\left(\frac{r_e}{r_w}\right)\ }}\]</span></p>
+<p>The linear IP model applies reasonably well when pressures in the
+porous medium are greater than the saturation pressure (single phase for
+oil). In the presence of gas (that is, below the saturation pressure),
+due to the relative permeability effect, for the same <span
+class="math inline">\(\mathrm{\Delta}\)</span>p there is a lower liquid
+flow.</p>
+<p>In countries that adopt the metric system, IP usually has units <span
+class="math inline">\(\frac{{\mathrm{m}}^{\mathrm{3}}\mathrm{/d}}{\mathrm{kgf/}{\mathrm{cm}}^{\mathrm{2}}}\)</span>while
+countries that adopt the English system use <span
+class="math inline">\(\frac{\mathrm{bbl/d}}{\mathrm{psi}}\)</span>. The
+flow rate here refers to the volume of liquid produced and determined
+under standard conditions of 1 atm and 20 <span
+class="math inline">\({}^{o\ }\)</span>C, so the generated gas is not
+considered.</p>
+<p>For some simplified cases, it is possible to obtain an expression for
+the required pressure curve based on the Bernoulli equation. This is the
+case of single-phase incompressible fluid flow. Consider the well
+configuration shown in <a href="Chapters/chapter_5.html#fig16" data-reference-type="ref" data-reference="fig16">Figure 16</a>. In this case, the Bernoulli equation
+is <span class="math display">\[\Delta z+\frac{\mathit{\Delta}p}{\rho
+g}+\frac{\mathit{\Delta}v^2}{2g}=-h_f\]</span></p>
+<p>Assuming that the diameter of the well pipes and the production lines
+are the same, then we can assume that <span class="math inline">\(\Delta
+v=0\)</span>. In this case we have</p>
+<p><span class="math display">\[\Delta z+\frac{p_w-p_{sep}}{\rho
+g}=-\frac{2f_Fv^2L}{Dg}\]</span></p>
+<p>Replacing <span class="math inline">\(q=v\frac{\pi \cdot
+D^2}{4}\)</span> <span
+class="math display">\[p_w=p_{sep}+\underbrace{\frac{32\rho f_FL}{{\pi
+}^2D^5}}_{a}q^2+\underbrace{\rho g \Delta z}_{b}\]</span></p>
+<p>Which can be rewritten as <span
+class="math display">\[p_w=aq^2+b\]</span></p>
+<p>Where the unit of q is m<span class="math inline">\({}^{3}\)</span>/s
+and p<span class="math inline">\({}_{w\ }\)</span>is Pa.</p>
+<figure id="fig17" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_17_Offshore_Flow_Pressures.png" alt="Offshore Flow Pressures" style="width:50.0%" />
+<figcaption>Figure 17: Offshore Flow Pressures</figcaption>
+</figure>
+<p><em><strong>Example.</strong> Consider the well test described in the
+previous example where the IPR curve was determined. Consider that the
+production system designed for the field has the data below. Write an
+expression for the TPR (background pressure <span
+class="math inline">\(p_w)\)</span> as a function of the pressure <span
+class="math inline">\(p_{sep}\)</span> in the platform’s production
+separator and the volumetric flow rate q. Consider single-phase liquid
+flow in pressure drop calculations and assume mean density equal to 850
+kg/m <span class="math inline">\({}^{3\ }\)</span>to account for the
+presence of gas in the gravitational term. Cross the TPR and IPR curves
+to determine the flow from the producing well.</em></p>
+<blockquote>
+<p>Length L = 10,000 m</p>
+<p>Height h = 7,000 m</p>
+<p>Internal Diameter <span class="math inline">\(d_i\)</span> = 6 in =
+0,1524 m</p>
+<p>Roughness <span class="math inline">\(\delta\)</span> = 0,000045
+m</p>
+<p>Liquid Flow q= 5,000 m <span
+class="math inline">\({}^{3/}\)</span>d</p>
+<p>Dynamic Viscosity <span class="math inline">\(\mu\)</span> = 0,01
+Pa s</p>
+<p>Liquid Specific Mass <span class="math inline">\(\rho\)</span> =
+850 kg/m<span class="math inline">\({}^{3}\)</span></p>
+<p>Static Pressure <span class="math inline">\(p_e\)</span> = 240
+bar</p>
+</blockquote>
+<p><strong>Resolution.</strong> To obtain the TPR, we must first
+determine the velocity and the Reynolds number. <span
+class="math display">\[v=\frac{q}{A}=\frac{5000/24/3600}{{\pi (6\cdot
+0,0254)^2}/{4}}=3,17\frac{m}{s}\]</span> <span
+class="math display">\[{Re =\ }\frac{D_iv\rho}{\mu}=\frac{6\cdot
+0,0254\cdot 3,17\cdot 850}{0,01}=41095\]</span></p>
+<p>On Moody’s abacus, we get</p>
+<p><span class="math inline">\(F_m\)</span> = 0,0055</p>
+<p>So for the equation below</p>
+<p><span class="math display">\[\begin{equation*}
+p_w=p_{sep}+\underbrace{\frac{32\rho f_ML}{{\pi
+}^2D^5}}_{a}q^2+\underbrace{\rho g \Delta z}_{b}
+\end{equation*}\]</span></p>
+<p>we have <span class="math display">\[a=\frac{32\rho f_ML}{{\pi
+}^2D^5}=\frac{32\cdot 850\cdot 0,0055\cdot 10000}{3,1416^2\cdot
+0,1524^5}=2,47\cdot 10^9\frac{Pa}{{m^3}/{s}}\]</span></p>
+<p><span class="math display">\[\mathrm{b=}\rho \mathrm{g}\Delta
+\mathrm{z=1000}\mathrm{\cdot }\mathrm{9,81}\mathrm{\cdot
+}\mathrm{7000=5,837}\mathrm{\cdot
+}\mathrm{1}0^{\mathrm{6}}\mathrm{Pa}\]</span></p>
+<p>Changing the pressure unit to bar and the flow unit to m <span
+class="math inline">\({}^{3/}\)</span>d, the equation below is obtained.
+<span class="math display">\[p_w=p_{sep}+2,47\cdot
+10^{-6}q^2+583,7\]</span></p>
+<p>Crossing the TRP and IPR curves, the graph in <a href="Chapters/chapter_5.html#fig18" data-reference-type="ref" data-reference="fig18">Figure 18</a>
+is obtained. The well flow should be 6200 m <span
+class="math inline">\({}^{3/}\)</span>d.</p>
+<figure id="fig18" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_18_TRP_and_IPR_Curves.png" alt="TRP and IPR curves" style="width:50.0%" />
+<figcaption>Figure 18: TRP and IPR curves</figcaption>
+</figure>
+<h2>5.9 ARTIFICIAL LIFTING</h2>
+<p>As a rule, the maturing of oil fields causes both the loss of
+pressure in the reservoir and the increase in the weight of the liquid
+column in the well as a result of the increase in water production
+(since water has a higher density than gas or the oil). In both cases,
+there is a reduction in the outflow of the wells, so that at some point
+in the productive life of an oil field, there is a need to use
+production methods that donate energy to the fluids to produce more oil.
+These methods are known as artificial lift methods.</p>
+<p>The most commonly used artificial lift methods are gas- lift,
+mechanical pumping and submerged centrifugal pumping (BCS). Mechanical
+pumping is widely used onshore (<a href="Chapters/chapter_5.html#fig19" data-reference-type="ref" data-reference="fig19">Figure 19</a>).</p>
+<figure id="fig19" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_19_Mechanical_Pumping.jpg" alt="Mechanical pumping" style="width:50.0%" />
+<figcaption>Figure 19: Mechanical pumping</figcaption>
+</figure>
+<p>In offshore wells, submersible centrifugal pumps are installed to
+assist in the flow of heavy oils. They are called subsea submersible
+centrifugal pumps, BCSS.</p>
+<p>The gas – lift uses the energy contained in the gas to lift fluids
+(oil and water) to the surface. It is a method of simple implementation
+and maintenance and, therefore, is the most used in offshore production.
+The gas is injected at the base of the well through a gas- lift valve
+that aims to control the flow and generate a good dispersion of gas
+bubbles. The drop in fluid density causes an increase in flow. Well
+tests are performed to determine the ideal flow rate for each well.</p>
+<figure id="fig20" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_20_Gas_Lift_and_BCSS.png" alt="Gas Lift and BCSS" style="width:50.0%" />
+<figcaption>Figure 20: Gas Lift and BCSS</figcaption>
+</figure>
+<p>As it acts to reduce the weight of the fluid column, the lift gas
+causes a reduction in the required pressure curve (TPR) in flows
+dominated by gravitational effects, as is the case with vertical flow.
+Since the BCSs act by donating pressure energy to the fluids, they are
+effective both in flows dominated by gravitational effects and in those
+dominated by friction effects (<a href="Chapters/chapter_5.html#fig20" data-reference-type="ref" data-reference="fig20">Figure 20</a>).</p>
+<p>Lift gas to a well, the required pressure curve is shifted downwards,
+as if the reservoir now saw a lower wellbore pressure (<a href="Chapters/chapter_5.html#fig21" data-reference-type="ref" data-reference="fig21">Figure 21</a>).</p>
+<figure id="fig21" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_21_Required_Pressure_Curve_with_Gas_Lift_and_BCS.jpg" alt="Required pressure curve with gas lift and BCS" style="width:30.0%" />
+<figcaption>Figure 21: Required pressure curve with gas lift and BCS</figcaption>
+</figure>
+<p>Submerged centrifugal pumping is interesting for very heavy oils. The
+multistage centrifugal pump and its motor are inserted into the well.
+The transmission of electrical energy is done by cables, which are one
+of the biggest sources of operational problems. As they work in extreme
+conditions, these pumps need maintenance approximately every 3 years.
+This relatively low mean time between failures (mean time between
+failures or MTBF) is a negative factor in the technical-economic
+attractiveness of the method, especially in the offshore environment,
+since, in addition to causing well stoppage during pump replacement, it
+requires intervention with probes.</p>
+<p>When used offshore, submerged centrifugal pumping is known as BCSS
+(subsea submerged centrifugal pumping). Alternatively, they can be
+installed on the sea floor and, in this case, they are called Pumping
+Module or MOBO. They are easier to maintain, but have limited energy
+transfer to the produced fluid when compared to pumps installed inside
+the wells. Mobos are known as boosting systems, that is, they help or
+act as intermediaries in the transfer of energy to fluids.</p>
+<h2>5.10 FLOW ASSURANCE</h2>
+<p>Although some reservoirs have high temperatures, attention should be
+paid to the cooling caused by the fluids produced on their way to the
+platform, since the temperature of sea water at great depths is around
+4ºC. In these cases, thermal exchanges are relevant and need to be
+considered. In <a href="Chapters/chapter_5.html#fig22" data-reference-type="ref" data-reference="fig22">Figure 22a</a>, we see the sea temperature profile in
+the Campos Basin. In <a href="Chapters/chapter_5.html#fig22" data-reference-type="ref" data-reference="fig22">Figure 22b</a>, we see an example of a temperature and
+pressure profile (thermo-hydraulic profile) for an offshore oil
+producing well.</p>
+<figure id="fig22" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_22_Temperature_Profile_Campos_Basin_of_the_Sea_and_in_a_Producing_Well.png" alt="Temperature Profile (Campos Basin) of the Sea and in a Producing Well" style="width:80.0%" />
+<figcaption>Figure 22: Temperature Profile (Campos Basin) of the Sea and in a
+Producing Well</figcaption>
+</figure>
+<p>Pipelines used in oil production are subject to depositions such as
+scale, organic deposits, hydrates. The term Flow Assurance was coined by
+Petrobras in the 1980s for the activity of predicting, controlling and
+mitigating the phenomena that affect the flow of fluids from the well to
+the production unit.</p>
+<p>Production systems must provide conditions for cleaning and
+inspection in order to determine the integrity of equipment and piping.
+Pigs are used for descaling in oil pipelines, liquid trapped in gas
+pipelines, and inspection of pipelines. They are instruments with a
+diameter slightly larger than the pipe that move under pressure in the
+pipes.</p>
+<figure id="fig23" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_23_Cleaning_Pig_Own_and_Inspection_Pig.png" alt="Cleaning Pig (own) and Inspection Pig" style="width:80.0%" />
+<figcaption>Figure 23: Cleaning Pig (own) and Inspection Pig</figcaption>
+</figure>
+<p>For cleaning, “foam pig” (high density polyurethane material) can be
+used to remove low density material. It is not possible to remove
+material that is very dense and strongly adhered to the walls of the
+pipes with the foam pig. In these cases, scraper pigs were developed
+(<a href="Chapters/chapter_5.html#fig23" data-reference-type="ref" data-reference="fig23">Figure 23 a</a>).</p>
+<p>For inspection, instrumented pigs use the measurement of the
+deformation of the blades to detect internal deformations in the pipes.
+They store this information that, when treated, allow to determine
+variations in the thickness of the walls of the pipes (<a href="Chapters/chapter_5.html#fig23" data-reference-type="ref" data-reference="fig23">Figure 23 b</a>). Pigs are launched using the pig launcher (<a href="Chapters/chapter_5.html#fig24" data-reference-type="ref" data-reference="fig24">Figure 24</a>).</p>
+<figure id="fig24" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_24_Pig_Launcher.jpg" alt="Pig Launcher" style="width:60.0%" />
+<figcaption>Figure 24: Pig Launcher</figcaption>
+</figure>
+<h3>5.10.1 Inorganic Scale</h3>
+<p>Incrustations (or accumulations of inorganic crystalline deposits)
+result from the precipitation of salts present in the reservoir water
+called connate water. The precipitation of these salts occurs when their
+solubility limit is reached, mainly caused by changes in pH, pressure,
+temperature or change in water composition. Normally, they are caused by
+the deposition of Strontium Sulfate, Barium Sulfate or Calcium Carbonate
+(<a href="Chapters/chapter_5.html#fig25" data-reference-type="ref" data-reference="fig25">Figure 25</a>). They are combated with the addition of
+chemical products, which can be carried out in the rock formation in the
+vicinity of the well, an operation called squeezing. Also chemicals can
+be added on the topsides in order to protect the equipment from
+this.</p>
+<p>The total salt content in produced water varies greatly, ranging from
+2000 mg/l to 280000 mg/l. Connate water is in equilibrium under the
+pressure and temperature conditions of the reservoir. At a concentration
+of 280000 mg/l water is completely saturated with salts.</p>
+<figure id="fig25" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_25_Incrustations_in_Pipes.png" alt="Incrustations in Pipes" style="width:50.0%" />
+<figcaption>Figure 25: Incrustations in Pipes</figcaption>
+</figure>
+<p>The phenomena involved in the precipitation of insoluble salts (such
+as barium and strontium sulfates) when sea water meets connate water is
+still being studied by the oil industry. Thermodynamic simulators can
+predict the conditions of pH, pressure and temperature in which these
+phenomena occur, but they are not able to determine the paths taken by
+the injected water and the prevailing conditions in the different
+conditions of the reservoir, given the complexity of an oil reservoir.
+There are occasions when deposition occurs in the rock formation of the
+reservoir and inside the producing well. This situation occurs when, for
+example, sea water, rich in sulfate, is injected into formations whose
+water contains barium or strontium. In some cases, it is necessary to
+intervene in the well, in which strongly alkaline complexing agents are
+injected to remove incrustation and, subsequently, anti-incrustation is
+injected around the well for prevention. Thus, many companies adopt a
+Sulphate Removal Unit (SRU) when water samples contain high quantities
+of Ba or Sr salts.</p>
+<h3>5.10.2 Hydrates</h3>
+<p>Hydrates are crystals that have the appearance of ice, also known as
+clarates, formed by gas molecules that are encapsulated in a structure
+composed of water molecules. The gas molecules bind to the water
+molecules forming the first aggregates that undergo nucleation and
+crystal growth. Water molecules are linked by hydrogen bonds forming
+structures as shown in <a href="Chapters/chapter_5.html#fig26" data-reference-type="ref" data-reference="fig26">Figure 26</a>.</p>
+<figure id="fig26" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_26_Structure_Formed_by_Water_Capable_of_Encapsulating_Gas.png" alt="Structure formed by water capable of encapsulating gas" style="width:50.0%" />
+<figcaption>Figure 26: Structure formed by water capable of encapsulating
+gas</figcaption>
+</figure>
+<p>Within each structure formed by water, there must be enough gas to
+stabilize the crystal. The gases that can form hydrates are light
+hydrocarbons (methane, ethane, propane and butane), <span
+class="math inline">\(N_2\)</span>, <span
+class="math inline">\(CO_2\)</span> and <span
+class="math inline">\(H_2S\)</span>. Hydrates are formed under
+conditions of high pressure and low temperature.</p>
+<figure id="fig27" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_27_Hydrate_Block_Removed_from_a_Pig_Receiver.png" alt="Hydrate block removed from a pig receiver" style="width:60.0%" />
+<figcaption>Figure 27: Hydrate block removed from a pig receiver</figcaption>
+</figure>
+<p>In gas fields (or even gas associated with a small amount of oil),
+located offshore, the temperature and pressure conditions for the
+formation of hydrates are often reached in wells and production lines.
+In <a href="Chapters/chapter_5.html#fig27" data-reference-type="ref" data-reference="fig27">Figure 27</a>, a hydrate block removed from a pig
+receiver can be seen. In these cases, in addition to thermal insulation,
+combating hydrates must also be done by adding chemical inhibitors. For
+the gas to be exported, the platforms currently have dehydration units
+whose purpose is to remove water from the gas so that the Dew Point is
+below the lowest temperature to which it will be exposed during its
+flow..</p>
+<p>Critical locations for offshore processing where hydrate normally
+forms are:</p>
+<ul>
+<li><p>Gas lift lines, due to the decrease in temperature caused by the
+thermal exchange with the marine environment and the drop in pressure in
+the lift gas valve of the well.</p></li>
+<li><p>Export gas pipeline, especially at low points where water
+accumulates.</p></li>
+<li><p>Non-associated gas production lines, due to the decrease in
+temperature after the wet christmas tree, caused by thermal exchange
+with the marine environment.</p></li>
+</ul>
+<p><strong>Conditions for Hydrate Formation.</strong> The
+pressure-temperature (PxT) curves of pure substances, such as propane,
+for example, help in understanding the conditions for the formation of
+hydrates. In <a href="Chapters/chapter_5.html#fig28" data-reference-type="ref" data-reference="fig28">Figure 28 (a)</a>, Pure Gas Hydrate Formation Curves,
+we see that at temperatures lower than 0 <span
+class="math inline">\({}^{o\ }\)</span>C, hydrate and ice may be
+present. The intersection of the PxT curve with the vapor pressure curve
+shows the maximum temperature that hydrate can form. Above this
+temperature, there is no formation of hydrates even at high pressures.
+<a href="Chapters/chapter_5.html#fig28" data-reference-type="ref" data-reference="fig28">Figure 28 (b)</a> shows us a similar graph for other
+pure substances.</p>
+<figure id="fig28" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_28_Pure_Gas_Hydrate_Formation_Curves_a_Propane_B_Others.png" alt="Pure Gas Hydrate Formation Curves (a) Propane, (b) Others" style="width:90.0%" />
+<figcaption>Figure 28: Pure Gas Hydrate Formation Curves (a) Propane, (b)
+Others</figcaption>
+</figure>
+<p>In practice, we need to determine the conditions for hydrate
+formation for a mixture of substances, as is the case with natural gas.
+In this case, the Katz method, based on gas density, is widely used due
+to its simplicity and excellent results for sweet gas (with up to 5%
+acidic gases). It is a simple method that involves only a single graph.
+Wilcox and colleagues, measuring hydrate formation for three gas
+mixtures designated as gas B, C, and D, composed of hydrocarbon mixtures
+from methane to pentane, with one of them containing 0,64% nitrogen (gas
+B), another with 0,43% nitrogen and 0,51% carbon dioxide (gas D),
+evaluated the Katz method against laboratory data. The graph below shows
+the hydrate formation curve obtained by them. The continuous curve is
+for methane.</p>
+<p>These curves form the basis for the charts that followed and are
+frequently referenced in the hydrate literature. These curves are shown
+in <a href="Chapters/chapter_5.html#fig29" data-reference-type="ref" data-reference="fig29">Figure 29</a>.</p>
+<figure id="fig29" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_29_a_Cox_Study_B_Hydrate_Curves_for_Sweet_Natural_Gas.jpg" alt="(a) Cox study (b) Hydrate curves for sweet natural gas" style="width:80.0%" />
+<figcaption>Figure 29: (a) Cox study (b) Hydrate curves for sweet natural
+gas</figcaption>
+</figure>
+<p>To use it, it is necessary to know the specific gravity of the gas,
+also called relative density. Given the molar mass of the gas,
+<em>M</em>, and the gas density d, it can be calculated by: <span
+class="math display">\[d=\frac{M}{28,966}\]</span></p>
+<p>Where 28,966 is the standard molar mass of air. Thus, with the
+density of the gas and the operating pressure, it is possible to know
+the temperature of formation of the hydrate.</p>
+<p>This method, for gases with low CO<span
+class="math inline">\({}_{2}\)</span> contents, less than 5%, presents
+an excellent prediction, mainly for the range of interest for offshore
+processing pressures, that is, for pressures above 100 bar.</p>
+<p><strong>Hydrate Inhibition.</strong> The most common technique in
+offshore production environments to inhibit the formation of hydrates is
+the addition of chemical compounds that change the behavior of the
+system.</p>
+<p>Both oil production lines and gas flow lines are susceptible to
+hydrate formation. In the case of oil lines, normally only hydrate
+inhibitors are used in stop and restart procedures, as in these
+situations free water is separated and blockage can occur. In normal
+operation, as the water is emulsified in the oil, plugging is not
+observed.</p>
+<figure id="fig30" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_30_Types_of_Hydrate_Inhibitors.png" alt="Types of Hydrate Inhibitors" style="width:70.0%" />
+<figcaption>Figure 30: Types of Hydrate Inhibitors</figcaption>
+</figure>
+<p>As for gas lines, this risk is perennial. Therefore, in these
+systems, the injection is normally carried out continuously, generating
+a high consumption of these chemical products and also a high associated
+cost.</p>
+<p>Hydrate inhibitors are classified as thermodynamic, kinetic and anti-
+caking (<a href="Chapters/chapter_5.html#fig30" data-reference-type="ref" data-reference="fig30">Figure 30</a>). Kinetic inhibitors and anti- caking
+agents are also known as low-dose inhibitors (LDHI). Thermodynamics are
+substances soluble in water, which, when added to it, change the
+thermodynamic conditions for the formation of hydrates, eliminating the
+risk of their formation in the pressure and temperature ranges used in
+operations. They shift the equilibrium curve of the P <span
+class="math inline">\(\mathrm{\times}\)</span> T graph to the left
+(<a href="Chapters/chapter_5.html#fig31" data-reference-type="ref" data-reference="fig31">Figure 31</a>). Examples: salts, alcohols, glycols.</p>
+<figure id="fig31" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_31_Influence_of_Methanol_on_Hydrate_Formation.png" alt="Influence of Methanol on Hydrate Formation" style="width:70.0%" />
+<figcaption>Figure 31: Influence of Methanol on Hydrate Formation</figcaption>
+</figure>
+<p>Inhibition is proportional to concentration; alcohols and glycols can
+be used in any concentration. Salts can be used as inhibitors up to the
+saturation limit.</p>
+<p>Low dose inhibitors can be classified as kinetics and anti- caking
+agents. Kinetic inhibitors are substances that, when added to the
+aqueous phase, delay nucleation and/or decrease the rate of hydrate
+formation without promoting, however, a shift in equilibrium pressures
+and temperatures. Require smaller injection volumes. Therefore, they can
+become advantageous when compared to the large volumes used of
+thermodynamic inhibitors.</p>
+<p>Anti-aglomerant inhibitors allow the formation of hydrates, but
+inhibit the crystal growth phase. They keep the water particles
+dispersed in the liquid, forming a suspension of hydrates. They can be
+surfactants (detergents), asphaltenes or naphthenic acids, the latter
+being natural oil emulsifiers. It is for this reason that in many oil or
+gas fields, the presence of the oil phase makes it more difficult for
+the hydrates to adhere to the production lines. There are also cases in
+which, despite the thermodynamic conditions indicating the formation of
+hydrate, it does not adhere to the pipe walls due to the drag caused by
+the oil. Therefore, in oil fields with low GOR, it is not normally
+necessary to combat hydrates in production lines. However, the process
+plant must be equipped with a dehydration system to avoid hydrates in
+the export gas pipelines and gas lift lines.</p>
+<table id="table3">
+<caption>Dosage Comparison between Inhibitors</caption>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Inhibitors</strong></th>
+<th style="text-align: center;"><strong>Dosage</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Thermodynamics</td>
+<td style="text-align: center;">30–50% by mass of water</td>
+</tr>
+<tr>
+<td style="text-align: center;">Anti-agglomerant agents</td>
+<td style="text-align: center;">1–2% by mass of water</td>
+</tr>
+<tr>
+<td style="text-align: center;">Kinetics</td>
+<td style="text-align: center;">0,5–3,5% of the mass of water</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Thermodynamic Inhibitors.</strong> Generally, inhibitors are
+more efficient with decreasing molecular weight. Thus, methanol is more
+efficient than ethanol, which is more efficient than MEG, DEG, and TEG,
+respectively. These inhibitors are miscible with water in all
+proportions.</p>
+<p>MEG is the most widely used glycol as a hydrate inhibitor due to its
+availability, cost and efficiency. It is significantly less flammable
+than methanol and ethanol and moderately toxic to humans. The greatest
+risks are related if there is contact with large amounts, which are
+quickly absorbed by the skin.</p>
+<p>High viscosity is one of the major obstacles related to the use of
+MEG as an inhibitor.</p>
+<p>Frequently, an aqueous solution in the range of 60% and 80% of MEG is
+adopted. Table <a href="Chapters/chapter_5.html#table3" data-reference-type="ref" data-reference="table3">3</a> shows a comparison of the dosage of the
+types of inhibitors.</p>
+<p>MEG causes a lowering of the freezing point when in aqueous
+solutions, reaching a minimum of -50<span
+class="math inline">\(\mathrm{{}^\circ}\)</span>C in concentrations in
+the range of 60 to 80% of MEG (<a href="Chapters/chapter_5.html#fig32" data-reference-type="ref" data-reference="fig32">Figure 32</a>).</p>
+<figure id="fig32" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_32_Freezing_Point_of_Aqueous_MEG_Solutions.png" alt="Freezing point of aqueous MEG solutions." style="width:46.0%" />
+<figcaption>Figure 32: Freezing point of aqueous MEG solutions.</figcaption>
+</figure>
+<p><strong>Methanol and ethanol.</strong> Alcohols have low viscosity
+and are generally preferred as hydrate inhibitors. Due to cost,
+efficiency and availability, methanol has become the most common
+inhibitor in the petroleum industry. Methanol and ethanol are usually
+used pure (100%).</p>
+<p>It is a colorless, toxic and highly flammable substance. Furthermore,
+methanol burns with an invisible flame, making fire detection a more
+difficult problem. All these characteristics make it a very complicated
+material to deal with in terms of security.</p>
+<p>Methanol poses a serious risk to people in small doses, 7 to 8 g.
+Doses greater than 30 g are lethal. It causes a restriction in the
+absorption of oxygen into the bloodstream and, as a result, can cause
+permanent blindness, as the retina is sensitive to a lack of oxygen.</p>
+<p>Ethanol is the most used hydrate inhibitor at Petrobras, due to its
+greater availability due to sugarcane production and lower cost when
+compared to other inhibitors.</p>
+<p>It is also a common solvent on production platforms for various uses
+such as line and equipment cleaning and general chemical solvent. Unlike
+methanol, ethanol has much lower toxicity. Table <a href="Chapters/chapter_5.html#table4" data-reference-type="ref" data-reference="table4">4</a> presents the
+physical properties of thermodynamic inhibitors and water.</p>
+<table id="table4">
+<caption>Physical properties of thermodynamic inhibitors and
+water</caption>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"><strong>MEG</strong></th>
+<th style="text-align: center;"><strong>TEG</strong></th>
+<th style="text-align: center;"><strong>Methanol</strong></th>
+<th style="text-align: center;"><strong>Ethanol</strong></th>
+<th style="text-align: center;"><strong>Water</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Viscosity (cP) @ 25ºC</td>
+<td style="text-align: center;">16,5</td>
+<td style="text-align: center;">37,3</td>
+<td style="text-align: center;">0,52</td>
+<td style="text-align: center;">1,04</td>
+<td style="text-align: center;">1,0</td>
+</tr>
+<tr>
+<td style="text-align: center;">Viscosity (cP) @ 60ºC</td>
+<td style="text-align: center;">4,7</td>
+<td style="text-align: center;">8,8</td>
+<td style="text-align: center;">0,349</td>
+<td style="text-align: center;">0,57</td>
+<td style="text-align: center;">1,0</td>
+</tr>
+<tr>
+<td style="text-align: center;">Temp. Boiling (<span
+class="math inline">\({}^{o\ }\)</span>C)</td>
+<td style="text-align: center;">198</td>
+<td style="text-align: center;">288</td>
+<td style="text-align: center;">64,7</td>
+<td style="text-align: center;">78,4</td>
+<td style="text-align: center;">100</td>
+</tr>
+<tr>
+<td style="text-align: center;">Temp. Freezing (<span
+class="math inline">\({}^{or\ }\)</span>C)</td>
+<td style="text-align: center;">-12,9</td>
+<td style="text-align: center;">-7</td>
+<td style="text-align: center;">-97,6</td>
+<td style="text-align: center;">-114</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr>
+<td style="text-align: center;">Temp. Degradation (<span
+class="math inline">\({}^{o\ }\)</span>C)</td>
+<td style="text-align: center;">164</td>
+<td style="text-align: center;">206</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: center;">Superficial tension<br />
+Dynas/cm @ 20ºC</td>
+<td style="text-align: center;">48</td>
+<td style="text-align: center;">45,5</td>
+<td style="text-align: center;">22,07</td>
+<td style="text-align: center;">22,39</td>
+<td style="text-align: center;">72</td>
+</tr>
+<tr>
+<td style="text-align: center;">Empirical Formula</td>
+<td style="text-align: center;">C <span class="math inline">\({}_{2\
+}\)</span>H <span class="math inline">\({}_{6\ }\)</span>O <span
+class="math inline">\({}_{2}\)</span></td>
+<td style="text-align: center;">C <span class="math inline">\({}_{6\
+}\)</span>H <span class="math inline">\({}_{14\ }\)</span>O <span
+class="math inline">\({}_{4}\)</span></td>
+<td style="text-align: center;">CH <span class="math inline">\({}_{4\
+}\)</span>O</td>
+<td style="text-align: center;">C <span class="math inline">\({}_{2\
+}\)</span>H <span class="math inline">\({}_{6\ }\)</span>O</td>
+<td style="text-align: center;">H <span class="math inline">\({}_{2\
+}\)</span>O</td>
+</tr>
+<tr>
+<td style="text-align: center;">Molecular weight</td>
+<td style="text-align: center;">62,07</td>
+<td style="text-align: center;">150,17</td>
+<td style="text-align: center;">34,04</td>
+<td style="text-align: center;">46,07</td>
+<td style="text-align: center;">18,02</td>
+</tr>
+<tr>
+<td style="text-align: center;">Steam pressure<br />
+@ 20ºC (kPa)</td>
+<td style="text-align: center;">0,011</td>
+<td style="text-align: center;">0,002</td>
+<td style="text-align: center;">12,5</td>
+<td style="text-align: center;">5,7</td>
+<td style="text-align: center;">2,3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inhibitor Flow Calculation.</strong> The Hammerschmidt
+equation is widely used to determine the amount of inhibitor required in
+the aqueous phase to reduce (or depress) the temperature of hydrate
+formation. <span class="math display">\[\mathrm{w=\
+}\frac{\mathrm{100\times M\times }\mathrm{\Delta
+}\mathrm{T}}{{\mathrm{K}}_{\mathrm{H}}\mathrm{+(M\times }\mathrm{\Delta
+}\mathrm{T)}}\]</span></p>
+<blockquote>
+<p>On what:</p>
+<p><span class="math inline">\(\mathrm{w}\)</span>– is the percentage by
+mass of inhibitor in the aqueous phase;</p>
+<p><span class="math inline">\(\mathrm{M}\)</span>– is the molar mass of
+the inhibitor (kg/kmol);</p>
+<p><span class="math inline">\({\mathrm{K}}_{\mathrm{H}}\)</span>– is
+the Hammerschimidt constant (Table <a href="Chapters/chapter_5.html#table5" data-reference-type="ref" data-reference="table5">5</a>);</p>
+<p><span class="math inline">\(\mathrm{\Delta }\mathrm{T}\)</span>– is
+the depression of the hydrate point. This is the difference between the
+hydrate formation temperature and the lowest temperature that the fluid
+will be exposed to (<span
+class="math inline">\(\mathrm{{}^\circ}\)</span>C).</p>
+</blockquote>
+<table id="table5">
+<caption>Hammerschmidt coefficients</caption>
+<thead>
+<tr>
+<th style="text-align: center;">Methanol</th>
+<th style="text-align: center;">1297</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Ethanol</td>
+<td style="text-align: center;">1297</td>
+</tr>
+<tr>
+<td style="text-align: center;">Ethylene glycol</td>
+<td style="text-align: center;">1500</td>
+</tr>
+<tr>
+<td style="text-align: center;">Diethylene glycol</td>
+<td style="text-align: center;">2222</td>
+</tr>
+<tr>
+<td style="text-align: center;">Triethylene glycol</td>
+<td style="text-align: center;">3000</td>
+</tr>
+</tbody>
+</table>
+<p>Hammerschmidt equation is limited to concentrations of about 30% by
+mass of methanol and MEG.</p>
+<p>Another method for calculating the required inhibitor flow rate can
+be done using the Nielsen-Bucklen equation. <span
+class="math display">\[{\mathrm{x}}_{\mathrm{I}}\mathrm{=1-}{\mathrm{e}}^{\mathrm{-}\frac{\mathrm{\Delta
+}\mathrm{T}}{\mathrm{72}}}\]</span></p>
+<blockquote>
+<p>On what:</p>
+<p><span class="math inline">\({\mathrm{x}}_{\mathrm{I}}\)</span>– is
+the molar fraction of inhibitor required in the aqueous phase;</p>
+<p><span class="math inline">\(\mathrm{\Delta }\mathrm{T}\)</span>– is
+the depression of the hydrate point (<span
+class="math inline">\(\mathrm{{}^\circ}\)</span>C);</p>
+</blockquote>
+<p>To calculate the mass flow rate of inhibitor in the aqueous phase, we
+can use the equation <span
+class="math display">\[{\dot{\mathrm{m}}}_{\mathrm{inib}}\mathrm{=}{\dot{\mathrm{m}}}_{\mathrm{w}}\frac{{\mathrm{X}}_{\mathrm{L}}}{{\mathrm{X}}_{\mathrm{R}}\mathrm{-}{\mathrm{X}}_{\mathrm{L}}}\]</span></p>
+<blockquote>
+<p><span
+class="math inline">\({\dot{\mathrm{m}}}_{\mathrm{inib}}\)</span>= mass
+flow rate of inhibitor solution (kg/d)</p>
+<p><span class="math inline">\({\dot{\mathrm{m}}}_{\mathrm{w}}\)</span>=
+mass flow rate of liquid water (kg/d)</p>
+<p>X <span class="math inline">\({}_{R\ }\)</span>= mass concentration
+of rich inhibitor (100% is inhibitor, no water in the mix)</p>
+<p>X <span class="math inline">\({}_{L\ }\)</span>= lean inhibitor mass
+concentration (inhibitor mixed with water).</p>
+</blockquote>
+<p><strong>Losses.</strong> To calculate the amount of inhibitor needed,
+we must consider that there will be distribution of these in the aqueous
+phase, in the condensed phase and in the gas phase.<strong></strong></p>
+<p>As only the inhibitor present in the aqueous phase is effective in
+preventing hydrate, the presence of inhibitor in the steam and
+condensate phases is called loss. These “losses” can be quite
+significant depending on the conditions and the nature of the inhibitor.
+Thus, the calculation of the amount of inhibitor should follow the
+equation below. <span
+class="math display">\[{\dot{m}}_{inib}={\dot{m}}^{aq}_{inib}+{\dot{m}}^{cond}_{inib}+{\dot{m}}^{vap}_{inib}\]</span></p>
+<blockquote>
+<p>On what:</p>
+<p><span class="math inline">\({\dot{m}}_{inib}\)</span>is the amount of
+total inhibitor required;</p>
+<p><span class="math inline">\({\dot{m}}^{aq}_{inib}\)</span>is the
+amount of inhibitor required in the aqueous phase;</p>
+<p><span class="math inline">\({\dot{m}}^{cond}_{inib}\)</span>is the
+loss to the organic phase;</p>
+<p><span class="math inline">\({\dot{m}}^{vap}_{inib}\)</span>is the
+loss to the vapor phase.</p>
+</blockquote>
+<p>While most alcohols dissolve in the aqueous phase, significant
+amounts of inhibitor partition into both the vapor and condensed phases.
+Thus, more inhibitor must be injected to ensure the minimum
+concentration in the aqueous phase.<strong></strong></p>
+<p>Glycols, on the other hand, are less volatile and their amount in the
+gaseous phase is small. As a general rule, Sloan indicates that at
+4<span class="math inline">\(\mathrm{{}^\circ}\)</span>C and pressures
+greater than 70 bar, the maximum MEG loss to the vapor phase is 0,32
+mg/std m <span class="math inline">\({}^{3,}\)</span> regardless of the
+MEG content in the aqueous phase.</p>
+<p>To calculate the loss of methanol to the vapor phase, the graph of
+<a href="Chapters/chapter_5.html#fig33" data-reference-type="ref" data-reference="fig33">Figure 33</a> can be used under the conditions of
+temperature and pressure of formation of the hydrate.</p>
+<figure id="fig33" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_33_Temperature_and_Pressure_Curves_for_Hydrate_Formation.png" alt="Temperature and pressure curves for hydrate formation" style="width:50.0%" />
+<figcaption>Figure 33: Temperature and pressure curves for hydrate
+formation</figcaption>
+</figure>
+<p>Carrol indicates that the estimate for inhibitor loss to the vapor
+phase can be done using Raoult ’s law and disregarding the
+non-idealities in the vapor phase. <span
+class="math display">\[{\mathrm{y}}_{\mathrm{i}}\mathrm{=}{\mathrm{x}}_{\mathrm{i}}\frac{{\mathrm{p}}^{\mathrm{sat}}_{\mathrm{i}}}{\mathrm{p}}\]</span></p>
+<blockquote>
+<p>On what:</p>
+<p><span class="math inline">\({\mathrm{y}}_{\mathrm{i}}\)</span>– molar
+fraction of the inhibitor in the vapor phase;</p>
+<p><span class="math inline">\({\mathrm{x}}_{\mathrm{i}}\)</span>– molar
+fraction of the inhibitor in the liquid phase;</p>
+<p><span
+class="math inline">\({\mathrm{p}}^{\mathrm{sat}}_{\mathrm{i}}\)</span>–
+vapor pressure of the inhibitor at the considered temperature;</p>
+<p><span class="math inline">\(\mathrm{p}\)</span>– system pressure.</p>
+</blockquote>
+<p>To determine the saturation pressure (steam), the Antoine equation
+can be used (Table <a href="Chapters/chapter_5.html#table6" data-reference-type="ref" data-reference="table6">6</a>). <span
+class="math display">\[\mathrm{ln}{\mathrm{p}}^{\mathrm{sat}}_{\mathrm{i}}\mathrm{\
+}\mathrm{=A-}\frac{\mathrm{B}}{\mathrm{T+C}}\mathrm{\ }\]</span></p>
+<blockquote>
+<p>In which:</p>
+<p><span class="math inline">\(\mathrm{A,B\ e\ C}\)</span>– are the
+constants of the Antoine equation for pure species vapor pressures;</p>
+<p><span class="math inline">\(\mathrm{T}\)</span>– is temperature in
+<span class="math inline">\(\mathrm{{}^\circ}\)</span>C;</p>
+<p><span
+class="math inline">\({\mathrm{p}}^{\mathrm{sat}}_{\mathrm{i}}\)</span>–
+is the vapor pressure, in kPa, of the inhibitor at the considered
+temperature.</p>
+</blockquote>
+<table id="table6">
+<caption>Parameters of Antoine’s equation</caption>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>inhibitor</strong></th>
+<th style="text-align: center;"><strong>A</strong></th>
+<th style="text-align: center;"><strong>B</strong></th>
+<th style="text-align: center;"><strong>C</strong></th>
+<th style="text-align: center;"><strong>Application temperature range
+(<span
+class="math inline">\(\boldsymbol{\mathrm{{}^\circ}}\)</span>C)</strong></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Methanol</td>
+<td style="text-align: center;">16,5785</td>
+<td style="text-align: center;">3638,27</td>
+<td style="text-align: center;">239,500</td>
+<td style="text-align: center;">-11 – 83</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">Ethanol</td>
+<td style="text-align: center;">16,8958</td>
+<td style="text-align: center;">3795,17</td>
+<td style="text-align: center;">230,918</td>
+<td style="text-align: center;">3 – 96</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">MEG</td>
+<td style="text-align: center;">15,7567</td>
+<td style="text-align: center;">4187,46</td>
+<td style="text-align: center;">178,650</td>
+<td style="text-align: center;">100 – 222</td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+<p>Based on this analysis, methanol losses are around 2,4 times greater
+than ethanol losses for the vapor phase and much greater than MEG.</p>
+<p>Jonassen described prediction data and experimental measurements of
+methanol and ethanol content in the vapor phase of systems with
+methane.</p>
+<p>Comparing the loss estimation methods for a temperature scenario of
+4<span class="math inline">\(\mathrm{{}^\circ}\)</span>C, gas flow of 3
+MM std m<span class="math inline">\({}^{3/}\)</span>d and the inhibitor
+contents previously calculated by Hammerschmidt, we have in Table 7:</p>
+<div class="center">
+<p>Table 7 Losses for the vapor phase at 100 and 200 bar</p>
+<table id="table7">
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th colspan="4" style="text-align: left;"><strong>Losses for the Vapor
+Phase (kg/d) – 100 bar</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Sloan</td>
+<td style="text-align: left;">GPSA</td>
+<td style="text-align: left;">Carroll</td>
+<td style="text-align: left;">Herot Watt*</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Methanol</strong></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">966</td>
+<td style="text-align: left;">1293</td>
+<td style="text-align: left;">830</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ethanol</strong></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">526</td>
+<td style="text-align: left;">764</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MEG</strong></td>
+<td style="text-align: left;">0,96</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td colspan="4" style="text-align: left;"><strong>Losses for the Vapor
+Phase (kg/d) – 200 bar</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Sloan</td>
+<td style="text-align: left;">GPSA</td>
+<td style="text-align: left;">Carroll</td>
+<td style="text-align: left;">Herot Watt*</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Methanol</strong></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">828</td>
+<td style="text-align: left;">323</td>
+<td style="text-align: left;">1584</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ethanol</strong></td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">-</td>
+<td style="text-align: left;">131</td>
+<td style="text-align: left;">1851</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Sloan suggests that the loss of methanol to the condensate is around
+0,5% by mass. Brustad considers that the loss of MEG to the organic
+phase at 4<span class="math inline">\(\mathrm{{}^\circ}\)</span>C is
+around 0,03% of the molar fraction of MEG present in the aqueous
+phase.</p>
+<p><em><strong>Example.</strong> An offshore platform exports 4 <span
+class="math inline">\(\mathrm{\times}\)</span> 10 <span
+class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3/}\)</span>d of natural gas at 38 <span
+class="math inline">\({}^{o\ }\)</span>C and 70 bar. For the gas
+considered, it appears that there will be hydrate formation at 15 <span
+class="math inline">\({}^{o\ }\)</span>C, and the flow simulations
+indicate that the gas will reach 6 <span class="math inline">\({}^{o\
+}\)</span>C and 5 MPa. The production of condensate is 50m <span
+class="math inline">\({}^{3/}\)</span>10 <span
+class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3.}\)</span> Calculate the amount of methanol,
+ethanol and 80% MEG solution to prevent hydrate production in the
+line.</em></p>
+<p><strong>Resolution.</strong> Reading the MacKetta chart (chapter 2),
+to determine the amount of condensed water, we have:</p>
+<blockquote>
+<p>Water at 38 <span class="math inline">\({}^{o\ }\)</span>C and 7Mpa =
+1000 kg/10 <span class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3}\)</span></p>
+<p>Water at 6 <span class="math inline">\({}^{o\ }\)</span>C and 5Mpa =
+200 kg/10 <span class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3}\)</span></p>
+<p>Condensate water = 4 <span
+class="math inline">\(\mathrm{\times}\)</span> 10 <span
+class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3/}\)</span>d <span
+class="math inline">\(\mathrm{\times}\)</span> (1000-200) kg/10 <span
+class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3\ }\)</span>= 3200 kg/d</p>
+</blockquote>
+<p><span class="math display">\[X_R=\frac{\mathit{\Delta}t\cdot
+M}{K_i+\mathit{\Delta}t\cdot M}100\]</span></p>
+<p>Inhibitor Concentration in the Aqueous Phase <span
+class="math display">\[X_R=\frac{9\cdot 32}{1297+9\cdot
+32}100=21\%\]</span></p>
+<p>Mass flow rate of the methanol inhibitor in the aqueous phase <span
+class="math display">\[{\dot{m}}_{inib}=3200\frac{21,7}{100-21,7}=887,2\frac{kg}{d}\]</span></p>
+<p>Inhibitor loss to the vapor phase</p>
+<blockquote>
+<p>6 <span class="math inline">\({}^{o\ }\)</span>C and 5Mpa corresponds
+to 20 kg/10 <span class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3/}\)</span>wt %</p>
+<p>20 kg/10 <span class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3/}\)</span>wt % <span
+class="math inline">\(\mathrm{\times}\)</span> 4 <span
+class="math inline">\(\mathrm{\times}\)</span> 10 <span
+class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3/}\)</span>d <span
+class="math inline">\(\mathrm{\times}\)</span> 21,7Wt% = 1736 kg/d</p>
+</blockquote>
+<p>Inhibitor loss to liquid phase</p>
+<blockquote>
+<p>0,4 kg of methanol/m <span class="math inline">\({}^{3\ }\)</span>of
+condensate will be considered</p>
+<p>0,4 kg of methanol/m <span class="math inline">\({}^{3\
+}\)</span><span class="math inline">\(\mathrm{\times}\)</span><span
+class="math inline">\({}^{\ }\)</span>50m <span
+class="math inline">\({}^{3/}\)</span>10 <span
+class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3\ }\)</span><span
+class="math inline">\(\mathrm{\times}\)</span> 4 <span
+class="math inline">\(\mathrm{\times}\)</span> 10 <span
+class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3/}\)</span>d = 80 kg/d</p>
+</blockquote>
+<p>Total flow to be injected</p>
+<p><span
+class="math display">\[{\dot{m}}_{inib}=887,2+1736+80=\frac{kg}{d}\]</span></p>
+<p>The calculations for ethanol are identical to methanol except for the
+losses to the vapor phase which are 4 times lower when compared to
+methanol. Thus, we will have:</p>
+<p>Inhibitor loss to the vapor phase</p>
+<blockquote>
+<p>6 <span class="math inline">\({}^{o\ }\)</span>C and 5Mpa corresponds
+to 5 kg/10 <span class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3/}\)</span>wt %</p>
+<p>5 kg/10 <span class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3/}\)</span>wt % <span
+class="math inline">\(\mathrm{\times}\)</span> 4 <span
+class="math inline">\(\mathrm{\times}\)</span> 10 <span
+class="math inline">\({}^{6\ }\)</span>std m <span
+class="math inline">\({}^{3/}\)</span>d <span
+class="math inline">\(\mathrm{\times}\)</span> 21.7Wt% = 347 kg/d</p>
+</blockquote>
+<p>Total flow to be injected <span
+class="math display">\[{\dot{m}}_{inib}=887,2+347+80=\frac{kg}{d}\]</span></p>
+<p>Inhibitor Concentration in the Aqueous Phase <span
+class="math display">\[X_R=\frac{9\cdot 62}{1297+9\cdot
+62}100=30\%\]</span></p>
+<p>MEG 80% inhibitor mass in the aqueous phase <span
+class="math display">\[{\dot{m}}_{inib}=3200\frac{30}{100-30}=1925\frac{kg}{d}\]</span></p>
+<h3>5.10.3 Organic fouling</h3>
+<p>Paraffins (linear, branched, or cyclic saturated hydrocarbons)
+deposit under conditions of temperature drop. Paraffinic oils are tested
+to determine their Initial Crystallization Temperature or ICT (Initial
+Crystal Appearance Temperature). This is an important parameter because
+some oils may freeze after thermal exchange with seawater.</p>
+<p>Asphaltenes are highly complex, high molecular weight aromatics. They
+deposit under pressure drop conditions when some natural solvents in the
+oil vaporize.</p>
+<p>They are prevented with thermal insulation in production lines. They
+are mitigated by adding deposition inhibitors that act between the
+paraffin and asphaltene molecules, preventing the formation of large
+aggregates. Additionally, "pigs" (high-density polyurethane material)
+with a diameter slightly larger than the pipeline can be passed through
+the pipelines under pressure to scrape off paraffin deposits from the
+walls. Thermal insulation is often adopted in pipelines to ensure that
+this cooling does not impact the flow, especially when the oil is very
+viscous or paraffinic. For this, it is necessary to determine the
+thermal exchanges between the produced fluid and the seawater when
+sizing the production lines.</p>
+<h2>5.11 THERMAL INSULATION OF LINES</h2>
+<p>If we want to model the oil flow from the well to an offshore
+platform, then it is necessary to consider the thermal exchanges with
+the sea water. As sea water temperature varies according to depth, we
+must prepare a balance for each section of pipe, that is, it is
+necessary to discretize the problem. We would also need to consider gas
+generation along the flow and the different flow regimes.</p>
+<p>In general terms, the transfer of energy (heat) is proportional to
+the temperature difference and inversely proportional to the resistance
+and heat exchange according to Fourier’s law:</p>
+<p><span class="math display">\[\begin{equation}
+Q = \frac{1}{R} \Delta T
+\end{equation}\]</span></p>
+<p>In subsea pipelines, this process is characterized by convection
+within the fluid, conduction on the pipe walls and convection with
+seawater. Based on the Fourier equation for conduction in cylindrical
+coordinates</p>
+<p><span class="math display">\[\begin{equation*}
+Q=\frac{2\pi kL}{{ln \left({r_e}/{r_i}\right)\ }}\Delta T
+\hspace{1cm}
+R=\frac{{ln \left({r_e}/{r_i}\right)\ }}{2\pi kL}
+\end{equation*}\]</span></p>
+<p>Likewise, the convection equation,</p>
+<p><span class="math display">\[\begin{equation*}
+Q=Ah\Delta T
+\hspace{1cm}
+R=\frac{1}{Ah}
+\end{equation*}\]</span></p>
+<p>The “h” values are constants of proportionality used to characterize
+the resistance of the liquid film being determined by experimental data
+or correlations. The value of “k” is the thermal conductivity of the
+material.</p>
+<figure id="fig34" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_34_Heat_Transfer_in_Pipe.png" alt="Heat Transfer in Pipe" style="width:50.0%" />
+<figcaption>Figure 34: Heat Transfer in Pipe</figcaption>
+</figure>
+<p>In the case of a series process with internal convection, conduction
+on the exchanger walls and convection on the outside, the sum of the
+thermal resistances (see section Systems in Series and Parallel) in
+cylindrical geometry leads us to.</p>
+<p><span class="math display">\[\begin{equation*}
+R=\sum{R_i}=\frac{1}{A_ih_i}+\frac{{ln (\ }r_e/r_i)}{k2\pi
+L}+\frac{1}{A_e}\frac{1}{h_e}
+\end{equation*}\]</span></p>
+<p>Where <em>A<span class="math inline">\({}_{i}\)</span></em><span
+class="math inline">\({}_{\ }\)</span>and <em>A<span
+class="math inline">\({}_{e}\)</span></em><span
+class="math inline">\({}_{\ }\)</span>refer to the internal and external
+areas of the pipe respectively. The total heat transfer for the combined
+process of convection and conduction as above is usually represented by
+the overall heat transfer coefficient “<em>U</em>” and its corresponding
+heat exchange area <em>A</em>.</p>
+<p><span class="math display">\[\begin{equation*}
+Q=UA\Delta T=\frac{1}{\sum{R_i}}\Delta T
+\end{equation*}\]</span></p>
+<p>Taking the internal area as a reference we would have A = A <span
+class="math inline">\({}_{i\ }\)</span>and U = U <span
+class="math inline">\({}_{i}\)</span></p>
+<p><span class="math display">\[\begin{equation*}
+Q=U_iA_i\Delta T=\frac{1}{\frac{A_i}{h_i}+\sum^n_{i=1}{\frac{{ln (\
+}r_{i+1}/r_i)}{k_i2\pi L}}+\frac{A_i}{A_e}\frac{1}{h_e}}A_i\Delta T
+\end{equation*}\]</span></p>
+<p>From the equation above, we see that for n different materials in
+series we have:</p>
+<p><span class="math display">\[\begin{equation*}
+U=\frac{1}{\frac{1}{A_ih_i}+\frac{{ln (\ }r_2/r_1)}{k_1L}+\frac{{ln (\
+}r_3/r_2)}{k_2L}+\cdots +\frac{{ln (\
+}r_{i+1}/r_i)}{k_iL}+\frac{1}{A_e}\frac{1}{h_e}}
+\end{equation*}\]</span></p>
+<figure id="fig35" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_35_Insulation_in_Pipes.png" alt="Insulation in Pipes" style="width:30.0%" />
+<figcaption>Figure 35: Insulation in Pipes</figcaption>
+</figure>
+<p>Sieder and Tate proposed <a href="Chapters/chapter_5.html#eq-5.46" data-reference-type="ref" data-reference="eq-5.46">equation 5.46</a> for the
+thermal exchanges of the internal fluid in the turbulent regime with
+correction for viscosity <span class="math inline">\(\mu\)</span><span
+class="math inline">\({}_{w\ }\)</span>on the wall that presents good
+results for the flow in submarine pipelines.</p>
+<p><span id="eq-5.46"></span><span class="math display">\[\begin{equation}
+Nu = 0,027 \, Re^{0,8} Pr^{1/3}\left(\frac{\mu} {\mu_w}\right)^{0,14}
+\label{eq:5.46}
+\end{equation}\]</span></p>
+<p>where the Reynolds, Prandtl and Nusselt numbers are respectively</p>
+<p><span class="math display">\[\begin{equation*}
+Re = \frac{Dv\rho}{\mu},
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+Pr = \frac{C_p\mu}{k},
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+Nu = \frac{hD}{k}
+\end{equation*}\]</span></p>
+<p>For the determination of the external film coefficient h<span
+class="math inline">\(\left(\mathrm{kcal/h}{\mathrm{m}}^{\mathrm{2}}\mathrm{\mathtt{{}^\circ\!{C}}}\right)\)</span>,
+the equation below is often used. <span
+class="math display">\[{\mathrm{h}}_{\mathrm{e}}\mathrm{=}\frac{\mathrm{\
+k}}{\mathrm{De}}\mathrm{0,38\ }{\mathrm{Re}}^{\mathrm{0,56}}\mathrm{\
+}{\mathrm{Pr}}^{\mathrm{0,3}}\]</span></p>
+<p>For laminar flow of the tube fluid, the equation below is adopted:
+<span
+class="math display">\[{\mathrm{hi=1,86}\left[\mathrm{Re*Pr*}\frac{\mathrm{Di}}{\mathrm{L}}\right]}^{\frac{\mathrm{1}}{\mathrm{3}}}\mathrm{*}{\left(\frac{\mathrm{\mu
+}}{{\mathrm{\mu
+}}_{\mathrm{w}}}\right)}^{\mathrm{0,14}}\mathrm{*}\frac{\mathrm{k}}{\mathrm{Di}}\]</span></p>
+<p>Note that the film coefficients <em>h</em> have units of kcal/hm<span
+class="math inline">\({}^{2}\)</span> <span
+class="math inline">\({}^{o}\)</span>C.</p>
+<p>To evaluate the thermal exchanges between the produced fluid and the
+sea, we must differentiate the horizontal section (where the seawater
+temperature is constant in deep waters) from the vertical section (where
+there is a gradient in seawater temperature). In deep water, the water
+temperature at the bottom of the sea is around 5<span
+class="math inline">\(\mathrm{{}^\circ}\)</span>C. On the surface, the
+temperature will depend on the location, reaching 25ºC in the tropics
+and 5ºC in the north and south poles. Based on the logarithmic average
+temperature <span class="math inline">\(\Delta\)</span>T<span
+class="math inline">\({}_{m\ }\)</span>(see chapter 2), it is shown
+that, in the horizontal section, in which the ambient temperature is
+constant, given an initial <span
+class="math inline">\(T_{q1}\)</span>temperature, the outlet temperature
+<span class="math inline">\(T_{q2}\)</span><span
+class="math inline">\({}_{\ }\)</span>is determined by:</p>
+<p><span class="math display">\[\begin{equation*}
+T_{q2}=e^{-(UL\pi r_e/wC_P)}(T_{q1}-T_{amb})+T_{amb}
+\end{equation*}\]</span></p>
+<p>Where L is the length of the horizontal section, T<span
+class="math inline">\({}_{amb\ }\)</span>is the ambient temperature. For
+the riser, we must consider the sea temperature profile and, if the oil
+has a high GOR, the Joule Thomson effects resulting from the
+vaporization of lighter oil components will cause cooling. In this case,
+it is necessary to simulate the thermodynamic equilibrium of phases, the
+flow and the thermal exchanges in a conjugated way, something that is
+only possible with commercial simulators.</p>
+<p>If during the design of the lines it is verified that the temperature
+reached by the fluid will be below the wax appearance temperature (WAT),
+then the project must include thermal insulation. These requirements may
+be necessary where the field produces oil at low wellhead temperatures
+or where the pipeline is very long.</p>
+<p>In the design of production lines, it is verified, in the thermal
+exchange, that the convective effects have little significance compared
+to the conductive effects. In a process dominated by conduction, we can
+simplify the calculations for determining thermal insulation.</p>
+<p>Some suppliers of flexible lines prefer to use a thermal exchange
+coefficient per linear meter, called TEC (Thermal Exchange Coefficient)
+instead of the global U.</p>
+<p><span class="math display">\[\begin{equation*}
+\frac{Q}{\Delta T}=\frac{k2\pi r_iL}{r_i{ln
+\left(\frac{r_o}{r_i}\right)\ }}
+\end{equation*}\]</span></p>
+<p>Remembering that the area corresponds to A=2<span
+class="math inline">\(\pi\)</span><span
+class="math inline">\(r_i\)</span>L, so</p>
+<p><span class="math display">\[\begin{equation*}
+\frac{Q}{\Delta T}=TEC \cdot L
+\hspace{1cm}
+TEC=\frac{k2\pi }{{ln \left(\frac{r_o}{r_i}\right)\ }}
+\end{equation*}\]</span></p>
+<p><span class="math display">\[\begin{equation*}
+\frac{Q}{\Delta T}=U2\pi r_iL
+\hspace{1cm}
+U=\frac{k}{r_i{ln \left(\frac{r_o}{r_i}\right)\ }}
+\end{equation*}\]</span></p>
+<p>By comparison, we see that <span class="math display">\[TEC\cdot
+L=U2\pi r_iL\]</span></p>
+<p>So the relationship between the TEC and the global U is <span
+class="math display">\[U=\frac{TEC}{2\pi r_i}\]</span></p>
+<p>Both K and TEC have units of W/(mK). The unit of U is W/(m2.K). It is
+worth remembering the relationship below between SI units and English
+units.</p>
+<blockquote>
+<p>1 W/(mK) = 0,57779 BTU/(hr.ft.F)</p>
+<p>1 W/(m2.K) = 0,17611 BTU/(hr.ft2.F)</p>
+</blockquote>
+<p>The Pipe–in-Pipe system is capable of offering high levels of thermal
+insulation and is thus used for more critical applications.</p>
+<figure id="fig36" data-latex-placement="h">
+<img src="Figures/Chap_5/Figure_36_Thermal_Insulation_in_Rigid_Line_and_Pipe_in_Pipe.png" alt="Thermal Insulation in Rigid Line and Pipe-in-Pipe" style="width:70.0%" />
+<figcaption>Figure 36: Thermal Insulation in Rigid Line and
+Pipe-in-Pipe</figcaption>
+</figure>
+<p>The pipe-in-pipe technology can be used to meet more stringent
+thermal insulation requirements for rigid production pipelines in deep
+waters (<a href="Chapters/chapter_5.html#fig36" data-reference-type="ref" data-reference="fig36">Figure 36 b</a>).</p>
+<p>In some projects, it may be advantageous to use a hybrid system with
+a rigid production line and a flexible riser.</p>
+<p><strong>BIBLIOGRAPHIC REFERENCES</strong></p>
+<p>Bird, R. B., Stewart, W. E., Lightfoot, E. N. Transport Phenomena,
+Wiley International Edition, 1960.</p>
+<p>Wichert, G.C., and Wichert, E. (1993). Chart estimates water content
+of sour natural gas. Oil &amp; Gas J, 90 (13), 61-64.</p>
+<p>BEGGS, H.D.; BRILL, J.P. Two-Phase Flow in Pipes, 4th ed., University
+of Tulsa. Printer, USA, 1982.</p>
+<p>BEGGS, H. D. AND BRILL, J. P., Study of Two-phase Flow in Inclined
+Pipes, Journal of Petroleum Technology, p. 607-617, 1973.</p>
+<p>BRILL, J.P., MUKHERJEE, H. Multiphase Flow in Wells, Monograph
+Series, SPE, Richardson, Texas 17. 1999.</p>
+<p>CHURCHILL, S., Friction-Factor Equation Spans all Fluid-Flow Regimes,
+Chemical Engineering, 1977.</p>
+<p>GPSA Engineering Data Book, 11th ed. Campbell</p>
+<p>Van Ness</p>
+<p>(Sloan, p.6., 2000).</p>
+<p>DISTRIBUTION OF ALCOHOLS AND GLYCOLS BETWEEN OIL, GAS AND WATER
+PHASES IN HYDRATE PREVENTION - TPG4510 Petroleum Production
+Specialization Project - By Anette Hartveit Jonassen /Trondheim,
+December 2012</p>
+<p>POWELL, H.M., “Structure of molecular compounds”, J.Chem.Soc.,
+1948.</p>
+<p>Bukacek, R. F., “Equilibrium Moisture Content of Natural Gases,”
+Research Bulletin 8, Institute of Gas Technology, 1955.</p>
+<p>McKetta, J. J., and Wehe, A. H.-Petroleum Refiner, Hydro. Process.
+Vol 37,No 8, August (1958), p. 153</p>
+<p>Amursky G.I, V.I. Ermakov, I.P. Zhabrev, V.I. Staroselsky and N. N.
+Solovyev. VNII Gas, “Ministry of Gas Industry,” Moscow, USSR (1983).</p>
+<p>Khaled Ahmed Abdel Fattah - A prediction of water content in sour
+natural gas - Final Research Report No. 28/426 - KING SAUD UNIVERSITY -
+April 2007</p>
+<p>Aoyagi, A., K. Y. Kobayyashi and P. B. Dharmeardhana, Research Report
+41, Gas Processors Association, 1980.</p>
+<p>Baillie C , Wichert E . Chart gives hydrate formation temperature for
+natural gas. Oil &amp; Gas J. 1987 ; 85 ( 4 ) : 37 – 9 .</p>
+<p>Wilcox WI , Carson DB , Katz DL . Natural gas hydrates . Ind. Eng.
+Chem. 1941 ; 33 : 662 – 71 .</p>
+<p>GAS HYDRATES AND FLOW ASSURANCE 2011 – 2014 PROGRAMME FINAL REPORT
+MARCH 2015 Heriot-Watt Institute of Petroleum Engineering NTNU –
+Notwegian university of Sience and Technology</p>
+<p>History of the Development of Low Dosage Hydrate Inhibitors - Malcolm
+A. Kelland* - Department of Mathematics and Natural Sciences, Faculty of
+Science and Technology, UniVersity of StaVanger, 4036 Stavanger, Norway-
+2006</p>
+<p>Solid – Liquid phase diagram for ethylene glycol + water – Dennis R.
+Corday, Lisa R. Kaplan, Peter M. Woyciesjes and Theodore F. Kosak -
+Fluid Phase Equilibria 117 (1996) 146-152 – Elsevier.</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document"
+role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p><span class="math inline">\(Also\ known\ as\ the\
+Moody&#39;s\ Friction\ Factor\)</span><a href="Chapters/chapter_5.html#fnref1"
+class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><span class="math inline">\(ANSI/ISA\ 75.01\ and\
+ANSI/ISA\ 75.02\)</span><a href="Chapters/chapter_5.html#fnref2" class="footnote-back"
+role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</body>
+</html>
