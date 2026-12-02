@@ -120,6 +120,14 @@ blockquote {
 .chapter-11 .columns.nomenclature {
     column-count: 2;
 }
+.chapter-12 .columns.nomenclature {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-count: initial;
+}
+.chapter-12 .columns.nomenclature + .columns.nomenclature {
+    margin-top: 30px;
+}
 .chapter-8 .columns.nomenclature {
     column-count: 2;
 }
@@ -253,6 +261,16 @@ caption {
 .chapter-7 a:not(.footnote-ref):not(.footnote-back):hover,
 .chapter-8 a:not(.footnote-ref):not(.footnote-back):hover,
 .chapter-11 a:not(.footnote-ref):not(.footnote-back):hover {
+  text-decoration: underline;
+}
+
+.chapter-12 a,
+.chapter-12 a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+.chapter-12 a:hover {
   text-decoration: underline;
 }
 
