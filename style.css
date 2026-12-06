@@ -128,8 +128,12 @@ blockquote {
 .chapter-12 .columns.nomenclature + .columns.nomenclature {
     margin-top: 30px;
 }
+.chapter-7 .columns.nomenclature,
 .chapter-8 .columns.nomenclature {
     column-count: 2;
+}
+.chapter-7 .columns.nomenclature li {
+    break-inside: avoid;
 }
 .columns ul {
     list-style: none;     
@@ -342,7 +346,8 @@ a.reference-link:hover {
         font-size: 15px;
     }
 
-    .columns {
+    .columns,
+    .chapter-7 .columns.nomenclature {
         column-count: 1;
     }
 
