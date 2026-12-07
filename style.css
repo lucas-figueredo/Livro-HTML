@@ -247,6 +247,16 @@ caption {
     margin-bottom: 25px;
 }
 
+.exercise-data {
+    margin: 4px 0;
+}
+
+.exercise-data p {
+    margin: 2px 0;
+    line-height: 1.25;
+    text-align: left;
+}
+
 /* Referências */
 .references p {
     text-align: left;
