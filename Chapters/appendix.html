@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appendix</title>
+  <base href="../" />
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      loader: { load: ["[tex]/upgreek"] },
+      tex: {
+        packages: {"[+]": ["upgreek"]},
+        inlineMath: [["\\(", "\\)"]],
+        displayMath: [["\\[", "\\]"]],
+        tags: "ams",
+        useLabelIds: true
+      }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="appendix">
+<h1 class="unnumbered" id="appendix">APPENDIX</h1>
+
+<h2 id="appendix-1">APPENDIX I: STATISTICS</h2>
+
+<p>Statistical methods generally refer to data obtained from a group of observations made in the form of measurements or counting experiments. In E&amp;P, statistical methods are used extensively. Examples include estimates made for the values of properties (permeability, porosity, etc.) of a rock formation, determinations of uncertainty in oil flow measurement systems for a given field, or the compilation and processing of data related to sea wave height for use in the design of maritime units.</p>
+
+<p>In industrial practice, it is observed that data acquired from the field exhibit variations; there is not a single value for these quantities, but rather a distribution, and for this reason they are called random or stochastic variables. This implies that the variable can take any value within a range (sample space), and based on its frequency, it is possible to associate probabilities of occurrence with those values. In statistical methodology, the goal is to infer the behavior of an entire population from the behavior of a group of samples.</p>
+
+<p><strong>Example 1.</strong> Consider a platform producing 100,000 barrels per day, where readings from the flow meter yield the distribution of values shown in <a href="#fig1" data-reference-type="ref" data-reference="fig1">Figure 1</a>. Note that the 20 measurements, performed once every minute, indicate values around 100,000. For this data set, an engineer would consider the mean, whose result is 100,064.</p>
+
+<figure id="fig1" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_01_Flow_Rate_Measurements.png" alt="Flow Measurement" />
+  <figcaption>Figure 1: Flow Measurement</figcaption>
+</figure>
+
+<p>As can be seen in <a href="#fig1" data-reference-type="ref" data-reference="fig1">Figure 1</a>, successive measurements of a variable produce different results, though clustered around an average value, as a consequence of variations inherent to any measurement process. These errors can arise from instrumentation wear, noise in data transmission over the automation network, and so forth. The meaning of the term <em>error</em> used here is closer to <em>deviation</em> than to failure.</p>
+
+<p>By evaluating the behavior of a subset of a population, we can estimate the mean. It is intuitive to expect that the higher the number of readings, the closer the sample mean approaches the true value. The \(n\) observations form a subgroup of the \(N\) elements that make up the population. The mean \(\underline{x}\) of the \(n\) observations is an estimate of the population mean \(m\), defined as follows:</p>
+
+<div class="equation">\[\underline{x} = \sum_{i=1}^{n} \frac{x_i}{n} \qquad m = \sum_{i=1}^{N} \frac{x_i}{N}\]</div>
+
+<p>where \(x_i\) represents each of the \(n\) values assumed by the random variable. In Example 1 above, for \(n = 20\), we have \(\underline{x} = 100{,}064\).</p>
+
+<p>For a random variable, the dispersion of values around the mean also matters. A measure of dispersion is called the variance. The variance \(s^2\) of the \(n\) observations is an estimate of the population variance \(\sigma^2\), defined as follows:</p>
+
+<div class="equation">\[s^2 = \sum_{i=1}^{n} \frac{(x_i - \underline{x})^2}{n - 1} \qquad \sigma^2 = \sum_{i=1}^{N} \frac{(x_i - m)^2}{N}\]</div>
+
+<p>The term \((x_i - \underline{x})\) is the distance or deviation of each value of the variable from its mean. Squaring each difference \((x_i - \underline{x})\) eliminates negative values. The standard deviation is defined as:</p>
+
+<div class="equation">\[s = \sqrt{\sum_{i=1}^{n} \frac{(x_i - \underline{x})^2}{n - 1}} \qquad \sigma = \sqrt{\sum_{i=1}^{N} \frac{(x_i - m)^2}{N}}\]</div>
+
+<p>Both the variance \(\sigma^2\) and the standard deviation \(\sigma\) are called population <em>parameters</em>. The corresponding values \(s^2\) and \(s\) are estimates of these parameters, since they are calculated from a subset (\(n\) samples) of the \(N\) elements of the population.</p>
+
+<p>Consider, for example, that for a certain onshore region, an oil company has a database containing the results of formation thickness evaluation (net pay) for 1,000 wells, and that by grouping the thicknesses into 20-meter intervals (classes), it obtained the following distribution:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Classes</th>
+      <th>Frequency</th>
+      <th>Relative Frequency</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>0–20</td><td>60</td><td>0.06</td></tr>
+    <tr><td>20–40</td><td>100</td><td>0.10</td></tr>
+    <tr><td>40–60</td><td>150</td><td>0.15</td></tr>
+    <tr><td>60–80</td><td>280</td><td>0.28</td></tr>
+    <tr><td>80–100</td><td>230</td><td>0.23</td></tr>
+    <tr><td>100–120</td><td>100</td><td>0.10</td></tr>
+    <tr><td>120–140</td><td>50</td><td>0.05</td></tr>
+    <tr><td>140–160</td><td>30</td><td>0.03</td></tr>
+    <tr><td><strong>Total</strong></td><td><strong>1000</strong></td><td><strong>1</strong></td></tr>
+  </tbody>
+</table>
+
+<p>In <a href="#fig2" data-reference-type="ref" data-reference="fig2">Figure 2</a>, which shows the histogram obtained with relative frequencies, we see that the most frequent class is 60–80.</p>
+
+<figure id="fig2" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_02_Relative_Frequency_Histogram.png" alt="Relative Frequency Histogram" />
+  <figcaption>Figure 2: Relative Frequency Histogram</figcaption>
+</figure>
+
+<p>From the histogram above, we can determine the probability of any value within the range 0 to 160 meters. For example, the probability of the thickness being 90 meters is 23%, which is in fact the probability of any value in the 80–100 meter range.</p>
+
+<p>Instead of the population mean, we should now speak of the expected value, defined as the sum of the products of the frequency (probability) and the class value of the variable. Considering the midpoint of each class, \(\underline{x}\) is 73.4, calculated according to:</p>
+
+<div class="equation">\[\underline{x} = 10 \cdot 0.06 + 30 \cdot 0.1 + 50 \cdot 0.15 + 70 \cdot 0.28 + 90 \cdot 0.23 + 110 \cdot 0.1 + 130 \cdot 0.05 + 150 \cdot 0.03 = 73.4\]</div>
+
+<p>Dividing each range by 20 yields a dimensionless histogram, as shown in <a href="#fig3" data-reference-type="ref" data-reference="fig3">Figure 3</a>. Redoing the mean calculation yields:</p>
+
+<div class="equation">\[\underline{x} = 0.5 \cdot 0.06 + 1.5 \cdot 0.1 + 2.5 \cdot 0.15 + 3.5 \cdot 0.28 + 4.5 \cdot 0.23 + 5.5 \cdot 0.1 + 6.5 \cdot 0.05 + 7.5 \cdot 0.03 = 0.367\]</div>
+
+<p>Multiplying by 20 yields \(\underline{x} = 0.367 \cdot 20 = 73.4\).</p>
+
+<figure id="fig3" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_03_Probability_Density.png" alt="Probability Density" />
+  <figcaption>Figure 3: Probability Density (Dimensionless Histogram)</figcaption>
+</figure>
+
+<p>In this case, the mean was obtained by multiplying the midpoint of each class by its respective frequency:</p>
+
+<div class="equation">\[m = \sum_{i=1}^{n} x_i\, f(x_i)\]</div>
+
+<p>This leads us to the expression for the expected value (or mathematical expectation) of a discrete variable, given by:</p>
+
+<div class="equation">\[E(x) = m = \sum_{i=1}^{N} x_i\, f(x_i)\]</div>
+
+<p>If we narrow the class width and increase the number of observations, we find that the histogram tends toward a continuous distribution (<a href="#fig4" data-reference-type="ref" data-reference="fig4">Figure 4</a>).</p>
+
+<figure id="fig4" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_04_Discrete_And_Continuous_Distributions.png" alt="Discrete and Continuous Distributions" />
+  <figcaption>Figure 4: Discrete and Continuous Distributions</figcaption>
+</figure>
+
+<p>However, if \(x\) is now a continuous random variable, its probability of assuming any exact single value is generally zero. For example, knowing that rock samples obtained from well cores indicate that permeability in the Campos Basin lies in a range between 200 and 1,000 mD, what would be the probability of randomly choosing a core sample with permeability equal to 500.00? Note that if we require the value to be exact to the second decimal place, this probability is practically zero. Alternatively, if we choose to determine the probability of permeability lying in a range, say between 495 and 505, this becomes possible. Obviously, the narrower the range, the lower the probability of occurrence of the random sample. Therefore, it only makes sense to refer to the probability for a given interval, \(P(x_1 &lt; x &lt; x_2)\), a range of values of the variable between \(x_1\) and \(x_2\). A continuous function of this type is called a probability density function:</p>
+
+<div class="equation">\[P(x_1 &lt; x &lt; x_2) = \int_{x_1}^{x_2} f(x)\,dx\]</div>
+
+<p>As a function of probability, we can express the mean—in fact, the mathematical expectation or expected value—for a continuous variable according to the equation:</p>
+
+<div class="equation">\[E[x] = \int_{-\infty}^{\infty} x f(x)\,dx\]</div>
+
+<p>By definition, the probability density function has an area equal to 1; that is, its integral over the interval \(-\infty\) to \(\infty\) is equal to 1. Similarly, the definition of variance is:</p>
+
+<div class="equation">\[\sigma_x^2 = E[(X - m(x))^2] = \int_{-\infty}^{\infty} (X - m(x))^2 f_x(x)\,dx\]</div>
+
+<p>To calculate the probability of the variable \(x\) lying between \(x_1\) and \(x_2\), we must determine the area under the curve in that interval, as shown in <a href="#fig5" data-reference-type="ref" data-reference="fig5">Figure 5(a)</a>. It is often convenient to work with the cumulative probability \(F(x)\), defined as:</p>
+
+<div class="equation">\[F(x) = \int_{-\infty}^{x} f(x)\,dx\]</div>
+
+<p>To plot the cumulative probability curve of a continuous variable, we must calculate the area under the density curve for various values of the considered variable, from left to right.</p>
+
+<figure id="fig5" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_05_Probability_Density_And_Cumulative_Probability.png" alt="Probability Density Function and Cumulative Probability" />
+  <figcaption>Figure 5: (a) Probability Density Function; (b) Cumulative Probability</figcaption>
+</figure>
+
+<p>In <a href="#fig5" data-reference-type="ref" data-reference="fig5">Figure 5</a>, we see that the probability of \(x\) taking a value less than 0.2 corresponds to the area to the left of 0.2. Similarly, the probability of \(x\) taking a value greater than 0.2 corresponds to the area to the right of 0.2.</p>
+
+<p>The value of \(F(x)\) lies between 0 and 1, since integrating between \(-\infty\) and \(\infty\) gives:</p>
+
+<div class="equation">\[F(x) = \int_{-\infty}^{\infty} f(x)\,dx = 1\]</div>
+
+<p>Similarly, we have:</p>
+
+<div class="equation">\[\frac{dF(x)}{dx} = f(x)\]</div>
+
+<p>In general, a distribution is not symmetric with respect to a central axis. Often one side is longer than the other, as shown in <a href="#fig6" data-reference-type="ref" data-reference="fig6">Figure 6</a>. In a continuous probability distribution, the <em>mode</em> is the value of the variable that corresponds to the highest point of the curve, meaning the value with the highest chance of occurrence. The <em>median</em> is the value of the variable that divides the area under the probability distribution curve into two equal parts. On the cumulative density curve, the median corresponds to the 50% value.</p>
+
+<figure id="fig6" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_06_Mean_Values.png" alt="Mean, Median, and Mode Values" />
+  <figcaption>Figure 6: Mean, Median, and Mode Values</figcaption>
+</figure>
+
+<p>In general, the mean, mode, and median have different values in a continuous distribution, as shown in <a href="#fig6" data-reference-type="ref" data-reference="fig6">Figure 6</a>. An exception is the normal distribution, where, due to its symmetry, the mean, mode, and median are equal.</p>
+
+<p>Probability density functions are generally complex functions that are difficult to integrate analytically. Integration is usually performed with the aid of tables or graphical procedures.</p>
+
+<h3>Moments</h3>
+
+<p>Moments are an important way to represent statistical parameters. They are defined as follows.</p>
+
+<p>Moment of order \(r\):</p>
+
+<div class="equation">\[m_r = E[x^r] = \int_{-\infty}^{\infty} x^r f_x(x)\,dx\]</div>
+
+<p>Central moment of order \(r\):</p>
+
+<div class="equation">\[\bar{m}_r = E[(x - m(x))^r] = \int_{-\infty}^{\infty} (x - m(x))^r f_x(x)\,dx\]</div>
+
+<p>The mean and variance are special cases of moments. The first-order moment is the mean or expected value of the variable \(x\). The second-order central moment (\(\bar{m}_2\)) is the variance of \(x\).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>\(N\)</th>
+      <th>Moments</th>
+      <th>Central Moments</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>\(m_0 = \mathrm{E}[x^0] = 1\)</td>
+      <td>\(\bar{m}_0 = \mathrm{E}[(x - m_x)^0] = 1\)</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>\(m_1 = \mathrm{E}[x] = m_x = \text{mean}\)</td>
+      <td>\(\bar{m}_1 = \mathrm{E}[(x - m_x)] = 0\)</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>\(m_2 = \mathrm{E}[x^2] = \text{mean square value}\)</td>
+      <td>\(\bar{m}_2 = \mathrm{E}[(x - m_x)^2] = \sigma_x^2\) is the variance and \(\sigma_x\) is the standard deviation, measuring the spread of \(f(x)\)</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>\(m_3 = \mathrm{E}[x^3]\)</td>
+      <td>\(\bar{m}_3 = \mathrm{E}[(x - m_x)^3]\) is the measure of the skewness of \(f(x)\). If \(f(x)\) is symmetric about the mean, then all odd central moments are zero.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>\(m_4 = \mathrm{E}[x^4]\)</td>
+      <td>\(\bar{m}_4 = \mathrm{E}[(x - m_x)^4]\) is the kurtosis, a measure of how peaked \(f(x)\) is around \(m_x\).</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>In this text, we will consider that \(m\) corresponds to the mean, that is, the moment \(m_1\). The skewness and kurtosis coefficients are defined from the central moments:</p>
+
+<div class="equation">\[\gamma_1 = \frac{\bar{m}_3}{\sigma_x^3} \quad \text{measures the asymmetry of the density distribution}\]</div>
+
+<div class="equation">\[\gamma_2 = \frac{\bar{m}_4}{\sigma_x^4} \quad \text{measures the peak shape (kurtosis) of the distribution}\]</div>
+
+<p>Next, we examine some of the most commonly used distributions.</p>
+
+<h3>Uniform Distribution</h3>
+
+<p>In this continuous probability distribution, the random variable assumes all values with the same probability of occurrence. It is also called a rectangular distribution. As shown in <a href="#fig7" data-reference-type="ref" data-reference="fig7">Figure 7</a>, all values of \(x\) between \(x_{\min}\) and \(x_{\max}\) have the same probability of occurrence.</p>
+
+<figure id="fig7" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_07_Uniform_Distribution.png" alt="Uniform Distribution" />
+  <figcaption>Figure 7: Uniform Distribution</figcaption>
+</figure>
+
+<p>In this case, the mean, mode, and median also have equal values, as in the normal distribution. The mean and standard deviation are given by:</p>
+
+<div class="equation">\[m = \frac{x_{\min} + x_{\max}}{2} \qquad \sigma = \sqrt{\frac{(x_{\min} - x_{\max})^2}{12}}\]</div>
+
+<h3>Triangular Distribution</h3>
+
+<p>The triangular distribution is a continuous probability distribution shaped like a triangle (<a href="#fig8" data-reference-type="ref" data-reference="fig8">Figure 8</a>). It is widely used when statistical data for a variable are lacking. A minimum, most probable, and maximum value are defined. The mode, or most frequent value, lies at the upper vertex of the triangle, between \(x_{\min}\) and \(x_{\max}\).</p>
+
+<figure id="fig8" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_08_Triangular_Distribution.png" alt="Triangular Distribution" />
+  <figcaption>Figure 8: Triangular Distribution</figcaption>
+</figure>
+
+<p>For values of the variable \(x\) less than the mode \(x_m\), the cumulative probability to the left of \(x\) (probability of a value less than or equal to \(x\)) is:</p>
+
+<div class="equation">\[F(x) = \frac{\tilde{x}^2}{\tilde{m}}\]</div>
+
+<p>For values of the variable \(x\) greater than the mode \(x_m\), the cumulative probability to the left of \(x\) is:</p>
+
+<div class="equation">\[F(x) = 1 - \frac{(1 - \tilde{x})^2}{1 - \tilde{m}}\]</div>
+
+<p>where:</p>
+
+<div class="equation">\[\tilde{x} = \frac{x - x_{\min}}{x_{\max} - x_{\min}} \qquad \tilde{m} = \frac{x_{\text{mode}} - x_{\min}}{x_{\max} - x_{\min}}\]</div>
+
+<h3>Normal Distribution (Gaussian)</h3>
+
+<p>The normal distribution is the most important and most widely used distribution in the study of probability and statistics. It is a continuous distribution with a symmetric, bell-shaped curve, as shown in <a href="#fig9" data-reference-type="ref" data-reference="fig9">Figure 9</a>.</p>
+
+<figure id="fig9" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_09_Normal_Distribution.png" alt="Normal Distribution" />
+  <figcaption>Figure 9: Normal Distribution</figcaption>
+</figure>
+
+<p>A large number of random variables follow a normal distribution. Its shape allows it to be completely defined by two parameters: the mean \(\eta\) and the standard deviation \(\sigma\). The total area under the normal probability distribution curve is equal to 1. When the peak height decreases, the curve spreads laterally to maintain unit total area.</p>
+
+<p>The standard deviation is a measure of the dispersion of the variable. One standard deviation on either side corresponds to 68.4% of the area. The area under the tails of the curve at a distance greater than \(3\sigma\) is very small (0.15% on each side). The general expression for the normal probability density function is:</p>
+
+<div class="equation">\[f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-(x - m)^2 / (2\sigma^2)}\]</div>
+
+<p>where:</p>
+<blockquote>
+  <p>\(x\) = random variable</p>
+  <p>\(m\) = mean</p>
+  <p>\(\sigma\) = standard deviation</p>
+  <p>\(\sigma^2\) = variance</p>
+</blockquote>
+
+<p>The normal distribution has a skewness coefficient equal to zero and kurtosis equal to 3. From the equation, it is seen that 100% probability, or absolute certainty, never occurs for a finite interval since the function extends from \(-\infty\) to \(+\infty\). In practical terms, one aims to work with low uncertainty, very often with 5% uncertainty or 95% confidence.</p>
+
+<figure id="fig-gaussian" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_Gaussian_Distribution.png" alt="Gaussian Distribution" />
+  <figcaption>Gaussian Distribution</figcaption>
+</figure>
+
+<p>The fact that the normal curve is uniquely defined by its mean and standard deviation allows any normal curve to be reduced to a standard normal curve by a simple change of variable. The dimensionless variable \(z\) is defined as:</p>
+
+<div class="equation">\[z = \frac{x - m}{\sigma}\]</div>
+
+<p>The standardization table (<a href="#tab1" data-reference-type="ref" data-reference="tab1">Table 1</a>) is used to determine the area for the variable \(z\) under any portion of the standard normal curve, which has a mean of 0 and a standard deviation of 1.</p>
+
+<p><strong>Example.</strong> Determine the area between \(x_1 = 220\) and \(x_2 = 280\) (for \(m = 230\) and \(\sigma = 20\)).</p>
+
+<p><em>Solution.</em></p>
+
+<div class="equation">\[z_1 = \frac{220 - 230}{20} = -0.5\]</div>
+
+<div class="equation">\[z_2 = \frac{280 - 230}{20} = 2.5\]</div>
+
+<p>Reading the table provides the areas to the left of the corresponding values of \(x\):</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>\(X\) values</th>
+      <th>\(Z\) values</th>
+      <th>Cumulative Areas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>\(x_1 = 220\)</td><td>\(z_1 = -0.5\)</td><td>0.3085</td></tr>
+    <tr><td>\(x_2 = 280\)</td><td>\(z_2 = +2.5\)</td><td>0.9938</td></tr>
+  </tbody>
+</table>
+
+<p>The desired area under the normal curve is the difference between the two cumulative areas to the left of the \(x\) values:</p>
+
+<div class="equation">\[\text{Area}(x_1 &lt; x &lt; x_2) = 0.9938 - 0.3085 = 0.6853\]</div>
+
+<p>This means that the area corresponding to this interval is 68.53% of the total area. Standardized tables (<a href="#tab1" data-reference-type="ref" data-reference="tab1">Table 1</a>) have been compiled to facilitate probability readings.</p>
+
+<figure id="tab1" data-latex-placement="h">
+  <img src="Figures/Appendix/Table_01_Standard_Normal_Distribution.png" alt="Standard Normal Distribution Table" style="max-height: none;" />
+  <figcaption>Table 1: Standard Normal Distribution</figcaption>
+</figure>
+
+<h3>Lognormal Distribution</h3>
+
+<p>The lognormal distribution is a continuous probability distribution, similar to the normal distribution, except that it is asymmetric with respect to the vertical axis.</p>
+
+<p>Just like the normal distribution, the lognormal distribution is defined by two parameters: the mean and the standard deviation. When a random variable \(x\) follows a lognormal distribution, the logarithm of \(x\) follows a normal distribution. When a random variable is formed by the product of other random variables, its distribution tends to be lognormal.</p>
+
+<p>To illustrate the lognormal distribution, consider rolling four dice and observing the sums of the points on their faces. The sum of the points on the four faces can range from a minimum of \(4 \times 1 = 4\) up to a maximum of \(4 \times 6 = 24\), and its probability distribution resembles a normal distribution. If, instead, we consider the product of the points on the faces of the four dice, the probability distribution is skewed to the right, resembling a lognormal distribution.</p>
+
+<p>When grouping the products of the faces of four dice rolled 6,500 times into intervals of 100 points, a lognormal frequency distribution is obtained. For multiplication, the variable spans a much wider range than for the sum: the minimum value is \(1 \times 1 \times 1 \times 1 = 1\) and the maximum is \(6^4 = 1{,}296\). The highest frequency occurs for products below 100, and products above 900 become very rare.</p>
+
+<div class="equation">\[f(x) = \frac{1}{\sigma_{\ln x}\sqrt{2\pi}\,x} \exp\left[-\frac{1}{2}\left(\frac{\ln x - m_{\ln x}}{\sigma_{\ln x}}\right)^2\right] \quad \text{for } x &gt; 0\]</div>
+
+<div class="equation">\[\eta_x = \ln\left(\frac{m_x}{\sqrt{1 + (\sigma_x / m_x)^2}}\right) \qquad \sigma_{\ln x} = \sqrt{\ln\left(1 + \frac{\sigma_x^2}{m_x^2}\right)} = \sqrt{\mathrm{Var}[\ln(x)]}\]</div>
+
+<p>Thus, the mean, standard deviation, skewness, and kurtosis are defined as follows:</p>
+
+<div class="equation">\[m_x = \exp\left(m_{\ln x} + \frac{\sigma_{\ln x}^2}{2}\right) \qquad \sigma_x = \sqrt{m_x^2\left[\exp(\sigma_{\ln x}^2) - 1\right]}\]</div>
+
+<div class="equation">\[\gamma_1 = \gamma^3 + 3\gamma \qquad \gamma_2 = \gamma^8 + 6\gamma^6 + 15\gamma^4 + 16\gamma^2 + 3\]</div>
+
+<p>where:</p>
+
+<div class="equation">\[\gamma = \sqrt{\exp(\sigma_{\ln x}^2) - 1}\]</div>
+
+<h3>Rayleigh Distribution</h3>
+
+<div class="equation">\[p(x) = \begin{cases} \dfrac{x - u}{\alpha^2}\exp\left[-\dfrac{1}{2}\left(\dfrac{x - u}{\alpha}\right)^2\right], &amp; \text{for } x \ge u \\ 0, &amp; \text{for } x &lt; u \end{cases}\]</div>
+
+<p>where:</p>
+<blockquote>
+  <p>\(u\) = location (position) parameter</p>
+  <p>\(\alpha\) = scale parameter</p>
+</blockquote>
+
+<div class="equation">\[P(x) = 1 - \exp\left[-\frac{1}{2}\left(\frac{x - u}{\alpha}\right)^2\right]\]</div>
+
+<p>The mean and standard deviation are defined as follows:</p>
+
+<div class="equation">\[m_x = u + \alpha\sqrt{\frac{\pi}{2}} \qquad \sigma_x = \alpha\sqrt{\frac{4 - \pi}{2}}\]</div>
+
+<p>The Rayleigh distribution has a skewness coefficient of 0.631 and a kurtosis coefficient of 3.245 (<a href="#fig10" data-reference-type="ref" data-reference="fig10">Figure 10</a>).</p>
+
+<figure id="fig10" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_10_Rayleigh_Distribution.png" alt="Rayleigh Distribution" />
+  <figcaption>Figure 10: Rayleigh Distribution</figcaption>
+</figure>
+
+<h3>Weibull Distribution</h3>
+
+<div class="equation">\[p(x) = \frac{(x - u)^{\lambda - 1}}{\alpha^{\lambda}} \lambda \exp\left[-\left(\frac{x - u}{\alpha}\right)^{\lambda}\right] \quad \text{for } x \ge u\]</div>
+
+<div class="equation">\[P(x) = 1 - \exp\left[-\left(\frac{x - u}{\alpha}\right)^{\lambda}\right]\]</div>
+
+<p>where:</p>
+<blockquote>
+  <p>\(u\) = location parameter</p>
+  <p>\(\alpha\) = scale parameter</p>
+  <p>\(\lambda\) = shape parameter</p>
+</blockquote>
+
+<p>The mean and standard deviation are:</p>
+
+<div class="equation">\[m_x = u + \alpha\,\Gamma\left(1 + \frac{1}{\lambda}\right) \qquad \sigma_x = \alpha\sqrt{\Gamma\left(1 + \frac{2}{\lambda}\right) - \Gamma^2\left(1 + \frac{1}{\lambda}\right)}\]</div>
+
+<p>where \(\Gamma\) denotes the gamma function. The Rayleigh distribution is a special case of the Weibull distribution (<a href="#fig11" data-reference-type="ref" data-reference="fig11">Figure 11</a>).</p>
+
+<figure id="fig11" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_11_Weibull_Distribution.png" alt="Weibull Distribution" />
+  <figcaption>Figure 11: Weibull Distribution</figcaption>
+</figure>
+
+<h3>Hypothesis Testing</h3>
+
+<p>Let us return to Example 1. Now consider observing the readings taken up to 40 minutes, as shown in <a href="#fig12" data-reference-type="ref" data-reference="fig12">Figure 12</a>. It is found that the mean of the observations between 20 and 40 minutes is \(\bar{x} = 100{,}924\). Since the observations between 0 and 20 minutes had a mean of \(\bar{x} = 100{,}064\), can we state that a change occurred in the measuring instrument and that recalibration is necessary? For comparative purposes, let us suppose we have two distinct processes: population A (for the first 20 minutes) and population B (for the subsequent 20 minutes).</p>
+
+<figure id="fig12" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_12_Distinct_Processes.png" alt="Distinct Processes" />
+  <figcaption>Figure 12: Distinct Processes</figcaption>
+</figure>
+
+<p>The question is whether the difference is statistically significant or merely the result of small natural variations in the measurement process—that is, whether population A has the same mean as population B. What frequency and magnitude of variation in the mean can be considered normal?</p>
+
+<p>If we analyze a large amount of data, we can construct a probability distribution and evaluate the likelihood of the mean diverging by the observed amounts. If such deviations occur frequently, we can conclude that they are part of the normal measurement process. However, if they occur very rarely, we can infer that a change in the system affected the process and that the instrument must be recalibrated; otherwise, it will consistently report incorrect flow values. In short, the problem is to assess the validity of assuming that the two processes are identical—that is, that populations A and B have equal means, \(\eta_a = \eta_b\).</p>
+
+<p>Consider that tests performed by the manufacturer during instrument calibration, shown in <a href="#fig13" data-reference-type="ref" data-reference="fig13">Figure 13</a>, are available to construct the probability distribution of the difference in means.</p>
+
+<figure id="fig13" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_13_Calibration_Result.png" alt="Calibration Result Data" />
+  <figcaption>Figure 13: Calibration Result Data</figcaption>
+</figure>
+
+<p>Suppose that based on these data, the distribution shown in <a href="#fig14" data-reference-type="ref" data-reference="fig14">Figure 14</a> is constructed.</p>
+
+<figure id="fig14" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_14_Calibration_Result_Classification.png" alt="Classification of Calibration Results" />
+  <figcaption>Figure 14: Classification of Calibration Results</figcaption>
+</figure>
+
+<p>How valid is the hypothesis that the two means are equal? Since the difference between the two means is \(100{,}924 - 100{,}064 = 860\), the probability of a difference of this magnitude occurring by chance is only 1%. If we take statistical significance at the 5% level, we can state that it is unlikely for the two populations to have the same mean, because deviations of this magnitude are rare. Therefore, it is concluded that the instrument needs to be recalibrated.</p>
+
+<h3>Central Limit Theorem</h3>
+
+<p>If we roll a single die, we have equal chances of obtaining the values 1 through 6, according to a uniform discrete distribution whose mean is 3.5. If we roll two dice and take their mean, we obtain a distribution whose mean is still 3.5. If we repeat this for 5 and 10 dice, we observe that the curve approaches a normal distribution with mean 3.5, as shown in <a href="#fig15" data-reference-type="ref" data-reference="fig15">Figure 15</a>. The same occurs if we start from other distributions, such as uniform, lognormal, or triangular.</p>
+
+<figure id="fig15" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_15_Distribution_Of_Means.jpg" alt="Distribution of Means" />
+  <figcaption>Figure 15: Distribution of Means (n = 1, n = 2, n = 5, and n = 10)</figcaption>
+</figure>
+
+<p>It follows that sample means tend to follow a normal distribution and that their variance changes with sample size \(n\). Consequently, statistics that depend on the mean tend to be normal. This is the case for Student's \(t\)-distribution.</p>
+
+<h3>Student's t-Distribution</h3>
+
+<p>When we do not know the population variance, we cannot use the standard normal variable \(z = \frac{y - \eta}{\sigma}\) presented earlier. W. S. Gosset (who published under the pseudonym <em>Student</em>) proposed using the sample estimate \(s\) of the standard deviation \(\sigma\). He showed that \(t = \frac{y - \eta}{s}\) follows a known distribution. The distribution table is presented in <a href="#tab2" data-reference-type="ref" data-reference="tab2">Table 2</a>, and to use it we need to know the degrees of freedom \(\nu = n - 1\) of the sample.</p>
+
+<table id="tab2">
+  <caption>Table 2: Student's t-Distribution</caption>
+  <thead>
+    <tr>
+      <th>\(\nu\)</th>
+      <th>\(t_{0.100}\)</th>
+      <th>\(t_{0.050}\)</th>
+      <th>\(t_{0.025}\)</th>
+      <th>\(t_{0.010}\)</th>
+      <th>\(t_{0.005}\)</th>
+      <th>\(t_{0.001}\)</th>
+      <th>\(t_{0.0005}\)</th>
+    </tr>
+  </thead>
+  <tbody>
+      <tr><td>1</td><td>3.078</td><td>6.314</td><td>12.706</td><td>31.821</td><td>63.657</td><td>318.31</td><td>636.62</td></tr>
+      <tr><td>2</td><td>1.886</td><td>2.920</td><td>4.303</td><td>6.965</td><td>9.925</td><td>22.327</td><td>31.599</td></tr>
+      <tr><td>3</td><td>1.638</td><td>2.353</td><td>3.182</td><td>4.541</td><td>5.841</td><td>10.215</td><td>12.924</td></tr>
+      <tr><td>4</td><td>1.533</td><td>2.132</td><td>2.776</td><td>3.747</td><td>4.604</td><td>7.173</td><td>8.610</td></tr>
+      <tr><td>5</td><td>1.476</td><td>2.015</td><td>2.571</td><td>3.365</td><td>4.032</td><td>5.893</td><td>6.869</td></tr>
+      <tr><td>6</td><td>1.440</td><td>1.943</td><td>2.447</td><td>3.143</td><td>3.707</td><td>5.208</td><td>5.959</td></tr>
+      <tr><td>7</td><td>1.415</td><td>1.895</td><td>2.365</td><td>2.998</td><td>3.499</td><td>4.785</td><td>5.408</td></tr>
+      <tr><td>8</td><td>1.397</td><td>1.860</td><td>2.306</td><td>2.896</td><td>3.355</td><td>4.501</td><td>5.041</td></tr>
+      <tr><td>9</td><td>1.383</td><td>1.833</td><td>2.262</td><td>2.821</td><td>3.250</td><td>4.297</td><td>4.781</td></tr>
+      <tr><td>10</td><td>1.372</td><td>1.812</td><td>2.228</td><td>2.764</td><td>3.169</td><td>4.144</td><td>4.587</td></tr>
+      <tr><td>11</td><td>1.363</td><td>1.796</td><td>2.201</td><td>2.718</td><td>3.106</td><td>4.025</td><td>4.437</td></tr>
+      <tr><td>12</td><td>1.356</td><td>1.782</td><td>2.179</td><td>2.681</td><td>3.055</td><td>3.930</td><td>4.318</td></tr>
+      <tr><td>13</td><td>1.350</td><td>1.771</td><td>2.160</td><td>2.650</td><td>3.012</td><td>3.852</td><td>4.221</td></tr>
+      <tr><td>14</td><td>1.345</td><td>1.761</td><td>2.145</td><td>2.624</td><td>2.977</td><td>3.787</td><td>4.140</td></tr>
+      <tr><td>15</td><td>1.341</td><td>1.753</td><td>2.131</td><td>2.602</td><td>2.947</td><td>3.733</td><td>4.073</td></tr>
+      <tr><td>16</td><td>1.337</td><td>1.746</td><td>2.120</td><td>2.583</td><td>2.921</td><td>3.686</td><td>4.015</td></tr>
+      <tr><td>17</td><td>1.333</td><td>1.740</td><td>2.110</td><td>2.567</td><td>2.898</td><td>3.646</td><td>3.965</td></tr>
+      <tr><td>18</td><td>1.330</td><td>1.734</td><td>2.101</td><td>2.552</td><td>2.878</td><td>3.610</td><td>3.922</td></tr>
+      <tr><td>19</td><td>1.328</td><td>1.729</td><td>2.093</td><td>2.539</td><td>2.861</td><td>3.579</td><td>3.883</td></tr>
+      <tr><td>20</td><td>1.325</td><td>1.725</td><td>2.086</td><td>2.528</td><td>2.845</td><td>3.552</td><td>3.850</td></tr>
+      <tr><td>21</td><td>1.323</td><td>1.721</td><td>2.080</td><td>2.518</td><td>2.831</td><td>3.527</td><td>3.819</td></tr>
+      <tr><td>22</td><td>1.321</td><td>1.717</td><td>2.074</td><td>2.508</td><td>2.819</td><td>3.505</td><td>3.792</td></tr>
+      <tr><td>23</td><td>1.319</td><td>1.714</td><td>2.069</td><td>2.500</td><td>2.807</td><td>3.485</td><td>3.768</td></tr>
+      <tr><td>24</td><td>1.318</td><td>1.711</td><td>2.064</td><td>2.492</td><td>2.797</td><td>3.467</td><td>3.745</td></tr>
+      <tr><td>25</td><td>1.316</td><td>1.708</td><td>2.060</td><td>2.485</td><td>2.787</td><td>3.450</td><td>3.725</td></tr>
+      <tr><td>26</td><td>1.315</td><td>1.706</td><td>2.056</td><td>2.479</td><td>2.779</td><td>3.435</td><td>3.707</td></tr>
+      <tr><td>27</td><td>1.314</td><td>1.703</td><td>2.052</td><td>2.473</td><td>2.771</td><td>3.421</td><td>3.690</td></tr>
+      <tr><td>28</td><td>1.313</td><td>1.701</td><td>2.048</td><td>2.467</td><td>2.763</td><td>3.408</td><td>3.674</td></tr>
+      <tr><td>29</td><td>1.311</td><td>1.699</td><td>2.045</td><td>2.462</td><td>2.756</td><td>3.396</td><td>3.659</td></tr>
+      <tr><td>30</td><td>1.310</td><td>1.697</td><td>2.042</td><td>2.457</td><td>2.750</td><td>3.385</td><td>3.646</td></tr>
+      <tr><td>40</td><td>1.303</td><td>1.684</td><td>2.021</td><td>2.423</td><td>2.704</td><td>3.307</td><td>3.551</td></tr>
+      <tr><td>60</td><td>1.296</td><td>1.671</td><td>2.000</td><td>2.390</td><td>2.660</td><td>3.232</td><td>3.460</td></tr>
+      <tr><td>120</td><td>1.289</td><td>1.658</td><td>1.980</td><td>2.358</td><td>2.617</td><td>3.160</td><td>3.373</td></tr>
+      <tr><td>∞</td><td>1.282</td><td>1.645</td><td>1.960</td><td>2.326</td><td>2.576</td><td>3.090</td><td>3.291</td></tr>
+  </tbody>
+</table>
+
+<h2 id="appendix-3">APPENDIX III: LINEAR REGRESSION</h2>
+
+<p>Given a set of experiments with input \(x\) and output \(y\), determining the best straight line representing the relationship between these variables can be achieved by Gauss's least squares method. The model is assumed to consist of a deterministic term plus a probabilistic term:</p>
+
+<div class="equation">\[y = \text{deterministic component} + \text{random error}\]</div>
+
+<p>The random error is assumed to have zero mean, so that the expected value of \(y\), \(E(y)\), equals the deterministic component:</p>
+
+<div class="equation">\[E(y) = \text{deterministic component}\]</div>
+
+<p>Let \((x_1, y_1), (x_2, y_2), (x_3, y_3), (x_4, y_4), \dots, (x_n, y_n)\) be the set of points (<a href="#fig16" data-reference-type="ref" data-reference="fig16">Figure 16</a>).</p>
+
+<figure id="fig16" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_16_Linear_Regression.png" alt="Linear Regression" />
+  <figcaption>Figure 16: Linear Regression</figcaption>
+</figure>
+
+<p>The objective is to determine the values of \(a_0\) and \(a_1\) in the equation:</p>
+
+<div class="equation">\[y = a_0 + a_1 x\]</div>
+
+<p>In the least squares procedure, the sum of the squares of the errors is taken so that only positive quantities are summed, aiming to minimize the vertical distance between the measured values and the line. The errors are defined as the difference between the experimental values \(y_i\) and the estimated values \(a_1 x_i + a_0\):</p>
+
+<div class="equation">\[e_i = y_i - a_0 - a_1 x_i\]</div>
+
+<p>By squaring the error, this fitting procedure assigns greater weight to larger deviations. The sum of squared errors is:</p>
+
+<div class="equation">\[\sum_{i=1}^{n} e_i^2 = \sum_{i=1}^{n} (y_i - a_0 - a_1 x_i)^2\]</div>
+
+<div class="equation">\[\frac{\partial \left(\sum_{i=1}^{n} e_i^2\right)}{\partial a_1} = \sum_{i=1}^{n} -2x_i(y_i - a_0 - a_1 x_i) = 0\]</div>
+
+<div class="equation">\[\frac{\partial \left(\sum_{i=1}^{n} e_i^2\right)}{\partial a_0} = \sum_{i=1}^{n} -2(y_i - a_0 - a_1 x_i) = 0\]</div>
+
+<p>Expanding the summations and noting that in the second equation the coefficient \(a_0\) is summed \(n\) times, we obtain:</p>
+
+<div class="equation">\[\sum_{i=1}^{n} x_i y_i = a_0 \sum_{i=1}^{n} x_i + a_1 \sum_{i=1}^{n} x_i^2 \tag{1}\]</div>
+
+<div class="equation">\[\sum_{i=1}^{n} y_i = n a_0 + \sum_{i=1}^{n} a_1 x_i \tag{2}\]</div>
+
+<p>Dividing by \(n\), we obtain:</p>
+
+<div class="equation">\[\overline{yx} = a_0 \bar{x} + a_1 \overline{x^2}\]</div>
+
+<div class="equation">\[\bar{y} = a_0 + a_1 \bar{x}\]</div>
+
+<p>Solving equation (1) for \(a_0\) gives:</p>
+
+<div class="equation">\[a_0 = \frac{\overline{yx}}{\bar{x}} - a_1 \frac{\overline{x^2}}{\bar{x}}\]</div>
+
+<p>Substituting \(a_0\) into equation (2) yields:</p>
+
+<div class="equation">\[\bar{y} = \frac{\overline{yx}}{\bar{x}} - a_1 \frac{\overline{x^2}}{\bar{x}} + a_1 \bar{x}\]</div>
+
+<p>An expression is obtained for \(a_1\):</p>
+
+<div class="equation">\[a_1 = \frac{\bar{y} - \dfrac{\overline{yx}}{\bar{x}}}{\bar{x} - \dfrac{\overline{x^2}}{\bar{x}}} = \frac{\bar{x}\,\bar{y} - \overline{yx}}{\bar{x}^2 - \overline{x^2}}\]</div>
+
+<p>Rewriting in terms of summations:</p>
+
+<div class="equation">\[a_1 = \frac{n\sum x_i y_i - \sum x_i \sum y_i}{n\sum x_i^2 - \left(\sum x_i\right)^2} = \frac{\sum x_i y_i - \dfrac{\sum x_i \sum y_i}{n}}{\sum x_i^2 - \dfrac{\left(\sum x_i\right)^2}{n}}\]</div>
+
+<p>The coefficient \(a_0\) is obtained from:</p>
+
+<div class="equation">\[a_0 = \bar{y} - a_1 \bar{x} = \frac{1}{n}\sum_{i=1}^{n} y_i - a_1 \frac{1}{n}\sum_{i=1}^{n} x_i\]</div>
+
+<p>This problem can also be solved in matrix form as follows:</p>
+
+<div class="equation">\[\underbrace{\begin{bmatrix} \sum_{i=1}^{n} x_i y_i \\ \sum_{i=1}^{n} y_i \end{bmatrix}}_{Y} = \underbrace{\begin{bmatrix} \sum_{i=1}^{n} x_i &amp; \sum_{i=1}^{n} x_i^2 \\ n &amp; \sum_{i=1}^{n} x_i \end{bmatrix}}_{X} \underbrace{\begin{bmatrix} a_0 \\ a_1 \end{bmatrix}}_{A}\]</div>
+
+<div class="equation">\[Y = X A\]</div>
+
+<p>The coefficient vector \(A\) is calculated from:</p>
+
+<div class="equation">\[X^{-1} Y = A\]</div>
+
+<p>The inverse of matrix \(X\) is:</p>
+
+<div class="equation">\[X^{-1} = \frac{\operatorname{adj} X}{\det X}\]</div>
+
+<p>where:</p>
+
+<div class="equation">\[\operatorname{adj} X = \begin{bmatrix} \sum_{i=1}^{n} x_i &amp; -\sum_{i=1}^{n} x_i^2 \\ -n &amp; \sum_{i=1}^{n} x_i \end{bmatrix}\]</div>
+
+<div class="equation">\[\det X = \begin{vmatrix} \sum_{i=1}^{n} x_i &amp; \sum_{i=1}^{n} x_i^2 \\ n &amp; \sum_{i=1}^{n} x_i \end{vmatrix} = \left(\sum_{i=1}^{n} x_i\right)^2 - n\sum_{i=1}^{n} x_i^2\]</div>
+
+<p>Therefore:</p>
+
+<div class="equation">\[X^{-1} Y = \frac{\begin{bmatrix} \sum_{i=1}^{n} x_i &amp; -\sum_{i=1}^{n} x_i^2 \\ -n &amp; \sum_{i=1}^{n} x_i \end{bmatrix} \begin{bmatrix} \sum_{i=1}^{n} x_i y_i \\ \sum_{i=1}^{n} y_i \end{bmatrix}}{\left(\sum_{i=1}^{n} x_i\right)^2 - n\sum_{i=1}^{n} x_i^2} = \begin{bmatrix} a_0 \\ a_1 \end{bmatrix}\]</div>
+
+<p>Finally, we obtain:</p>
+
+<div class="equation">\[a_0 = \frac{\sum_{i=1}^{n} x_i \sum_{i=1}^{n} x_i y_i - \sum_{i=1}^{n} x_i^2 \sum_{i=1}^{n} y_i}{\left(\sum_{i=1}^{n} x_i\right)^2 - n\sum_{i=1}^{n} x_i^2}\]</div>
+
+<div class="equation">\[a_1 = \frac{-n\sum_{i=1}^{n} x_i y_i + \sum_{i=1}^{n} x_i \sum_{i=1}^{n} y_i}{\left(\sum_{i=1}^{n} x_i\right)^2 - n\sum_{i=1}^{n} x_i^2}\]</div>
+
+<p>Note that these expressions correspond to those derived earlier.</p>
+
+<p><strong>Example.</strong> Consider the well construction cost data as a function of depth in the table below. Determine the coefficients of the equation \(z = C_0 e^{a x}\) using the least squares method.</p>
+
+<p><em>Solution.</em> Taking the natural logarithm of the equation yields a linear equation of the form \(y = a x + b\), where \(y = \ln(z)\) and \(b = \ln(C_0)\).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>\(n\)</th>
+      <th>\(x_i\)<br>Depth (ft)</th>
+      <th>\(z_i\)<br>Cost (US$)</th>
+      <th>\(x_i^2\)</th>
+      <th>\(y_i = \ln(z_i)\)</th>
+      <th>\(y_i^2\)</th>
+      <th>\(x_i y_i\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>1213</td><td>64289</td><td>1471369</td><td>11.07114</td><td>122.5702</td><td>13429.3</td></tr>
+    <tr><td>1</td><td>1542</td><td>65921</td><td>2377764</td><td>11.09621</td><td>123.1259</td><td>17110.36</td></tr>
+    <tr><td>8</td><td>3015</td><td>126294</td><td>9090225</td><td>11.74637</td><td>137.9772</td><td>35415.3</td></tr>
+    <tr><td>11</td><td>4348</td><td>199397</td><td>18905104</td><td>12.20305</td><td>148.9145</td><td>53058.87</td></tr>
+    <tr><td>43</td><td>6268</td><td>276087</td><td>39287824</td><td>12.52847</td><td>156.9626</td><td>78528.46</td></tr>
+    <tr><td>147</td><td>8954</td><td>426336</td><td>80174116</td><td>12.96298</td><td>168.0389</td><td>116070.6</td></tr>
+    <tr><td>228</td><td>11255</td><td>664817</td><td>126675025</td><td>13.40727</td><td>179.7548</td><td>150898.8</td></tr>
+    <tr><td>125</td><td>13414</td><td>1269210</td><td>179935396</td><td>14.05391</td><td>197.5123</td><td>188519.1</td></tr>
+    <tr><td>54</td><td>16133</td><td>2091662</td><td>260273689</td><td>14.55347</td><td>211.8035</td><td>234791.1</td></tr>
+    <tr><td>21</td><td>18521</td><td>3052213</td><td>343027441</td><td>14.93138</td><td>222.9460</td><td>276544.0</td></tr>
+    <tr><td>7</td><td>21207</td><td>5571320</td><td>449736849</td><td>15.53314</td><td>241.2785</td><td>329411.4</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead>
+    <tr>
+      <th>\(a\)</th>
+      <th>\(\ln(C_0)\)</th>
+      <th>\(C_0\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0.000217481</td>
+      <td>11.0057</td>
+      <td>60216.28</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure id="fig17" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_17_Well_Drilling_Cost.png" alt="Well Drilling Cost" />
+  <figcaption>Figure 17: Well Drilling Cost</figcaption>
+</figure>
+
+<h3>Covariance, Correlation Coefficient, and Autocorrelation</h3>
+
+<p>Often we want to know whether there is a relationship between two populations \(X\) and \(Y\). In this case, we can use the concept of covariance, defined as:</p>
+
+<div class="equation">\[\operatorname{Cov}(X, Y) = E[(X - m_x)(Y - m_y)]\]</div>
+
+<p>For a sample from the two populations, the covariance estimate is:</p>
+
+<div class="equation">\[\operatorname{Cov}(x, y) = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{n - 1}\]</div>
+
+<figure id="fig18" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_18_Correlated_And_Uncorrelated_Data.png" alt="Correlated and Uncorrelated Data" />
+  <figcaption>Figure 18: (a) Correlated and (b) Uncorrelated Data</figcaption>
+</figure>
+
+<p>When \(X\) and \(Y\) are independent, \(\operatorname{Cov}(X, Y) = \sigma_{xy} = 0\).</p>
+
+<p>Since covariance depends on the chosen scale, it is often convenient to normalize it by \(\sigma_x\) and \(\sigma_y\). This yields the population correlation coefficient \(\rho_{xy}\):</p>
+
+<div class="equation">\[\rho_{xy} = \frac{\operatorname{Cov}(X, Y)}{\sigma_x \sigma_y} = \frac{E[(X - m_x)(Y - m_y)]}{\sigma_x \sigma_y}\]</div>
+
+<p>The sample correlation coefficient \(R_{xy}\) of two populations is:</p>
+
+<div class="equation">\[R_{xy} = \frac{\dfrac{\sum (x_i - \bar{x})(y_i - \bar{y})}{n - 1}}{s_x s_y}\]</div>
+
+<p><strong>Example.</strong> Determine the correlation coefficient \(R_{xy}\) for the results of the sequence of experiments below:</p>
+
+<blockquote>
+  <p>\(x = 65,\ 68,\ 67,\ 70,\ 75\)</p>
+  <p>\(y = 150,\ 130,\ 170,\ 180,\ 220\)</p>
+</blockquote>
+
+<p><em>Answer:</em> \(R_{xy} = 0.83\).</p>
+
+<h3>Response Surfaces (Trend)</h3>
+
+<p>A response surface is a regression estimate among multiple variables. For a general linear model, an analogy can be drawn from the three-dimensional case, where one seeks to correlate a dependent variable \(z\) with two independent variables \(x\) and \(y\).</p>
+
+<p>In this case, the surface that best fits the set of observations is calculated. The general quadratic description is:</p>
+
+<div class="equation">\[z(x, y) = a_0 + a_1 x + a_2 y + a_3 x^2 + a_4 x y + a_5 y^2\]</div>
+
+<p>In the particular case of a linear surface, we have:</p>
+
+<div class="equation">\[z(x, y) = a_0 + a_1 x + a_2 y\]</div>
+
+<p>Applying the same procedure used to fit a straight line yields the following system of normal equations:</p>
+
+<div class="equation">\[\sum z_i = a_0 n + a_1 \sum x_i + a_2 \sum y_i\]</div>
+
+<div class="equation">\[\sum z_i x_i = a_0 \sum x_i + a_1 \sum x_i^2 + a_2 \sum x_i y_i\]</div>
+
+<div class="equation">\[\sum z_i y_i = a_0 \sum y_i + a_1 \sum x_i y_i + a_2 \sum y_i^2\]</div>
+
+<p>Whose matrix representation is:</p>
+
+<div class="equation">\[\begin{bmatrix} \sum z_i \\ \sum z_i x_i \\ \sum z_i y_i \end{bmatrix} = \begin{bmatrix} n &amp; \sum x_i &amp; \sum y_i \\ \sum x_i &amp; \sum x_i^2 &amp; \sum x_i y_i \\ \sum y_i &amp; \sum x_i y_i &amp; \sum y_i^2 \end{bmatrix} \begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix}\]</div>
+
+<p>And the coefficients are determined by:</p>
+
+<div class="equation">\[\begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix} = \begin{bmatrix} n &amp; \sum x_i &amp; \sum y_i \\ \sum x_i &amp; \sum x_i^2 &amp; \sum x_i y_i \\ \sum y_i &amp; \sum x_i y_i &amp; \sum y_i^2 \end{bmatrix}^{-1} \begin{bmatrix} \sum z_i \\ \sum z_i x_i \\ \sum z_i y_i \end{bmatrix}\]</div>
+
+<p>In the case of a quadratic surface, we have:</p>
+
+<div class="equation">\[z(x, y) = a_0 + a_1 x + a_2 y + a_3 x^2 + a_4 x y + a_5 y^2 + e(x, y)\]</div>
+
+<p>and the coefficients are determined from:</p>
+
+<div class="equation">\[\begin{bmatrix} a_0 \\ a_1 \\ a_2 \\ a_3 \\ a_4 \\ a_5 \end{bmatrix} = \begin{bmatrix} n &amp; \sum x_i &amp; \sum y_i &amp; \sum x_i^2 &amp; \sum x_i y_i &amp; \sum y_i^2 \\ \sum x_i &amp; \sum x_i^2 &amp; \sum x_i y_i &amp; \sum x_i^3 &amp; \sum x_i^2 y_i &amp; \sum x_i y_i^2 \\ \sum y_i &amp; \sum x_i y_i &amp; \sum y_i^2 &amp; \sum x_i^2 y_i &amp; \sum x_i y_i^2 &amp; \sum y_i^3 \\ \sum x_i^2 &amp; \sum x_i^3 &amp; \sum x_i^2 y_i &amp; \sum x_i^4 &amp; \sum x_i^3 y_i &amp; \sum x_i^2 y_i^2 \\ \sum x_i y_i &amp; \sum x_i^2 y_i &amp; \sum x_i y_i^2 &amp; \sum x_i^3 y_i &amp; \sum x_i^2 y_i^2 &amp; \sum x_i y_i^3 \\ \sum y_i^2 &amp; \sum x_i y_i^2 &amp; \sum y_i^3 &amp; \sum x_i^2 y_i^2 &amp; \sum x_i y_i^3 &amp; \sum y_i^4 \end{bmatrix}^{-1} \begin{bmatrix} \sum z_i \\ \sum z_i x_i \\ \sum z_i y_i \\ \sum z_i x_i^2 \\ \sum z_i x_i y_i \\ \sum z_i y_i^2 \end{bmatrix}\]</div>
+
+<p>Surfaces of higher degrees are obtained following this same reasoning.</p>
+
+<h3>Combined Uncertainty</h3>
+
+<p>Suppose a random quantity \(f(x_i)\) is a function of \(n\) random variables \(x_1, x_2, \dots, x_n\). Considering the first-order term of the Taylor series expansion around the expected value \(m\) of each variable, we have:</p>
+
+<div class="equation">\[\partial f(x_i) = \sum_{i=1}^{n} \frac{\partial f(x_i)}{\partial x_i}\, \partial x_i\]</div>
+
+<p>Since \(\partial f(x_i) = f(x_i) - m_f\) and \(\partial x_i = (x_i - m_{x_i})\), the above equation can be rewritten as:</p>
+
+<div class="equation">\[f(x_i) - m_f = \sum_{i=1}^{n} \frac{\partial f(x_i)}{\partial x_i}(x_i - m_{x_i})\]</div>
+
+<p>Squaring both sides yields:</p>
+
+<div class="equation">\[(f(x_i) - m_f)^2 = \sum_{i=1}^{n} \left(\frac{\partial f(x_i)}{\partial x_i}\right)^2 (x_i - m_{x_i})^2 + 2 \sum_{i=1}^{N-1} \sum_{j=i+1}^{N} \frac{\partial f(x_i)}{\partial x_i} \frac{\partial f(x_i)}{\partial x_j}(x_i - m_{x_i})(x_j - m_{x_j})\]</div>
+
+<p>Taking the expected value of the equation above gives:</p>
+
+<div class="equation">\[E\left[(f(x_i) - m_f)^2\right] = E\left[\sum_{i=1}^{n} \left(\frac{\partial f(x_i)}{\partial x_i}\right)^2 (x_i - m_{x_i})^2 + 2 \sum_{i=1}^{N-1} \sum_{j=i+1}^{N} \frac{\partial f(x_i)}{\partial x_i} \frac{\partial f(x_i)}{\partial x_j}(x_i - m_{x_i})(x_j - m_{x_j})\right]\]</div>
+
+<p>Recall that the expected value of \((f(x_i) - m_f)^2\) is the variance \(\sigma_f^2\) of \(f(x_i)\):</p>
+
+<div class="equation">\[\sigma_f^2 = E\left[(f(x_i) - m_f)^2\right] = \sum_{i=1}^{n} \left(\frac{\partial f(x_i)}{\partial x_i}\right)^2 \sigma_{x_i}^2 + 2 \sum_{i=1}^{N-1} \sum_{j=i+1}^{N} \frac{\partial f(x_i)}{\partial x_i} \frac{\partial f(x_i)}{\partial x_j} \sigma_{x_i} \sigma_{x_j} \rho_{ij}\]</div>
+
+<p>Note that for independent variables, \(\rho_{ij} = 0\), so the standard deviation of \(f(x_i)\) in this case can be calculated from:</p>
+
+<div class="equation">\[\sigma_f = \sqrt{\sum_{i=1}^{n} \left(\frac{\partial f(x_i)}{\partial x_i}\right)^2 \sigma_{x_i}^2}\]</div>
+
+<p>The equation above expresses the propagation rule for a statistical parameter, in this case the standard deviation \(\sigma_f\) of \(f(x_i)\). Similarly, the relationship between the combined uncertainty \(u_c(f)\) and the uncertainties \(u(x_i)\) of its independent variables \(x_i\) follows the same law:</p>
+
+<div class="equation">\[u_c(f) = \sqrt{\sum_{i=1}^{n} \left(\frac{\partial f(x_i)}{\partial x_i}\right)^2 u(x_i)^2}\]</div>
+
+<p>The subscript \(c\) in \(u_c(f)\) indicates that it is a combined uncertainty. The terms \(\frac{\partial f(x_i)}{\partial x_i}\) are called sensitivity coefficients and must be determined experimentally or through correlations. If we prefer to work with relative uncertainty, we rewrite the equation in terms of deviations:</p>
+
+<div class="equation">\[\partial f(x_i) = \sqrt{\sum_{i=1}^{n} \left(\frac{\partial f(x_i)}{\partial x_i}\right)^2 (\partial x_i)^2}\]</div>
+
+<p>Dividing by \(f(x_i)\) and multiplying and dividing each term by its corresponding independent variable gives a relationship between the relative uncertainties of each variable:</p>
+
+<div class="equation">\[\frac{\partial f(x_i)}{f(x_i)} = \sqrt{\sum_{i=1}^{n} \left(\frac{\partial f(x_i)}{\partial x_i} \frac{x_i}{f(x_i)}\right)^2 \left(\frac{\partial x_i}{x_i}\right)^2}\]</div>
+
+<p>In this case, the sensitivity coefficients correspond to \(\frac{\partial f(x_i)}{\partial x_i} \frac{x_i}{f(x_i)}\).</p>
+
+<h2 id="appendix-4-nog">APPENDIX IV: DETERMINATION OF \(N_{OG}\)</h2>
+
+<p>In a dilute solution, \(L\) and \(V\) are constant, so the operating line becomes a straight line given by:</p>
+
+<div class="equation">\[y = \frac{L}{V}(x - x_1) + y_1\]</div>
+
+<p>Assuming the equilibrium curve is also a straight line:</p>
+
+<div class="equation">\[y^* = Kx + b\]</div>
+
+<p>then the difference \(y - y^*\) is:</p>
+
+<div class="equation">\[y - y^* = \underbrace{\left(\frac{L}{V} - K\right)}_{M} x + \underbrace{\left(-\frac{L}{V}x_1 + y_1 - b\right)}_{B}\]</div>
+
+<p>which is also a straight line of the form:</p>
+
+<div class="equation">\[y - y^* = Mx + B\]</div>
+
+<p>Substituting into the integral gives:</p>
+
+<div class="equation">\[N_{OG} = \int_{y_1}^{y_2} \frac{1}{(y^* - y)}\,dy = \frac{L}{V}\int_{x_1}^{x_2} \frac{1}{Mx + B}\,dx\]</div>
+
+<div class="equation">\[N_{OG} = \frac{L}{VM} \ln\left(\frac{(y - y^*)_2}{(y - y^*)_1}\right)\]</div>
+
+<p>From the equations above, we can deduce the following relation:</p>
+
+<div class="equation">\[(y - y^*)_2 - (y - y^*)_1 = M(x_2 - x_1) = M\frac{V}{L}(y_2 - y_1)\]</div>
+
+<p>whence:</p>
+
+<div class="equation">\[\frac{M\dfrac{V}{L}(y_2 - y_1)}{(y - y^*)_2 - (y - y^*)_1} = 1\]</div>
+
+<p>Multiplying the expression for \(N_{OG}\) by this unit factor yields:</p>
+
+<div class="equation">\[N_{OG} = \frac{L}{VM}\ln\left(\frac{(y - y^*)_2}{(y - y^*)_1}\right) \frac{M\dfrac{V}{L}(y_2 - y_1)}{(y - y^*)_2 - (y - y^*)_1}\]</div>
+
+<div class="equation">\[N_{OG} = \frac{(y_2 - y_1)}{\dfrac{(y - y^*)_2 - (y - y^*)_1}{\ln\left(\dfrac{(y - y^*)_2}{(y - y^*)_1}\right)}}\]</div>
+
+<div class="equation">\[N_{OG} = \frac{(y_2 - y_1)}{(y^* - y)_{ml}}\]</div>
+
+<div class="equation">\[H_{OG} = \frac{V}{k_{oy} a S} \frac{1}{(1 - y)_{ml}}\]</div>
+
+<p>The two equations above allow the height of a packed tower to be determined from the inlet concentration \(y_1\), outlet concentration \(y_2\), \(k_{oy}\), \(a\), and \(S\). They are widely used in column design.</p>
+
+<p>If Henry's law holds, then:</p>
+
+<div class="equation">\[y^* = Kx\]</div>
+
+<p>In this case, the difference expression becomes:</p>
+
+<div class="equation">\[y - y^* = \underbrace{\left(\frac{L}{V} - K\right)}_{M}x + \underbrace{\left(-\frac{L}{V}x_1 + y_1\right)}_{B}\]</div>
+
+<p>Defining:</p>
+
+<div class="equation">\[A = \frac{L}{KV}\]</div>
+
+<p>we have:</p>
+
+<div class="equation">\[\frac{L}{VM} = \frac{L}{V\left(\dfrac{L}{V} - K\right)} = \frac{1}{1 - \dfrac{KV}{L}} = \frac{A}{A - 1}\]</div>
+
+<div class="equation">\[M = \left(\frac{L}{V} - K\right) = \frac{L}{V}\frac{A - 1}{A}\]</div>
+
+<p>Substituting into the integral equation:</p>
+
+<div class="equation">\[N_{OG} = \int_{y_1}^{y_2} \frac{1}{(y^* - y)}\,dy = \frac{L}{V}\int_{x_1}^{x_2} \frac{1}{Mx + B}\,dx\]</div>
+
+<p>and integrating gives:</p>
+
+<div class="equation">\[N_{OG} = \frac{\ln\left(\dfrac{y_1 - K x_2}{y_2 - K x_2}\left(1 - \dfrac{1}{A}\right) + \dfrac{1}{A}\right)}{1 - \dfrac{1}{A}}\]</div>
+
+<h2 id="appendix-4-signal-processing">APPENDIX IV: INTRODUCTION TO SIGNAL PROCESSING</h2>
+
+<p>Frequency analysis has broad applications in E&amp;P. It is widely used, for example, in characterizing ocean waves and their impact on offshore structures, in seismic signal processing, and in related fields.</p>
+
+<figure id="fig19" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_19_Periodic_Function.png" alt="Periodic Function" />
+  <figcaption>Figure 19: Periodic Function</figcaption>
+</figure>
+
+<p>Jean-Baptiste Fourier showed that it is possible to represent periodic (cyclic) processes by combining sinusoidal functions<sup id="fnref1"><a href="#fn1" class="footnote-ref" role="doc-noteref">1</a></sup> such as \(a\cos(t)\) and \(b\sin(t)\) (<a href="#fig20" data-reference-type="ref" data-reference="fig20">Figure 20</a>).</p>
+
+<figure id="fig20" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_20_Sinusoidal_Functions.png" alt="Sinusoidal Functions" />
+  <figcaption>Figure 20: Sinusoidal Functions</figcaption>
+</figure>
+
+<p>Note that in case (a), at \(t = 2\pi\), the function has completed a full cycle. Fourier assumed that the frequencies of these functions are integer multiples of the period \(2\pi\), and proposed:</p>
+
+<div class="equation">\[f(t) = a_0 + \sum_{n=1}^{\infty} (a_n \cos nt + b_n \sin nt)\]</div>
+
+<p>If we consider a function with period between \(0\) and \(2\pi\), the coefficients of the series can be determined from the orthogonality relations below:</p>
+
+<div class="equation">\[\begin{aligned}
+(1)\quad &amp; \int_0^{2\pi} \cos nt\,dt = 0 &amp; (n \neq 0) \\
+(2)\quad &amp; \int_0^{2\pi} \sin nt\,dt = 0 \\
+(3)\quad &amp; \int_0^{2\pi} \cos mt \cos nt\,dt = 0 &amp; (m \neq n) \\
+(4)\quad &amp; \int_0^{2\pi} \cos^2 nt\,dt = \pi &amp; (n \neq 0) \\
+(5)\quad &amp; \int_0^{2\pi} \cos nt \sin nt\,dt = 0 \\
+(6)\quad &amp; \int_0^{2\pi} \sin mt \sin nt\,dt = 0 &amp; (m \neq n) \\
+(7)\quad &amp; \int_0^{2\pi} \sin^2 nt\,dt = \pi &amp; (n \neq 0)
+\end{aligned}\]</div>
+
+<p>For example, to determine \(a_0\), we integrate the series between \(0\) and \(2\pi\):</p>
+
+<div class="equation">\[\int_0^{2\pi} f(t)\,dt = a_0 \int_0^{2\pi} dt + a_1 \int_0^{2\pi} \cos t\,dt + \cdots + a_n \int_0^{2\pi} \cos nt\,dt + b_1 \int_0^{2\pi} \sin t\,dt + \cdots + b_n \int_0^{2\pi} \sin nt\,dt\]</div>
+
+<div class="equation">\[a_0 = \frac{1}{2\pi}\int_0^{2\pi} f(t)\,dt\]</div>
+
+<p>Multiplying by \(\cos nt\) and integrating between the same limits determines \(a_n\) from relations (3), (4), and (5). Similarly, we obtain the expression for the sine coefficients \(b_n\). Thus, the series coefficients are:</p>
+
+<div class="equation">\[a_n = \frac{1}{\pi}\int_0^{2\pi} f(t)\cos nt\,dt \qquad b_n = \frac{1}{\pi}\int_0^{2\pi} f(t)\sin nt\,dt\]</div>
+
+<p>For any signal with period \(T\), defining \(\omega_0 = \frac{2\pi}{T}\) as the fundamental frequency, the series becomes:</p>
+
+<div class="equation">\[f(t) = a_0 + \sum_{n=1}^{\infty} (a_n \cos n\omega_0 t + b_n \sin n\omega_0 t)\]</div>
+
+<p>Since we are free to choose the time origin, it is convenient to assume that the signal cycle starts at \(-T/2\) and ends at \(T/2\). By changing variables with \(T = 2\pi\), the coefficients become:</p>
+
+<div class="equation">\[a_0 = \frac{1}{T}\int_{-T/2}^{T/2} f(t)\,dt \qquad a_n = \frac{2}{T}\int_{-T/2}^{T/2} f(t)\cos n\omega_0 t\,dt \qquad b_n = \frac{2}{T}\int_{-T/2}^{T/2} f(t)\sin n\omega_0 t\,dt\]</div>
+
+<figure id="fig21" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_21_Time_Signal_And_Spectrum.png" alt="Signal in Time and Spectrum" />
+  <figcaption>Figure 21: (a) Signal in Time; (b) Spectrum</figcaption>
+</figure>
+
+<p>The Fourier series coefficients correspond to the amplitude of each sine or cosine making up the signal. Periodic functions can be represented by their amplitudes and frequencies in plots called <em>spectra</em>, as shown in <a href="#fig21" data-reference-type="ref" data-reference="fig21">Figure 21(b)</a>. This is a frequency-domain representation, as opposed to the time-domain representation.</p>
+
+<p>In <a href="#fig21" data-reference-type="ref" data-reference="fig21">Figure 21</a>, we see the time signal on the left and its respective spectrum on the right. As the number of sinusoids increases, increasingly spaced peaks tend to form in the time-domain representation.</p>
+
+<p>If we focus on one of the peaks, around \(t = 0\) for example, we see that the series can also represent a non-periodic signal, such as a pressure pulse generated in seismic surveys (a wavelet).</p>
+
+<p>Fourier series also have complex representations, but before introducing them we review the fundamental concepts of complex numbers.</p>
+
+<h3>Complex Numbers</h3>
+
+<p><em>Definition:</em></p>
+
+<div class="equation">\[z = a + bi\]</div>
+
+<div class="equation">\[a = \operatorname{Re}[z] \qquad b = \operatorname{Im}[z]\]</div>
+
+<p>where:</p>
+
+<div class="equation">\[i^2 = -1 \implies i = \sqrt{-1}\]</div>
+
+<p>Addition is performed by adding the real and imaginary parts separately:</p>
+
+<div class="equation">\[z_1 = a_1 + b_1 i, \qquad z_2 = a_2 + b_2 i\]</div>
+
+<div class="equation">\[\Rightarrow z_1 + z_2 = (a_1 + a_2) + i(b_1 + b_2)\]</div>
+
+<p>Multiplication follows the same algebraic principles:</p>
+
+<div class="equation">\[\begin{aligned}
+z_1 z_2 &amp;= (a_1 + b_1 i)(a_2 + b_2 i) \\
+        &amp;= a_1 a_2 + i a_1 b_2 + i a_2 b_1 + i^2 b_1 b_2 \\
+        &amp;= (a_1 a_2 - b_1 b_2) + i(a_1 b_2 + a_2 b_1)
+\end{aligned}\]</div>
+
+<p><em>Complex conjugate:</em></p>
+
+<div class="equation">\[z^* = a - bi\]</div>
+
+<p>The magnitude of a complex number \(z\) is given by:</p>
+
+<div class="equation">\[|z| = \sqrt{z z^*} = \sqrt{(a + bi)(a - bi)} = \sqrt{a^2 + b^2}\]</div>
+
+<p>The polar form of a complex number can be written in terms of its magnitude and phase angle:</p>
+
+<div class="equation">\[z = |z| e^{i\theta}\]</div>
+
+<p>The angle \(\theta\) of the complex number is determined from its real and imaginary parts:</p>
+
+<div class="equation">\[\theta = \begin{cases} \tan^{-1}\left(\dfrac{b}{a}\right), &amp; a \ge 0 \\ \tan^{-1}\left(\dfrac{b}{a}\right) + 180^\circ, &amp; a &lt; 0 \end{cases}\]</div>
+
+<p>The angle \(\theta\) equals zero when the real part of a complex number is positive and the imaginary part is zero, and \(90^\circ\) when the imaginary part is positive and the real part is zero.</p>
+
+<p>Using Euler's formula, \(e^{i\theta} = \cos\theta + i\sin\theta\), the polar form can be converted back to its real and imaginary parts:</p>
+
+<div class="equation">\[a = \operatorname{Re}\left[|z|e^{i\theta}\right] = |z|\cos\theta\]</div>
+
+<div class="equation">\[b = \operatorname{Im}\left[|z|e^{i\theta}\right] = |z|\sin\theta\]</div>
+
+<p>Thus, we can convert between the rectangular form (real and imaginary parts) and the polar form (magnitude and angle). For example, consider the complex number \(z = 3 + i4\). This number can be plotted in the \(ab\)-plane, as shown in <a href="#fig22" data-reference-type="ref" data-reference="fig22">Figure 22</a>, where \(a\) represents the real part of \(z\) and \(b\) represents the imaginary part of \(z\).</p>
+
+<figure id="fig22" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_22_Polar_Coordinates.png" alt="Polar Coordinates" />
+  <figcaption>Figure 22: Polar Coordinates</figcaption>
+</figure>
+
+<p>In this case, \(|z| = 5\) and \(\theta = 53.13^\circ\). Both multiplication and division can be conveniently performed using the polar form of complex numbers. For two complex numbers \(z_1\) and \(z_2\):</p>
+
+<div class="equation">\[z_1 = |z_1| e^{i\theta_1}, \qquad z_2 = |z_2| e^{i\theta_2}\]</div>
+
+<div class="equation">\[z_1 z_2 = |z_1||z_2| e^{i(\theta_1 + \theta_2)}\]</div>
+
+<div class="equation">\[\frac{z_1}{z_2} = \frac{|z_1|}{|z_2|} e^{i(\theta_1 - \theta_2)}\]</div>
+
+<p><strong>Example.</strong> Suppose \(z_1 = 1 + i3\) and \(z_2 = -1 - i1\). Determine \(z_1 z_2\) and \(z_1 / z_2\).</p>
+
+<p><em>Solution.</em> Converting \(z_1\) and \(z_2\) to polar form:</p>
+
+<div class="equation">\[|z_1| = 3.16, \quad \theta_1 = 71.56^\circ\]</div>
+
+<div class="equation">\[|z_2| = 1.41, \quad \theta_2 = 225^\circ\]</div>
+
+<p>Thus:</p>
+
+<div class="equation">\[z_1 z_2 = |z_1||z_2| e^{i(\theta_1 + \theta_2)} = 4.47 e^{i\,296.56^\circ} = 2 - i4\]</div>
+
+<div class="equation">\[\frac{z_1}{z_2} = \frac{|z_1|}{|z_2|} e^{i(\theta_1 - \theta_2)} = 2.24 e^{-i\,153.44^\circ} = -2 - i1\]</div>
+
+<p>The Fourier series can be rewritten in exponential form using Euler's formula, \(e^{i\theta} = \cos\theta + i\sin\theta\):</p>
+
+<div class="equation">\[e^{in\omega_0 t} = \cos n\omega_0 t + i\sin n\omega_0 t \qquad e^{-in\omega_0 t} = \cos n\omega_0 t - i\sin n\omega_0 t\]</div>
+
+<p>Adding the two equations yields:</p>
+
+<div class="equation">\[\cos n\omega_0 t = \frac{1}{2}\left(e^{in\omega_0 t} + e^{-in\omega_0 t}\right)\]</div>
+
+<p>Subtracting the two equations yields:</p>
+
+<div class="equation">\[\sin n\omega_0 t = \frac{1}{2i}\left(e^{in\omega_0 t} - e^{-in\omega_0 t}\right)\]</div>
+
+<p>We can then rewrite the Fourier series as:</p>
+
+<div class="equation">\[a_0 + \sum_{n=1}^{\infty} a_n \cos n\omega_0 t + \sum_{n=1}^{\infty} b_n \sin n\omega_0 t = \underbrace{a_0}_{c_0} + \sum_{n=1}^{\infty} \underbrace{\frac{1}{2}(a_n - ib_n)}_{c_n} e^{in\omega_0 t} + \sum_{n=1}^{\infty} \underbrace{\frac{1}{2}(a_n + ib_n)}_{c_{-n}} e^{-in\omega_0 t}\]</div>
+
+<p>It follows that:</p>
+
+<div class="equation">\[f(t) = \sum_{n=-\infty}^{\infty} c_n e^{in\omega_0 t}, \qquad \text{where} \quad c_n = \frac{1}{T}\int_{-T/2}^{T/2} f(t)e^{-in\omega_0 t}\,dt \quad (n = 0, \pm 1, \pm 2, \dots)\]</div>
+
+<p>Note that \(c_0\) shifts the function up or down. In electrical and electronic engineering terminology, it is the DC (direct current) term, whereas the remaining terms represent oscillations and are therefore called AC (alternating current) terms. In seismology, the DC term is disregarded because the mean amplitude recorded in seismograms is zero. In determining ocean wave heights, it corresponds to the mean sea level \(\zeta_0\).</p>
+
+<p>If we now allow the frequency to vary continuously, the discrete terms \(n\omega_0\) become represented by \(\omega\), and the series becomes the Fourier integral:</p>
+
+<div class="equation">\[f(t) = \int_{-\infty}^{\infty} c(\omega) e^{i\omega t}\,d\omega \qquad \text{and} \qquad c(\omega) = \int_{-\infty}^{\infty} f(t) e^{-i\omega t}\,dt\]</div>
+
+<p>The Fourier transform is the continuous counterpart of the series coefficients:</p>
+
+<div class="equation">\[\mathcal{F}[f(t)] = c(\omega) = \int_{-\infty}^{\infty} f(t) e^{-i\omega t}\,dt\]</div>
+
+<p>and the inverse transform is obtained from:</p>
+
+<div class="equation">\[f(t) = \int_{-\infty}^{\infty} \mathcal{F}[f(t)] e^{i\omega t}\,d\omega\]</div>
+
+<p>The Fourier transform has wide practical application in determining the harmonic components of time series, which are not analytical functions like sine or cosine, but discrete sequences of values.</p>
+
+<p>Spectra can be plotted for both negative and positive frequencies, or for positive frequencies only; in the latter case, the amplitude values must be multiplied by 2 (<a href="#fig23" data-reference-type="ref" data-reference="fig23">Figure 23</a>).</p>
+
+<figure id="fig23" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_23_Spectrum.png" alt="Amplitude Spectrum" />
+  <figcaption>Figure 23: Amplitude Spectrum</figcaption>
+</figure>
+
+<p>A very efficient and widely used technique for computing the Fourier transform is known as the FFT (Fast Fourier Transform). In this method, the total record length is divided into \(m\) segments, each containing an equal number of points \(n\) at constant time increments \(\Delta t\), so that \(T = m n \Delta t\). At the end, an average is taken across the \(m\) segments. By choosing \(n\) as a power of 2, the number of arithmetic operations is approximately \(2 n \ln n\), and the numerical evaluation is much faster than with traditional techniques.</p>
+
+<h3>Sampling</h3>
+
+<p>For digital signals, there is a minimum required sampling frequency. <a href="#fig24" data-reference-type="ref" data-reference="fig24">Figure 24</a> illustrates how sampling at too large a time interval can produce a misleading representation of the signal, a phenomenon known as <em>aliasing</em>. Aliasing imposes restrictions on the sampling interval. In <a href="#fig24" data-reference-type="ref" data-reference="fig24">Figure 24(b)</a>, coarse sampling causes loss of the high-frequency signal, which in some applications—such as seismic interpretation—can be critical.</p>
+
+<figure id="fig24" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_24_Aliased_Signal.png" alt="Aliased Signal" />
+  <figcaption>Figure 24: Aliased Signal</figcaption>
+</figure>
+
+<p>We see that the sampling frequency \(\omega_a\) must be at least twice the maximum frequency \(\omega_{\max}\) of the signal. As a rule, \(\omega_a &gt; 2\omega_{\max}\) is adopted.</p>
+
+<p>In practical terms, this means high-frequency sampling is required, resulting in large volumes of data. For this reason, numerous numerical algorithms have been developed to accelerate the processing of these data.</p>
+
+<h3>Impulse</h3>
+
+<p>In the time domain, the unit impulse signal is mathematically defined as:</p>
+
+<div class="equation">\[\delta(\tau) = \lim_{\Delta \to 0} f(\Delta, \tau) = \begin{cases} 1, &amp; \text{for } \tau = 0 \\ 0, &amp; \text{for } \tau \neq 0 \end{cases}\]</div>
+
+<figure id="fig25" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_25_Pulse_And_Impulse.png" alt="Pulse and Impulse" />
+  <figcaption>Figure 25: Pulse and Impulse</figcaption>
+</figure>
+
+<p>The unit impulse function enables the representation of a sequence, i.e., a discrete signal. This is an important property because, in industrial practice, signals (seismic waves, ocean waves, infrared radiation, cyclic stresses in a steel structure, etc.) are stored as a discrete sequence of digital values. Therefore, the mathematical treatment of discrete systems is emphasized here; the continuous formulation is presented only when necessary.</p>
+
+<figure id="fig26" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_26_Digital_Signal_Processing.png" alt="Digital Signal Processing" />
+  <figcaption>Figure 26: Digital Signal Processing</figcaption>
+</figure>
+
+<p>It is essential to understand how digital signals are manipulated and what information loss results, since physical systems are continuous (<a href="#fig27" data-reference-type="ref" data-reference="fig27">Figure 27</a>).</p>
+
+<figure id="fig27" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_27_Continuous_And_Discrete_Functions.png" alt="Continuous and Discrete Functions" />
+  <figcaption>Figure 27: Continuous and Discrete Functions</figcaption>
+</figure>
+
+<p><strong>Example.</strong> Let \(x(t)\) be a function whose sampling produced the sequence in <a href="#fig27" data-reference-type="ref" data-reference="fig27">Figure 27</a>. This sequence can be represented using the unit impulse as follows:</p>
+
+<div class="equation">\[x(n) = 8\delta(n) + 3\delta(n - 1) - 2\delta(n - 2) + 2\delta(n - 3) + 7\delta(n - 4)\]</div>
+
+<p>Note that for \(n = 0, \dots, 4\), the corresponding values of \(x(n)\) are recovered:</p>
+
+<div class="equation">\[\begin{aligned}
+x(0) &amp;= 8 \\
+x(1) &amp;= 3 \\
+x(2) &amp;= -2 \\
+x(3) &amp;= 2 \\
+x(4) &amp;= 7
+\end{aligned}\]</div>
+
+<h3>Convolution</h3>
+
+<p>From the preceding discussion, it follows that:</p>
+
+<div class="equation">\[x(n) = \sum_{m=-\infty}^{\infty} x(m)\delta(n - m)\]</div>
+
+<p>Alternatively, one may write the equivalent expression below, which yields the same result:</p>
+
+<div class="equation">\[x(n) = \sum_{m=-\infty}^{\infty} x(n - m)\delta(m)\]</div>
+
+<p>The continuous version of the equation above is given by:</p>
+
+<div class="equation">\[y(t) = \int_{-\infty}^{\infty} h(\tau) x(t - \tau)\,d\tau\]</div>
+
+<p>where \(h(t)\) corresponds to the impulse response of a continuous process. This operation is known as <em>convolution</em> and is also denoted by:</p>
+
+<div class="equation">\[y(t) = h(t) * x(t)\]</div>
+
+<p>For a discrete system sampled at time intervals \(\Delta t\), we must apply a discrete version of the equation above. Breaking the integral into subintervals allows us to express the signal \(y(n\Delta t)\) as:</p>
+
+<div class="equation">\[y(n\Delta t) = \cdots + \int_{-\Delta t}^{0} h(\tau)x(n\Delta t - \tau)\,d\tau + \int_{0}^{\Delta t} h(\tau)x(n\Delta t - \tau)\,d\tau + \int_{\Delta t}^{2\Delta t} h(\tau)x(n\Delta t - \tau)\,d\tau + \cdots\]</div>
+
+<p>Assuming the integrand \(h(\tau)x(t - \tau)\) is constant over each time interval \(\Delta t\), we obtain the following approximation for \(y(n\Delta t)\):</p>
+
+<div class="equation">\[\begin{aligned}
+y(n\Delta t) &amp;\approx \cdots + h(-\Delta t)x(n\Delta t + \Delta t)\int_{-\Delta t}^{0} d\tau + h(0)x(n\Delta t)\int_{0}^{\Delta t} d\tau + h(\Delta t)x(n\Delta t - \Delta t)\int_{\Delta t}^{2\Delta t} d\tau + \cdots \\
+              &amp;\approx \cdots + \Delta t\,h(-\Delta t)x(n\Delta t + \Delta t) + \Delta t\,h(0)x(n\Delta t) + \Delta t\,h(\Delta t)x(n\Delta t - \Delta t) + \cdots \\
+              &amp;\approx \Delta t \sum_{m=-\infty}^{\infty} h(m\Delta t) x(n\Delta t - m\Delta t)
+\end{aligned}\]</div>
+
+<p>Thus, the approximation of \(y(t)\) at time \(n\Delta t\) becomes:</p>
+
+<div class="equation">\[y(n\Delta t) = \Delta t \sum_{m=-\infty}^{\infty} h(m) x(n - m)\]</div>
+
+<p>When \(\Delta t = 1\), the equation above reduces to:</p>
+
+<div class="equation">\[y(n) = \sum_{m=-\infty}^{\infty} h(m) x(n - m)\]</div>
+
+<p>Therefore, a signal can be represented by a linear combination of impulses. Following the same reasoning, once the response \(h(n)\) of a system to an impulse disturbance is known, it is possible to determine its response to other types of inputs. This holds for a linear system (<a href="#fig28" data-reference-type="ref" data-reference="fig28">Figure 28</a>), where a combination of inputs produces a corresponding combination of outputs.</p>
+
+<figure id="fig28" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_28_Linear_System.png" alt="Linear System" />
+  <figcaption>Figure 28: Linear System</figcaption>
+</figure>
+
+<p>We can thus represent a process with input \(x(n)\) and output \(y(n)\) through its impulse response as:</p>
+
+<div class="equation">\[y(n) = \sum_{m=-\infty}^{\infty} h(m) x(n - m)\]</div>
+
+<p>For a finite signal with \(k\) elements, \(y(n) = \sum_{m=0}^{k} h(m) x(n - m)\), where \(n = 0, 1, 2, \dots, \text{length}(h) + \text{length}(x) - 2\). The schematic representation below (<a href="#fig29" data-reference-type="ref" data-reference="fig29">Figure 29</a>) helps illustrate convolution:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th></th><th></th><th>\(x_0\)</th><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x_3\)</th><th></th><th></th><th>Response</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>\(h_2\)</td><td>\(h_1\)</td><td>\(h_0\)</td><td></td><td></td><td></td><td></td><td></td><td>\(y_0 = x_0 h_0\)</td></tr>
+    <tr><td></td><td>\(h_2\)</td><td>\(h_1\)</td><td>\(h_0\)</td><td></td><td></td><td></td><td></td><td>\(y_1 = x_0 h_1 + x_1 h_0\)</td></tr>
+    <tr><td></td><td></td><td>\(h_2\)</td><td>\(h_1\)</td><td>\(h_0\)</td><td></td><td></td><td></td><td>\(y_2 = x_0 h_2 + x_1 h_1 + x_2 h_0\)</td></tr>
+    <tr><td></td><td></td><td></td><td>\(h_2\)</td><td>\(h_1\)</td><td>\(h_0\)</td><td></td><td></td><td>\(y_3 = x_1 h_2 + x_2 h_1 + x_3 h_0\)</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td>\(h_2\)</td><td>\(h_1\)</td><td>\(h_0\)</td><td></td><td>\(y_4 = x_2 h_2 + x_3 h_1\)</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td>\(h_2\)</td><td>\(h_1\)</td><td>\(h_0\)</td><td>\(y_5 = x_3 h_2\)</td></tr>
+  </tbody>
+</table>
+
+<figure id="fig29" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_29_Convolution_Sequence.png" alt="Convolution Sequence" />
+  <figcaption>Figure 29: Convolution Sequence</figcaption>
+</figure>
+
+<p>When designing an offshore structure, it is possible to compute its impulse response using a dynamic mathematical model. In that case, studies focus on analyzing the effect of ocean waves on the structure; if the resulting motions exceed desired limits, the structural design can be modified to reduce them.</p>
+
+<p>In seismic exploration, however, the properties of the subsurface are unknown—we face a system identification problem. From a known disturbance (source pulse) and the system's response (seismogram), the goal is to determine the impulse response (reflectivity), as illustrated in <a href="#fig30" data-reference-type="ref" data-reference="fig30">Figure 30</a>.</p>
+
+<figure id="fig30" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_30_Convolution_And_Deconvolution.png" alt="Convolution and Deconvolution" />
+  <figcaption>Figure 30: Convolution and Deconvolution</figcaption>
+</figure>
+
+<p>We can interpret seismic data transmission as the response \(y\) to a disturbance \(x\) acting on the medium. A very useful representation for dynamical systems of this type is provided by linear systems theory. Linear systems satisfy additivity, as shown in <a href="#fig31" data-reference-type="ref" data-reference="fig31">Figure 31</a>.</p>
+
+<figure id="fig31" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_31_Linearity_And_Impulse_Response.png" alt="Additivity of Linear Systems and Impulse Response" />
+  <figcaption>Figure 31: Additivity of Linear Systems and Impulse Response</figcaption>
+</figure>
+
+<p>According to linear systems theory, once the response of a system to an impulse disturbance is known, it is possible to characterize its behavior and predict its response to arbitrary inputs.<sup id="fnref2"><a href="#fn2" class="footnote-ref" role="doc-noteref">2</a></sup> Because any signal can be represented as a combination of impulses, linear theory establishes that the response will be the corresponding combination of impulse responses. For this reason, the system model \(h(t)\) is called the impulse response.</p>
+
+<h3>Laplace Transform</h3>
+
+<p>Ordinary differential equations can be solved using the Laplace transform, defined as:</p>
+
+<div class="equation">\[\mathcal{L}[f(t)] = F(s) = \int_{-\infty}^{\infty} f(t) e^{-st}\,dt\]</div>
+
+<table id="tab3">
+  <caption>Table 3: Some Laplace Transforms and Properties</caption>
+  <thead>
+    <tr>
+      <th></th>
+      <th>\(f(t)\)</th>
+      <th>\(F(s)\)</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1</strong></td><td>\(\delta(t)\)</td><td>\(1\)</td><td>Unit impulse</td></tr>
+    <tr><td><strong>2</strong></td><td>\(\dfrac{d\delta(t)}{dt}\)</td><td>\(s\)</td><td></td></tr>
+    <tr><td><strong>3</strong></td><td>\(u(t)\)</td><td>\(\dfrac{1}{s}\)</td><td>Unit step</td></tr>
+    <tr><td><strong>6</strong></td><td>\(e^{-at}\)</td><td>\(\dfrac{1}{s + a}\)</td><td>Exponential</td></tr>
+    <tr><td><strong>8</strong></td><td>\(\dfrac{1}{a - b}\left[a e^{-at} - b e^{-bt}\right]\)</td><td>\(\dfrac{1}{(s + a)(s + b)},\quad a \neq b\)</td><td></td></tr>
+    <tr><td><strong>12</strong></td><td>\(t e^{-at}\)</td><td>\(\dfrac{1}{(s + a)^2}\)</td><td></td></tr>
+    <tr><td><strong>13</strong></td><td>\(\left[\dfrac{t^{n-1}}{(n-1)!}\right]e^{-at}\)</td><td>\(\dfrac{1}{(s + a)^n}\)</td><td></td></tr>
+    <tr><td><strong>14</strong></td><td>\(e^{-at}\cos(\omega t)\)</td><td>\(\dfrac{s + a}{(s + a)^2 + \omega^2}\)</td><td></td></tr>
+    <tr><td><strong>15</strong></td><td>\(e^{-at}\sin(\omega t)\)</td><td>\(\dfrac{\omega}{(s + a)^2 + \omega^2}\)</td><td></td></tr>
+    <tr><td><strong>16</strong></td><td>\(\sin(\omega t)\)</td><td>\(\dfrac{\omega}{\omega^2 + s^2}\)</td><td></td></tr>
+    <tr><td><strong>17</strong></td><td>\(\dfrac{(c - a)e^{-at} - (c - b)e^{-bt}}{b - a}\)</td><td>\(\dfrac{s + c}{(s + a)(s + b)},\quad a \neq b\)</td><td></td></tr>
+    <tr><td><strong>18</strong></td><td>\(\dfrac{df(t)}{dt}\)</td><td>\(sF(s) - f(0)\)</td><td>First-order derivative</td></tr>
+    <tr><td><strong>19</strong></td><td>\(\dfrac{d^2 f(t)}{dt^2}\)</td><td>\(s^2 F(s) - s f(0) - \left.\dfrac{df}{dt}\right|_{t=0}\)</td><td>Second-order derivative</td></tr>
+    <tr><td><strong>21</strong></td><td>\(\dfrac{d^n f(t)}{dt^n}\)</td><td>\(s^n F(s) - s^{n-1}f(0) - s^{n-2}\left.\dfrac{df}{dt}\right|_{t=0} - \cdots - \left.\dfrac{d^{n-1}f}{dt^{n-1}}\right|_{t=0}\)</td><td>\(n\)-th order derivative</td></tr>
+    <tr><td><strong>22</strong></td><td>\(f(t - \tau)\)</td><td>\(e^{-\tau s}F(s),\quad \tau \ge 0\)</td><td>Time shift</td></tr>
+    <tr><td><strong>23</strong></td><td>\(\int_0^t f(\tau)\,d\tau\)</td><td>\(\dfrac{1}{s}F(s)\)</td><td>Integral</td></tr>
+    <tr><td><strong>24</strong></td><td>\(\int_0^t x(t - \tau)h(\tau)\,d\tau\)</td><td>\(X(s)H(s)\)</td><td>Convolution</td></tr>
+  </tbody>
+</table>
+
+<p>The Laplace transform has broad applications, especially in dynamic problems. For example, from <a href="#tab3" data-reference-type="ref" data-reference="tab3">Table 3</a>, differentiation can be represented by an algebraic expression in \(s\):</p>
+
+<div class="equation">\[\mathcal{L}\left[\frac{d^n f(t)}{dt^n}\right] = s^n \mathcal{L}[f(t)] - s^{n-1}f(0) - s^{n-2}\left.\frac{df(t)}{dt}\right|_{t=0} - \cdots - \left.\frac{d^{n-1}f(t)}{dt^{n-1}}\right|_{t=0}\]</div>
+
+<p>Applying this formula to a first derivative with zero initial condition, \(f(0) = 0\), yields:</p>
+
+<div class="equation">\[\mathcal{L}\left[\frac{df(t)}{dt}\right] = sF(s)\]</div>
+
+<p>Thus, the differential equation becomes algebraic. For a causal system, values for \(t &lt; 0\) are zero, and integration can be carried out from \(0\) to \(\infty\).</p>
+
+<p>If we apply the Laplace transform to a differential equation of the form:</p>
+
+<div class="equation">\[a_n \frac{d^n y(t)}{dt^n} + a_{n-1}\frac{d^{n-1} y(t)}{dt^{n-1}} + \cdots + a_0 y(t) = b_m \frac{d^m x(t)}{dt^m} + b_{m-1}\frac{d^{m-1} x(t)}{dt^{m-1}} + \cdots + b_0 x(t)\]</div>
+
+<p>and assume zero initial conditions, we obtain:</p>
+
+<div class="equation">\[a_n s^n Y(s) + a_{n-1} s^{n-1} Y(s) + \cdots + a_0 Y(s) = b_m s^m X(s) + b_{m-1} s^{m-1} X(s) + \cdots + b_0 X(s)\]</div>
+
+<div class="equation">\[\frac{Y(s)}{X(s)} = \frac{b_m s^m + b_{m-1} s^{m-1} + \cdots + b_0}{a_n s^n + a_{n-1} s^{n-1} + \cdots + a_0} = H(s)\]</div>
+
+<p>The function \(H(s)\) above is called the <em>transfer function</em>. The system output in the Laplace domain is obtained by multiplying by the input transform:</p>
+
+<div class="equation">\[Y(s) = H(s) X(s)\]</div>
+
+<p>The time-domain response is obtained by applying the inverse Laplace transform:</p>
+
+<div class="equation">\[f(t) = \mathcal{L}^{-1}\{F(s)\}\]</div>
+
+<p>To obtain the solution of an ordinary differential equation, it is necessary to transform the algebraic result from \(s\) back to \(t\)—that is, to invert the transform. For this purpose, Heaviside's expansion (partial fraction expansion) is used.</p>
+
+<p>Let \(F(s) = \frac{Q(s)}{P(s)}\), where the orders of the polynomials \(Q(s)\) and \(P(s)\) are \(M\) and \(N\), respectively (\(M \le N\)). Inversion is performed in three steps, starting by factoring \(P(s)\) in terms of its roots (the poles of \(F(s)\)) and rewriting \(F(s)\) as:</p>
+
+<div class="equation">\[F(s) = \frac{N(s)}{D(s)} = \frac{a_1}{s - p_1} + \frac{a_2}{s - p_2} + \cdots + \frac{a_N}{s - p_N}\]</div>
+
+<p>Next, the constants \(a_1, a_2, \dots, a_N\) are calculated:</p>
+
+<div class="equation">\[\begin{aligned}
+a_1 &amp;= \lim_{s \to p_1} [F(s)(s - p_1)] \\
+a_2 &amp;= \lim_{s \to p_2} [F(s)(s - p_2)] \\
+    &amp;\vdots \\
+a_N &amp;= \lim_{s \to p_N} [F(s)(s - p_N)]
+\end{aligned}\]</div>
+
+<p>Finally, term-by-term inversion is performed using the Laplace Transform Table:</p>
+
+<div class="equation">\[f(t) = \mathcal{L}^{-1}\left\{\frac{a_1}{s - p_1}\right\} + \mathcal{L}^{-1}\left\{\frac{a_2}{s - p_2}\right\} + \cdots + \mathcal{L}^{-1}\left\{\frac{a_N}{s - p_N}\right\}\]</div>
+
+<p>If \(p_j = \cdots = p_{j+m-1}\) is a pole of multiplicity \(m\), the expansion includes terms of the form:</p>
+
+<div class="equation">\[\frac{a_j}{s - p_j} + \frac{a_{j+1}}{(s - p_j)^2} + \cdots + \frac{a_{j+m-1}}{(s - p_j)^m}\]</div>
+
+<p>with:</p>
+
+<div class="equation">\[a_{j+k-1} = \frac{1}{(m - k)!} \lim_{s \to p_j} \left\{\frac{d^{m-k}}{ds^{m-k}} \left[(s - p_j)^m F(s)\right]\right\}, \quad k = 1, \dots, m\]</div>
+
+<p>and:</p>
+
+<div class="equation">\[\mathcal{L}^{-1}\left\{\frac{a_{j+k-1}}{(s - p_j)^k}\right\} = a_{j+k-1}\, e^{p_j t} \frac{t^{k-1}}{(k - 1)!}\]</div>
+
+<p>In summary, the inversion falls into three possible cases according to the roots of the characteristic equation \(D(s) = 0\). <a href="#tab4" data-reference-type="ref" data-reference="tab4">Table 4</a> summarizes the inversion of Laplace transforms.</p>
+
+<table id="tab4">
+  <caption>Table 4: Laplace Transform Inversion</caption>
+  <thead>
+    <tr>
+      <th>Roots of Characteristic Equation</th>
+      <th>Term of Partial Fraction Expansion</th>
+      <th>Term in the Time Domain</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Distinct real root</td>
+      <td>\(\dfrac{a}{s - p}\)</td>
+      <td>\(a e^{pt}\)</td>
+    </tr>
+    <tr>
+      <td>Complex conjugate roots</td>
+      <td>
+        \(\dfrac{a_1}{s - \operatorname{Re} - wi} + \dfrac{a_2}{s - \operatorname{Re} + wi}\)<br>
+        \(a_1 = b + ci,\quad a_2 = b - ci\)<br>
+        \(\dfrac{bs + c}{s^2 + w^2}\)
+      </td>
+      <td>
+        \(A_1 e^{(\operatorname{Re} + wi)t} = A_1 e^{\operatorname{Re}\cdot t}(\cos wt + i\sin wt)\)<br>
+        \(A_2 e^{(\operatorname{Re} - wi)t} = A_2 e^{\operatorname{Re}\cdot t}(\cos wt - i\sin wt)\)<br>
+        Combining the two terms:<br>
+        \(e^{\operatorname{Re}\cdot t}(2B\cos wt - 2C\sin wt) = D e^{\operatorname{Re}\cdot t}\sin(wt + \theta)\)<br>
+        where \(D = \sqrt{B^2 + C^2},\quad \theta = \tan^{-1}\left(\dfrac{B}{C}\right)\)
+      </td>
+    </tr>
+    <tr>
+      <td>Root repeated \(m\) times</td>
+      <td>\(\sum_{j=1}^{m} \dfrac{A_j}{(s - p)^j}\)</td>
+      <td>\(e^{pt}\sum_{j=1}^{m} \dfrac{A_j t^{j-1}}{(j - 1)!}\)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Example.</strong> Consider a damped mass-spring system (<a href="#fig32" data-reference-type="ref" data-reference="fig32">Figure 32</a>) subjected to a unit impulse disturbance applied at \(t = a\).</p>
+
+<figure id="fig32" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_32_Damped_Mass_Spring_System.png" alt="Damped Mass-Spring System" />
+  <figcaption>Figure 32: Damped Mass-Spring System</figcaption>
+</figure>
+
+<p>The governing equation is:</p>
+
+<div class="equation">\[\frac{d^2 z}{dt^2} + 3\frac{dz}{dt} + 2z = \delta(t - a)\]</div>
+
+<p>with initial conditions:</p>
+
+<div class="equation">\[z(0) = 0 \qquad \text{and} \qquad \left.\frac{dz}{dt}\right|_{t=0} = 0\]</div>
+
+<p>Using the Laplace transform yields:</p>
+
+<div class="equation">\[Z(s)(s^2 + 3s + 2) = e^{-as}\]</div>
+
+<div class="equation">\[Z(s) = \frac{e^{-as}}{s^2 + 3s + 2} = \frac{e^{-as}}{(s + 1)(s + 2)} = e^{-as}\left[\frac{1}{s + 1} - \frac{1}{s + 2}\right]\]</div>
+
+<div class="equation">\[z(t) = \mathcal{L}^{-1}\{Z(s)\} = \begin{cases} e^{-(t - a)} - e^{-2(t - a)}, &amp; t &gt; a \\ 0, &amp; 0 &lt; t &lt; a \end{cases}\]</div>
+
+<figure id="fig33" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_33_Response.png" alt="System Impulse Response" />
+  <figcaption>Figure 33: System Impulse Response</figcaption>
+</figure>
+
+<h3>Convolution in the Laplace Domain</h3>
+
+<p>Convolution provides a general representation for the response of dynamic systems. In the Laplace domain, time-domain convolution corresponds to the product of transfer functions:</p>
+
+<div class="equation">\[y(t) = \int_{-\infty}^{\infty} h(\tau)x(t - \tau)\,d\tau \iff Y(s) = H(s)X(s)\]</div>
+
+<p><em>Proof.</em> Time-domain convolution is defined as:</p>
+
+<div class="equation">\[y(t) = \int_{-\infty}^{+\infty} h(t - \tau)\, x(\tau)\,d\tau\]</div>
+
+<p>Taking the Laplace transform:</p>
+
+<div class="equation">\[Y(s) = \int_{-\infty}^{+\infty} y(t)\, e^{-st}\,dt\]</div>
+
+<div class="equation">\[Y(s) = \int_{-\infty}^{+\infty} \left[\int_{-\infty}^{+\infty} h(t - \tau)\, x(\tau)\,d\tau\right] e^{-st}\,dt\]</div>
+
+<div class="equation">\[Y(s) = \int_{-\infty}^{+\infty} x(\tau) \left[\int_{-\infty}^{+\infty} h(t - \tau)\, e^{-st}\,dt\right] d\tau\]</div>
+
+<p>Since:</p>
+
+<div class="equation">\[\int_{-\infty}^{+\infty} h(t - \tau)\, e^{-st}\,dt = H(s)\, e^{-s\tau}\]</div>
+
+<p>we obtain:</p>
+
+<div class="equation">\[Y(s) = \int_{-\infty}^{+\infty} x(\tau)\left[H(s)\, e^{-s\tau}\right] d\tau = H(s)\int_{-\infty}^{+\infty} x(\tau)\, e^{-s\tau}\,d\tau = H(s)X(s)\]</div>
+
+<h3>Frequency Response</h3>
+
+<p>A linear process represented by the transfer function \(H(s)\) is perturbed by a sine wave \(u(t) = \sin(\omega t)\). In the Laplace domain, the block diagram in <a href="#fig34" data-reference-type="ref" data-reference="fig34">Figure 34</a> illustrates this situation, and <a href="#fig35" data-reference-type="ref" data-reference="fig35">Figure 35</a> shows the resulting input and output waves.</p>
+
+<figure id="fig34" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_34_Sinusoidal_Input_Disturbance.png" alt="Process Subjected to Sinusoidal Disturbance" />
+  <figcaption>Figure 34: Process Subjected to Sinusoidal Disturbance</figcaption>
+</figure>
+
+<figure id="fig35" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_35_Frequency_Response.png" alt="Frequency Response" />
+  <figcaption>Figure 35: Frequency Response</figcaption>
+</figure>
+
+<p>The output of the system described in <a href="#fig34" data-reference-type="ref" data-reference="fig34">Figure 34</a>, when perturbed by a sine wave of amplitude \(A\) and frequency \(\omega\), is:</p>
+
+<div class="equation">\[Y(s) = H(s)\frac{A\omega}{s^2 + \omega^2} = \frac{a}{s + i\omega} + \frac{a^*}{s - i\omega} + \sum_k \frac{b_k}{s + p_k}\]</div>
+
+<p>where \(a\) and \(a^*\) are complex conjugate coefficients. For the steady-state response, poles with negative real parts correspond to exponential transients that decay to zero over time. Thus, in steady state, the system response is governed by the first two terms. Evaluating their coefficients yields:</p>
+
+<div class="equation">\[\begin{aligned}
+a &amp;= \left.H(s)\frac{A\omega}{s^2 + \omega^2}(s + i\omega)\right|_{s=-i\omega} = -\frac{A H(-i\omega)}{2i} \\
+a^* &amp;= \left.H(s)\frac{A\omega}{s^2 + \omega^2}(s - i\omega)\right|_{s=+i\omega} = \frac{A H(i\omega)}{2i}
+\end{aligned}\]</div>
+
+<p>The time-domain steady-state response of the system is:</p>
+
+<div class="equation">\[y(t) = A|H(i\omega)|\frac{e^{i(\omega t + \phi)} - e^{-i(\omega t + \phi)}}{2i} = A|H(i\omega)|\sin(\omega t + \phi)\]</div>
+
+<p>The modulus of the transfer function, \(|H(i\omega)|\), is the amplitude ratio (output sine amplitude divided by input sine amplitude) obtained by substituting \(s = i\omega\) into \(H(s)\). The phase shift between the input sine wave and the output sine wave (called the <em>phase</em>) is given by \(\phi\).</p>
+
+<p>Therefore, the frequency response is characterized by the complex number \(H(i\omega)\), obtained by replacing \(s\) with \(i\omega\) in the transfer function \(H(s)\):</p>
+
+<div class="equation">\[|H(i\omega)| = \sqrt{\operatorname{Re}^2\{H(i\omega)\} + \operatorname{Im}^2\{H(i\omega)\}}\]</div>
+
+<div class="equation">\[\phi = \tan^{-1}\left(\frac{\operatorname{Im}\{H(i\omega)\}}{\operatorname{Re}\{H(i\omega)\}}\right) = \left(-\frac{\Delta t}{T}\right)(180^\circ)\]</div>
+
+<p>where \(\Delta t\) is the time shift between the input and output sine waves, and \(T\) is the oscillation period. The amplitude ratio and phase angle (\(\phi\)) satisfy:</p>
+
+<div class="equation">\[H(i\omega) = \operatorname{Re}\{H(i\omega)\} + i\operatorname{Im}\{H(i\omega)\} = |H(i\omega)| e^{i\phi}\]</div>
+
+<p>For a system of the form:</p>
+
+<div class="equation">\[H(s) = \frac{H_1(s) H_2(s) \cdots H_M(s)}{H_a(s) H_b(s) \cdots H_N(s)}\]</div>
+
+<p>the frequency response is obtained by replacing \(s\) with \(i\omega\):</p>
+
+<div class="equation">\[H(i\omega) = \frac{H_1(i\omega) H_2(i\omega) \cdots H_M(i\omega)}{H_a(i\omega) H_b(i\omega) \cdots H_N(i\omega)}\]</div>
+
+<p>Therefore:</p>
+
+<div class="equation">\[|H(i\omega)| = \frac{|H_1(i\omega)|\,|H_2(i\omega)|\cdots |H_M(i\omega)|}{|H_a(i\omega)|\,|H_b(i\omega)|\cdots |H_N(i\omega)|}\]</div>
+
+<p>and:</p>
+
+<div class="equation">\[\phi = (\phi_1 + \phi_2 + \cdots + \phi_M) - (\phi_a + \phi_b + \cdots + \phi_N)\]</div>
+
+<p>The response of the process to a sinusoidal disturbance as \(\omega\) varies from \(0\) to \(\infty\) is called the <em>frequency response</em>. It can be represented by a pair of plots known as <em>Bode diagrams</em>, showing amplitude ratio (\(AR\)) versus frequency on a log-log plot and phase angle (\(\phi\)) versus frequency on a semi-log plot. In many references, \(AR\) is expressed in decibels: \(1\text{ dB} = 20\log_{10}(AR)\).</p>
+
+<h3>Solution by the Fourier Transform</h3>
+
+<p>Consider a system whose impulse response \(h(t)\) is known. By subjecting it to a disturbance \(x(t) = \cos(\omega t) = \frac{e^{i\omega t} + e^{-i\omega t}}{2}\), we can apply convolution:</p>
+
+<div class="equation">\[y(t) = \int_{-\infty}^{\infty} h(\tau) x(t - \tau)\,d\tau\]</div>
+
+<p>to determine its response:</p>
+
+<div class="equation">\[\begin{aligned}
+y(t) &amp;= \frac{1}{2}\int_{-\infty}^{\infty} h(\tau) e^{i\omega(t - \tau)}\,d\tau + \frac{1}{2}\int_{-\infty}^{\infty} h(\tau) e^{-i\omega(t - \tau)}\,d\tau \\
+     &amp;= \frac{1}{2}e^{i\omega t}\int_{-\infty}^{\infty} h(\tau) e^{-i\omega\tau}\,d\tau + \frac{1}{2}e^{-i\omega t}\int_{-\infty}^{\infty} h(\tau) e^{i\omega\tau}\,d\tau \\
+     &amp;= \frac{1}{2}\left[e^{i\omega t} H(\omega i) + e^{-i\omega t} H(-\omega i)\right]
+\end{aligned}\]</div>
+
+<p>Here the Fourier transforms \(H(\omega i)\) and \(H(-\omega i)\) appear in the integrals above. Since they are complex numbers, we can write them in polar form, \(H(\omega i) = |H(\omega i)| e^{i\theta}\) and \(H(-\omega i) = |H(\omega i)| e^{-i\theta}\), where \(\theta = \angle H(\omega i)\). Then:</p>
+
+<div class="equation">\[y(t) = |H(\omega i)|\left(\frac{e^{i\omega t}e^{i\theta} + e^{-i\omega t}e^{-i\theta}}{2}\right) = |H(\omega i)|\cos(\omega t + \angle H(\omega i))\]</div>
+
+<p>It is concluded that the response \(y(t)\) has the same sinusoidal form and frequency \(\omega\) as the disturbance \(\cos(\omega t)\). Its amplitude equals the disturbance amplitude multiplied by the magnitude of the Fourier transform \(|H(\omega i)|\), and its phase is shifted by \(\angle H(\omega i)\) relative to the disturbance.</p>
+
+<p>Applying the Fourier transform to the convolution equation:</p>
+
+<div class="equation">\[y(t) = \int_{-\infty}^{\infty} h(\tau)\zeta(t - \tau)\,d\tau\]</div>
+
+<p>yields:</p>
+
+<div class="equation">\[Y(\omega) = H(\omega)\zeta(\omega)\]</div>
+
+<p>where:</p>
+
+<div class="equation">\[Y(\omega) = \int_{-\infty}^{\infty} y(t)e^{-i\omega t}\,dt \qquad \zeta(\omega) = \int_{-\infty}^{\infty} \zeta(t)e^{-i\omega t}\,dt \qquad H(\omega) = \int_0^{\infty} h(t)e^{-i\omega t}\,dt\]</div>
+
+<p>The application of the Fourier transform to analytical functions is an important aid in developing mathematical models and their applications. In signal processing, the fast Fourier transform is widely used. Thus, convolution can be represented as multiplication of Fourier transforms:</p>
+
+<div class="equation">\[y(t) = \int_{-\infty}^{\infty} h(\tau)x(t - \tau)\,d\tau \iff Y(\omega) = H(\omega)\cdot X(\omega)\]</div>
+
+<h2 id="appendix-5">APPENDIX V: STOCHASTIC PROCESSES</h2>
+
+<p>Stochastic processes have wide application across many fields. Speech recognition is one example. In petroleum production engineering, examples include determining ocean wave patterns and processing seismic signals.</p>
+
+<p>If the future values of a process can be predicted exactly from past values, the time series is called <em>deterministic</em>. In industrial practice, processes are not deterministic; most series are random, meaning that their future behavior is only partially determined by past values. If an appropriate model can be found to describe the time series, it should enable reliable prediction of its random behavior. This branch of mathematics is called <em>Stochastic Processes</em>.</p>
+
+<p>At first, it seems intuitive to determine the statistical characteristics of the process under study—such as the mean—by sampling over a long period. However, there is an alternative, mathematically consistent way to determine the mean: using an ensemble of samples, i.e., multiple distinct observations called <em>process realizations</em>.</p>
+
+<p>The realization \(x_1(t)\) shown in <a href="#fig36" data-reference-type="ref" data-reference="fig36">Figure 36</a> can be transformed into a discrete time series \(x_1(t_1), x_1(t_2), \dots, x_1(t_n)\) by sampling. Usually, a constant time interval \(\Delta t\) is adopted for sampling, so that \(t_{i+1} = t_i + \Delta t\).</p>
+
+<figure id="fig36" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_36_Stochastic_Process.jpg" alt="Stochastic Process" />
+  <figcaption>Figure 36: Stochastic Process</figcaption>
+</figure>
+
+<p>The population of all possible realizations constitutes the ensemble that represents the stochastic process.</p>
+
+<p>In the stochastic processes of interest here, averages are computed across the different recorded time series. Consider the example of ocean waves: wave height is recorded for 20 minutes. Assuming sea conditions do not change, after several days multiple 20-minute records of the same stochastic process are obtained, and the average is computed across the series. For the example shown in <a href="#fig36" data-reference-type="ref" data-reference="fig36">Figure 36</a>, the average height at time \(t_1\) for the process \(x(t)\) is:</p>
+
+<div class="equation">\[\bar{x}(t_1) = \frac{x_1(t_1) + x_2(t_1) + x_3(t_1) + x_4(t_1) + x_5(t_1)}{5}\]</div>
+
+<p>Thus, there is a probability distribution for the mean. Clearly, far more than 5 time series are needed to achieve statistical significance.</p>
+
+<p>A <em>Gaussian stochastic process</em> is one whose probability distribution is Gaussian. A process is considered <em>stationary</em> if its probability distributions do not depend on absolute time. This implies, for example, that records taken on Tuesday must have the same statistical properties as those taken on Monday.</p>
+
+<p>Time-series analysis differs from classical statistical problems in that few realizations are generally observed. Even so, the goal is to estimate the properties of the underlying stochastic process. Consequently, much of the estimation theory for stochastic processes is concerned with determining when a limited number of realizations is sufficient to estimate the properties of the underlying model.</p>
+
+<p>Statistical parameters of a stochastic process can be expressed in terms of moments of the distribution. The mean, variance, skewness, and kurtosis coefficients of process \(x\) can be estimated from the time series \(x(t)\) using the following formulas:</p>
+
+<div class="equation">\[\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i\]</div>
+
+<div class="equation">\[s_x^2 = \frac{1}{n - 1}\sum_{i=1}^{n} (x_i - \bar{x})^2\]</div>
+
+<div class="equation">\[g_{1x} = \frac{1}{n}\sum_{i=1}^{n} \left(\frac{x_i - \bar{x}}{s_x}\right)^3\]</div>
+
+<div class="equation">\[g_{2x} = \frac{1}{n}\sum_{i=1}^{n} \left(\frac{x_i - \bar{x}}{s_x}\right)^4\]</div>
+
+<p>where:</p>
+<blockquote>
+  <p>\(x_i = x(t_i)\)</p>
+  <p>\(n\) = total number of values in the time series \(x(t_i)\)</p>
+</blockquote>
+
+<p>We focus here on stationary processes. A stochastic process is stationary if its statistical properties are invariant over time—meaning, for first-order distributions, that the mean, variance, skewness, and kurtosis remain constant throughout the entire duration of the process (<a href="#fig37" data-reference-type="ref" data-reference="fig37">Figure 37</a>).</p>
+
+<figure id="fig37" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_37_Stationary_And_Nonstationary_Processes.jpg" alt="Stationary and Non-Stationary Processes" />
+  <figcaption>Figure 37: Stationary and Non-Stationary Processes</figcaption>
+</figure>
+
+<p>A stochastic process is said to be <em>second-order stationary</em> if its first and second moments are finite and do not change over time. The first moment is the mean \(E[X_t]\), while the second moment is the covariance between \(X_t\) and \(X_{t+k}\) for different values of \(t\) and \(k\); this covariance is called <em>autocovariance</em>.</p>
+
+<p>A stationary stochastic process is defined as <em>ergodic</em> if a single realization is completely representative of the statistical characteristics of the entire process. Every ergodic process is also stationary.</p>
+
+<p>When we assume that a stationary process is Gaussian and ergodic with zero mean, its surface elevation \(\zeta(t)\) follows a normal distribution with zero mean, and a single realization suffices to characterize its statistical properties.</p>
+
+<p>In <a href="#appendix-3" data-reference-type="ref" data-reference="appendix-3">Appendix III</a>, we reviewed covariance and the correlation coefficient as ways of measuring correlation between two populations. For data recorded as a time sequence, observations may be correlated across time. This temporal relationship can be evaluated by <em>autocorrelation</em>, defined as the expected value of \(x(t)x(t + \tau)\). For a stationary system, autocorrelation is independent of absolute time and can be written as \(R(\tau)\):</p>
+
+<div class="equation">\[E[x(t)x(t + \tau)] = R_{xx}(\tau)\]</div>
+
+<div class="equation">\[R_x(\tau = 0) = E[x(t)^2] = E[x^2]\]</div>
+
+<div class="equation">\[R_x(\tau \to \infty) = m_x^2\]</div>
+
+<p><strong>Example.</strong> Given the sequence of experimental results \(3, 5, 7, 2, 8, 4, 6\), determine the normalized autocorrelation for \(R(1)\).</p>
+
+<p><em>Solution.</em></p>
+
+<div class="equation">\[\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i = 5\]</div>
+
+<div class="equation">\[\sum (x_t - \bar{x})(x_{t+1} - \bar{x}) = (3-5)(5-5) + (5-5)(7-5) + (7-5)(2-5) + (2-5)(8-5) + (8-5)(4-5) + (4-5)(6-5) = -19\]</div>
+
+<div class="equation">\[\sum (x_t - \bar{x})^2 = (3-5)^2 + (5-5)^2 + (7-5)^2 + (2-5)^2 + (8-5)^2 + (4-5)^2 + (6-5)^2 = 28\]</div>
+
+<div class="equation">\[R(1) = \frac{-19}{28} = -0.68\]</div>
+
+<p>For time series, it is important to understand how a signal correlates with itself over time. The autocorrelation function of a discrete signal is given by:</p>
+
+<div class="equation">\[R_x(\tau) = \sum_{n=0}^{k} x(n)x(n + \tau)\]</div>
+
+<p>The peak value occurs at \(\tau = 0\) (<a href="#fig38" data-reference-type="ref" data-reference="fig38">Figure 38</a>), when all peaks and troughs multiply with themselves, producing positive terms. Note that this peak value corresponds to the signal power, as it is the sum of its squares.</p>
+
+<figure id="fig38" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_38_Autocorrelation.png" alt="Autocorrelation" />
+  <figcaption>Figure 38: Autocorrelation</figcaption>
+</figure>
+
+<p><strong>Example.</strong> Consider the signal \(2, 1, -1, 0\). Determine its autocorrelation \(R_x\).</p>
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="9">Shifted Sequence Alignment</th>
+      <th>Output</th>
+      <th>Lag</th>
+      <th>\(R_x\)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td></td><td></td><td>2</td><td>1</td><td>-1</td><td>0</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>2</td><td>1</td><td>-1</td><td>0</td><td></td><td></td><td></td><td></td><td></td><td>0</td><td>-3</td><td>\(R_x(-3) = 0\)</td></tr>
+    <tr><td></td><td>2</td><td>1</td><td>-1</td><td>0</td><td></td><td></td><td></td><td></td><td>2</td><td>-2</td><td>\(R_x(-2) = 2\)</td></tr>
+    <tr><td></td><td></td><td>2</td><td>1</td><td>-1</td><td>0</td><td></td><td></td><td></td><td>1</td><td>-1</td><td>\(R_x(-1) = 1\)</td></tr>
+    <tr><td></td><td></td><td></td><td>2</td><td>1</td><td>-1</td><td>0</td><td></td><td></td><td>6</td><td>0</td><td>\(R_x(0) = 6\)</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td>2</td><td>1</td><td>-1</td><td>0</td><td></td><td>1</td><td>1</td><td>\(R_x(1) = 1\)</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td>2</td><td>1</td><td>-1</td><td>0</td><td>-2</td><td>2</td><td>\(R_x(2) = -2\)</td></tr>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>2</td><td>1</td><td>-1</td><td>0</td><td>3</td><td>\(R_x(3) = 0\)</td></tr>
+  </tbody>
+</table>
+
+<h3>Spectral Density</h3>
+
+<p>To characterize ocean waves, it might seem intuitive to apply the Fourier transform directly. Observing waves at the beach, one might argue that they exhibit a certain periodicity and reasonably constant amplitude, but experience shows that large errors arise unless a statistical approach is adopted. Ocean waves form a stochastic process whose periodicity is non-deterministic and which, being stationary, continues indefinitely, so the integrability condition below is not satisfied:</p>
+
+<div class="equation">\[\int_{-\infty}^{\infty} |x(t)|\,dt &lt; \infty\]</div>
+
+<p>These two characteristics prevent representing a series of wave measurements directly as a discrete Fourier series. This difficulty is overcome by using the autocorrelation \(R_x\), since this function highlights the frequencies present in the signal. The value of \(R_x\) reaches a maximum for lags \(\tau\) where \(x(t)\) and \(x(t + \tau)\) are in phase and is smaller when they are out of phase, thereby capturing the frequency content of the random signal. Recall that any signal can be shifted to have zero mean by moving the ordinate origin to the mean value, so that the following two conditions are satisfied:</p>
+
+<div class="equation">\[R_x(\tau \to \infty) = 0 \qquad \int_{-\infty}^{\infty} |R_x(\tau)|\,d\tau &lt; \infty\]</div>
+
+<p>These conditions allow the methods developed for Fourier analysis to be applied to the autocorrelation \(R_x\).</p>
+
+<p>An alternative way to describe a stationary stochastic process is through its <em>spectral density function</em>, or <em>spectrum</em>. The spectral density is obtained from the Fourier transform of the autocorrelation function:</p>
+
+<div class="equation">\[S_X(\omega) = \frac{1}{2\pi} \int_{-\infty}^{\infty} R_X(\tau) e^{-i\omega\tau}\,d\tau\]</div>
+
+<p>For a linear process with input \(x(t)\) and output \(y(t)\), the relationship between the autocorrelations of these signals is given by:</p>
+
+<div class="equation">\[R_Y(t) = \int_0^{\infty} \int_0^{\infty} h(\tau_1) h(\tau_2) R_X(t - \tau_1 - \tau_2)\,d\tau_1\,d\tau_2\]</div>
+
+<p>whose representation in the frequency domain yields:</p>
+
+<div class="equation">\[S_Y(\omega) = |H(\omega)|^2 S_X(\omega)\]</div>
+
+<p>In the specific case of representing ocean waves, the spectral density is obtained from the Fourier transform of the autocorrelation function:</p>
+
+<div class="equation">\[S_{\zeta}(\omega) = \int_{-M}^{M} R_{\zeta}(\tau) \cos(\omega\tau)\,d\tau\]</div>
+
+<p>where the autocorrelation function is defined as:</p>
+
+<div class="equation">\[R_{\zeta}(\tau) = \frac{1}{T_s - \tau} \int_0^{T_s - \tau} \zeta(t)\zeta(t + \tau)\,dt\]</div>
+
+<p>Because the spectrum is considered an even function, the transform can be expressed using the cosine integral.</p>
+
+<h3>Physical Interpretation of the Spectrum</h3>
+
+<p>For vibratory systems, the sum of the squares of the Fourier series coefficients yields the total energy of the system. In the continuous case, this total energy is given by the integral:</p>
+
+<div class="equation">\[E = \int_{-\infty}^{\infty} \left|\mathcal{F}[f(t)]\right|^2 d\omega\]</div>
+
+<p>Consider a mass-spring system:</p>
+
+<div class="equation">\[m\frac{d^2 x}{dt^2} + kx = 0\]</div>
+
+<p>Multiplying by \(\frac{dx}{dt}\) and integrating yields:</p>
+
+<div class="equation">\[\frac{1}{2}m\left[\frac{dx}{dt}\right]^2 + \frac{1}{2}k x^2 = E_0\]</div>
+
+<p>where the first term corresponds to kinetic energy and the second to potential energy. A general solution to the equation above is:</p>
+
+<div class="equation">\[x(t) = a_1 \cos\omega_0 t + b_1 \sin\omega_0 t, \qquad \text{where } \omega_0^2 = \frac{k}{m}\]</div>
+
+<p>Rewriting in complex exponential form:</p>
+
+<div class="equation">\[x(t) = \underbrace{\frac{1}{2}(a_1 - ib_1)}_{c_1} e^{i\omega_0 t} + \underbrace{\frac{1}{2}(a_1 + ib_1)}_{c_{-1}} e^{-i\omega_0 t} = c_1 e^{i\omega_0 t} + c_{-1} e^{-i\omega_0 t}\]</div>
+
+<p>Direct substitution into the energy equation gives:</p>
+
+<div class="equation">\[E = \frac{1}{2}m\left(c_1 i\omega_0 e^{i\omega_0 t} - c_{-1} i\omega_0 e^{-i\omega_0 t}\right)^2 + \frac{1}{2}k\left(c_1 e^{i\omega_0 t} + c_{-1} e^{-i\omega_0 t}\right)^2\]</div>
+
+<p>Since \(m\omega_0^2 = k\) and \((i\omega_0)^2 = -\omega_0^2\), this simplifies to:</p>
+
+<div class="equation">\[E = 2k(c_1 c_{-1}) = 2k|c_1|^2\]</div>
+
+<p>For complex systems whose solution is a Fourier series, there is a sequence of terms \(|c_i|^2\), each contributing individually to the total energy:</p>
+
+<div class="equation">\[\sum_{i=-\infty}^{\infty} E_i = 2k\sum_{i=-\infty}^{\infty} |c_i|^2\]</div>
+
+<p>In the continuous limit, given by the Fourier transform, this becomes the energy integral:</p>
+
+<div class="equation">\[E = \int_{-\infty}^{\infty} \left|\mathcal{F}[f(t)]\right|^2 d\omega\]</div>
+
+<h3>Spectral Density Statistics</h3>
+
+<p>For spectral densities, the \(r\)-th order spectral moment is defined as:</p>
+
+<div class="equation">\[m_r = E[X^r] = \int_0^{\infty} \omega^r S_X(\omega)\,d\omega\]</div>
+
+<p>where \(S_X(\omega)\) is the spectral density. The variance of the stochastic process is defined as:</p>
+
+<div class="equation">\[m_0 = \sigma^2[X(t)] = \int_{-\infty}^{\infty} S_X(\omega)\,d\omega\]</div>
+
+<p>A narrowband process has its spectral density concentrated within a narrow frequency range, whereas a broadband process spreads over a wide frequency range. The bandwidth parameter \(\varepsilon\) is defined from the spectral moments as:</p>
+
+<div class="equation">\[\varepsilon = \sqrt{1 - \frac{m_2^2}{m_0 m_4}} \qquad (0 \le \varepsilon \le 1)\]</div>
+
+<p>For sea-surface elevation spectral densities, the significant wave height \(H_s\) is defined by:</p>
+
+<div class="equation">\[H_s = 4.0044\sqrt{m_0} \cong 4\sqrt{m_0}\]</div>
+
+<p>The average period between maxima (\(T_m\)) and the average zero-upcrossing period (\(T_z\)) are defined as:</p>
+
+<div class="equation">\[T_m = 2\pi\sqrt{\frac{m_2}{m_4}} \qquad T_z = 2\pi\sqrt{\frac{m_0}{m_2}}\]</div>
+
+<h2 id="appendix-6">APPENDIX VI: NEWTON-RAPHSON METHOD</h2>
+
+<figure id="fig39" data-latex-placement="h">
+  <img src="Figures/Appendix/Figure_39_Newton_Raphson_Method.png" alt="Newton-Raphson Method" />
+  <figcaption>Figure 39: Newton-Raphson Method</figcaption>
+</figure>
+
+<p>Using a first-order Taylor series expansion around \(x_0\) (<a href="#fig39" data-reference-type="ref" data-reference="fig39">Figure 39</a>):</p>
+
+<div class="equation">\[f(x_1) = f(x_0) + \left.\frac{\partial f(x)}{\partial x}\right|_{x=x_0} (x_1 - x_0)\]</div>
+
+<p>Setting \(f(x_1) = 0\):</p>
+
+<div class="equation">\[x_1 - x_0 = -\frac{f(x_0)}{\left.\dfrac{\partial f(x)}{\partial x}\right|_{x=x_0}}\]</div>
+
+<div class="equation">\[x_1 = x_0 - \frac{f(x_0)}{\left.\dfrac{\partial f(x)}{\partial x}\right|_{x=x_0}}\]</div>
+
+<p>For two variables, the method follows a similar reasoning:</p>
+
+<div class="equation">\[f_1(x_1, y_1) = f_1(x_0, y_0) + \left.\frac{\partial f_1}{\partial x}\right|_{\substack{x=x_0 \\ y=y_0}} (x_1 - x_0) + \left.\frac{\partial f_1}{\partial y}\right|_{\substack{x=x_0 \\ y=y_0}} (y_1 - y_0)\]</div>
+
+<div class="equation">\[f_2(x_1, y_1) = f_2(x_0, y_0) + \left.\frac{\partial f_2}{\partial x}\right|_{\substack{x=x_0 \\ y=y_0}} (x_1 - x_0) + \left.\frac{\partial f_2}{\partial y}\right|_{\substack{x=x_0 \\ y=y_0}} (y_1 - y_0)\]</div>
+
+<p>Applying the conditions \(f_1(x_1, y_1) = 0\) and \(f_2(x_1, y_1) = 0\):</p>
+
+<div class="equation">\[\begin{bmatrix} 0 \\ 0 \end{bmatrix} = \begin{bmatrix} f_1(x_0, y_0) \\ f_2(x_0, y_0) \end{bmatrix} + \begin{bmatrix} \dfrac{\partial f_1}{\partial x} &amp; \dfrac{\partial f_1}{\partial y} \\ \dfrac{\partial f_2}{\partial x} &amp; \dfrac{\partial f_2}{\partial y} \end{bmatrix} \begin{bmatrix} x_1 - x_0 \\ y_1 - y_0 \end{bmatrix}\]</div>
+
+<div class="equation">\[\begin{bmatrix} x_1 \\ y_1 \end{bmatrix} = \begin{bmatrix} x_0 \\ y_0 \end{bmatrix} - \begin{bmatrix} \dfrac{\partial f_1}{\partial x} &amp; \dfrac{\partial f_1}{\partial y} \\ \dfrac{\partial f_2}{\partial x} &amp; \dfrac{\partial f_2}{\partial y} \end{bmatrix}^{-1} \begin{bmatrix} f_1(x_0, y_0) \\ f_2(x_0, y_0) \end{bmatrix}\]</div>
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes" aria-label="Footnotes">
+  <hr />
+  <ol>
+    <li id="fn1"><p>Although they include cosines as well, the term <em>sine waves</em> is generally used for all these functions.<a href="#fnref1" class="footnote-back" role="doc-backlink" aria-label="Back to footnote reference">&#8617;&#65038;</a></p></li>
+    <li id="fn2"><p>See Appendix for more details.<a href="#fnref2" class="footnote-back" role="doc-backlink" aria-label="Back to footnote reference">&#8617;&#65038;</a></p></li>
+  </ol>
+  <hr />
+</section>
+
+</div>
+</body>
+</html>

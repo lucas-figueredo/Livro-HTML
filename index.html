@@ -43,10 +43,16 @@
       "Chapters/chapter_11.html",
       "Chapters/chapter_12.html",
       "Chapters/chapter_13.html",
-      "Chapters/chapter_14.html"
+      "Chapters/chapter_14.html",
+      "Chapters/appendix.html"
     ];
 
-    let index = 0;
+    // Open a specific section directly with ?chapter=appendix (useful in Live Server).
+    const requestedChapter = new URLSearchParams(window.location.search).get("chapter");
+    const requestedIndex = chapters.findIndex(path =>
+      path.toLowerCase().endsWith(`/${(requestedChapter || "").toLowerCase()}.html`)
+    );
+    let index = requestedIndex >= 0 ? requestedIndex : 0;
     let loading = false;
 
     // Ajusta alinhamento (curta = centro, longa = esquerda) e escala se ultrapassar a margem
