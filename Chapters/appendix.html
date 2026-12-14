@@ -39,19 +39,19 @@
 
 <p>As can be seen in <a href="#fig1" data-reference-type="ref" data-reference="fig1">Figure 1</a>, successive measurements of a variable produce different results, though clustered around an average value, as a consequence of variations inherent to any measurement process. These errors can arise from instrumentation wear, noise in data transmission over the automation network, and so forth. The meaning of the term <em>error</em> used here is closer to <em>deviation</em> than to failure.</p>
 
-<p>By evaluating the behavior of a subset of a population, we can estimate the mean. It is intuitive to expect that the higher the number of readings, the closer the sample mean approaches the true value. The \(n\) observations form a subgroup of the \(N\) elements that make up the population. The mean \(\underline{x}\) of the \(n\) observations is an estimate of the population mean \(m\), defined as follows:</p>
+<p>By evaluating the behavior of a subset of a population, we can estimate the mean. It is intuitive to expect that the higher the number of readings, the closer the sample mean approaches the true value. The \(n\) observations form a subgroup of the \(N\) elements that make up the population. The mean \(\bar{x}\) of the \(n\) observations is an estimate of the population mean \(m\), defined as follows:</p>
 
-<div class="equation">\[\underline{x} = \sum_{i=1}^{n} \frac{x_i}{n} \qquad m = \sum_{i=1}^{N} \frac{x_i}{N}\]</div>
+<div class="equation">\[\bar{x} = \sum_{i=1}^{n} \frac{x_i}{n} \qquad m = \sum_{i=1}^{N} \frac{x_i}{N}\]</div>
 
-<p>where \(x_i\) represents each of the \(n\) values assumed by the random variable. In Example 1 above, for \(n = 20\), we have \(\underline{x} = 100{,}064\).</p>
+<p>where \(x_i\) represents each of the \(n\) values assumed by the random variable. In Example 1 above, for \(n = 20\), we have \(\bar{x} = 100{,}064\).</p>
 
 <p>For a random variable, the dispersion of values around the mean also matters. A measure of dispersion is called the variance. The variance \(s^2\) of the \(n\) observations is an estimate of the population variance \(\sigma^2\), defined as follows:</p>
 
-<div class="equation">\[s^2 = \sum_{i=1}^{n} \frac{(x_i - \underline{x})^2}{n - 1} \qquad \sigma^2 = \sum_{i=1}^{N} \frac{(x_i - m)^2}{N}\]</div>
+<div class="equation">\[s^2 = \sum_{i=1}^{n} \frac{(x_i - \bar{x})^2}{n - 1} \qquad \sigma^2 = \sum_{i=1}^{N} \frac{(x_i - m)^2}{N}\]</div>
 
-<p>The term \((x_i - \underline{x})\) is the distance or deviation of each value of the variable from its mean. Squaring each difference \((x_i - \underline{x})\) eliminates negative values. The standard deviation is defined as:</p>
+<p>The term \((x_i - \bar{x})\) is the distance or deviation of each value of the variable from its mean. Squaring each difference \((x_i - \bar{x})\) eliminates negative values. The standard deviation is defined as:</p>
 
-<div class="equation">\[s = \sqrt{\sum_{i=1}^{n} \frac{(x_i - \underline{x})^2}{n - 1}} \qquad \sigma = \sqrt{\sum_{i=1}^{N} \frac{(x_i - m)^2}{N}}\]</div>
+<div class="equation">\[s = \sqrt{\sum_{i=1}^{n} \frac{(x_i - \bar{x})^2}{n - 1}} \qquad \sigma = \sqrt{\sum_{i=1}^{N} \frac{(x_i - m)^2}{N}}\]</div>
 
 <p>Both the variance \(\sigma^2\) and the standard deviation \(\sigma\) are called population <em>parameters</em>. The corresponding values \(s^2\) and \(s\) are estimates of these parameters, since they are calculated from a subset (\(n\) samples) of the \(N\) elements of the population.</p>
 
@@ -87,15 +87,15 @@
 
 <p>From the histogram above, we can determine the probability of any value within the range 0 to 160 meters. For example, the probability of the thickness being 90 meters is 23%, which is in fact the probability of any value in the 80–100 meter range.</p>
 
-<p>Instead of the population mean, we should now speak of the expected value, defined as the sum of the products of the frequency (probability) and the class value of the variable. Considering the midpoint of each class, \(\underline{x}\) is 73.4, calculated according to:</p>
+<p>Instead of the population mean, we should now speak of the expected value, defined as the sum of the products of the frequency (probability) and the class value of the variable. Considering the midpoint of each class, \(\bar{x}\) is 73.4, calculated according to:</p>
 
-<div class="equation">\[\underline{x} = 10 \cdot 0.06 + 30 \cdot 0.1 + 50 \cdot 0.15 + 70 \cdot 0.28 + 90 \cdot 0.23 + 110 \cdot 0.1 + 130 \cdot 0.05 + 150 \cdot 0.03 = 73.4\]</div>
+<div class="equation">\[\bar{x} = 10 \cdot 0.06 + 30 \cdot 0.1 + 50 \cdot 0.15 + 70 \cdot 0.28 + 90 \cdot 0.23 + 110 \cdot 0.1 + 130 \cdot 0.05 + 150 \cdot 0.03 = 73.4\]</div>
 
 <p>Dividing each range by 20 yields a dimensionless histogram, as shown in <a href="#fig3" data-reference-type="ref" data-reference="fig3">Figure 3</a>. Redoing the mean calculation yields:</p>
 
-<div class="equation">\[\underline{x} = 0.5 \cdot 0.06 + 1.5 \cdot 0.1 + 2.5 \cdot 0.15 + 3.5 \cdot 0.28 + 4.5 \cdot 0.23 + 5.5 \cdot 0.1 + 6.5 \cdot 0.05 + 7.5 \cdot 0.03 = 0.367\]</div>
+<div class="equation">\[\bar{x} = 0.5 \cdot 0.06 + 1.5 \cdot 0.1 + 2.5 \cdot 0.15 + 3.5 \cdot 0.28 + 4.5 \cdot 0.23 + 5.5 \cdot 0.1 + 6.5 \cdot 0.05 + 7.5 \cdot 0.03 = 0.367\]</div>
 
-<p>Multiplying by 20 yields \(\underline{x} = 0.367 \cdot 20 = 73.4\).</p>
+<p>Multiplying by 20 yields \(\bar{x} = 0.367 \cdot 20 = 73.4\).</p>
 
 <figure id="fig3" data-latex-placement="h">
   <img src="Figures/Appendix/Figure_03_Probability_Density.png" alt="Probability Density" />
