@@ -667,13 +667,12 @@
 \frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial z^2} = 0
 \end{equation*}\]</span></p>
 <p>Substituting the proposed expression (<a href="#eq-7.1">Equation 7.1</a>) into Laplace’s equation, we have:</p>
-<p><span class="math display">\[\begin{equation*}
-- k^2 P(z)\sin(kx-\omega t) + \frac{\partial P(z)}{\partial z}\sin(kx-\omega t) = 0
-\end
-
-\begin{equation*}
-\frac{\partial P(z)}{\partial z} - k^2 P(z) = 0
-\end{equation*}\]</span></p>
+<p><span class="math display">\[
+\begin{aligned}
+-k^2 P(z)\sin(kx-\omega t) + \frac{\partial^2 P(z)}{\partial z^2}\sin(kx-\omega t) &= 0 \\
+\frac{\partial^2 P(z)}{\partial z^2} - k^2 P(z) &= 0
+\end{aligned}
+\]</span></p>
 <p>Whose solution is:</p>
 <p><span class="math display">\[\begin{equation*}
 P(z) = C_1e^{kz} + C_2e^{-kz}
